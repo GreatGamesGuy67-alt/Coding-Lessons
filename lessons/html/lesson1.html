@@ -1,1 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Course - Lesson 1: Intro</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --success: #22c55e;
+      --border: #334155;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1.5rem 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    span.badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    span.badge.completed {
+      background: rgba(34, 197, 94, 0.18);
+      color: var(--success);
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Fallback overlay if local video file isn't found yet */
+    .video-fallback {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+    }
+
+    .video-fallback code {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-top: 0.5rem;
+      display: inline-block;
+    }
+
+    /* Live Caption Overlay */
+    .caption-overlay {
+      position: absolute;
+      bottom: 24px;
+      left: 5%;
+      right: 5%;
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .caption-box {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.82);
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+      line-height: 1.4;
+      max-width: 90%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.2s ease;
+    }
+
+    .caption-box.empty {
+      opacity: 0;
+    }
+
+    /* End-of-Lesson Modal Pop-up */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      max-width: 440px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65);
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .modal-card h2 {
+      font-size: 1.45rem;
+      color: var(--text-main);
+    }
+
+    .modal-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .modal-actions button {
+      justify-content: center;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    /* Custom Player Controls & Rewatch Scrubber */
+    .controls-panel {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: var(--card-bg);
+    }
+
+    .scrubber-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .scrubber-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.15s linear;
+    }
+
+    /* Interactive Slider shown only in Rewatch Mode */
+    input[type="range"]#rewatchSlider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 8px;
+      display: none;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 0.6rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    button.secondary {
+      background: #334155;
+      color: var(--text-main);
+    }
+
+    button.secondary:hover:not(:disabled) {
+      background: #475569;
+    }
+
+    .voice-selector {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+      min-width: 240px;
+      justify-content: flex-end;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    select {
+      background: #0f172a;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      max-width: 100%;
+      cursor: pointer;
+    }
+
+    .status-bar {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Interactive Transcript */
+    .transcript-section {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .transcript-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .transcript-section h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .transcript-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .cue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .cue-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    .cue-item.clickable {
+      cursor: pointer;
+    }
+
+    .cue-item.clickable:hover {
+      background: rgba(51, 65, 85, 0.7);
+    }
+
+    .cue-item.locked {
+      cursor: not-allowed;
+      opacity: 0.75;
+    }
+
+    .cue-item.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+      opacity: 1;
+    }
+
+    .cue-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      white-space: nowrap;
+      padding-top: 0.15rem;
+    }
+
+    .cue-text {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Lesson 1: Diving &lt;head&gt; First into HTML</h1>
+      <div class="header-badges">
+        <span id="completionBadge" class="badge">In Progress</span>
+        <span class="badge">HTML5 Course</span>
+      </div>
+    </header>
+
+    <div class="video-wrapper">
+      <!-- Native controls removed so learners cannot skip forward on first watch -->
+      <video id="lessonVideo" src="lessons/html/lesson1.mp4" playsinline></video>
+
+      <!-- Shown if lessons/html/lesson1.mp4 is missing locally -->
+      <div id="videoFallback" class="video-fallback">
+        <p><strong>Video file not found at:</strong></p>
+        <code>lessons/html/lesson1.mp4</code>
+        <p style="margin-top: 0.75rem; font-size: 0.85rem;">
+          Place your MP4 file in that folder, or use <strong>Simulate Timeline</strong> below to test the captions &amp; Google TTS right now!
+        </p>
+      </div>
+
+      <!-- On-screen Captions -->
+      <div class="caption-overlay">
+        <div id="captionBox" class="caption-box empty"></div>
+      </div>
+    </div>
+
+    <div class="controls-panel">
+      <!-- Progress / Rewatch Slider -->
+      <div class="scrubber-container">
+        <div class="scrubber-header">
+          <span id="modeLabel">First Watch Mode (Forward skipping disabled)</span>
+          <span id="timeDisplay">0:00 / 1:25</span>
+        </div>
+        <!-- Read-only progress bar during first watch -->
+        <div id="progressBarBg" class="progress-bar-bg">
+          <div id="progressBarFill" class="progress-bar-fill"></div>
+        </div>
+        <!-- Interactive forward/backward slider unlocked in Rewatch Mode -->
+        <input type="range" id="rewatchSlider" min="0" max="85" step="0.1" value="0" aria-label="Rewatch seek slider">
+      </div>
+
+      <div class="control-row">
+        <div class="btn-group">
+          <button id="playPauseBtn" type="button">▶ Play</button>
+          <button id="rewind5Btn" class="secondary" type="button">↺ -5s</button>
+          <button id="toggleTtsBtn" type="button">🔊 TTS: ON</button>
+          <button id="simulateBtn" class="secondary" type="button">▶ Simulate Timeline (No Video)</button>
+        </div>
+
+        <div class="voice-selector">
+          <label for="voiceSelect">Voice:</label>
+          <select id="voiceSelect">
+            <option value="">Loading Google voices...</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <span id="voiceStatus">Initializing speech synthesis...</span>
+        <span id="storageStatus">Progress saved locally</span>
+      </div>
+    </div>
+
+    <div class="transcript-section">
+      <div class="transcript-header">
+        <h2>Lesson Captions &amp; Timestamps</h2>
+        <span id="transcriptHint" class="transcript-hint">Complete the lesson to unlock full scrubbing</span>
+      </div>
+      <div id="cueList" class="cue-list"></div>
+    </div>
+  </div>
+
+  <!-- End-of-Lesson Pop-Up Modal -->
+  <div id="endModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="endModalTitle">
+    <div class="modal-card">
+      <h2 id="endModalTitle">🎉 Lesson 1 Complete!</h2>
+      <p>Your completion has been saved. What would you like to do next?</p>
+      <div class="modal-actions">
+        <button id="nextLessonBtn" type="button">Go to Next Lesson →</button>
+        <button id="rewatchBtn" class="secondary" type="button">↻ Rewatch Video (Full Slider Unlocked)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Caption Timeline Data (in seconds)
+    const TOTAL_DURATION = 85;
+    const STORAGE_KEY = "html_course_lesson1_completed";
+
+    const captionsData = [
+      {
+        start: 0,
+        end: 3.9,
+        display: "{intro music}",
+        speak: null
+      },
+      {
+        start: 4,
+        end: 9.9,
+        display: "Today we will dive <head> first into the world of HTML!",
+        speak: "Today we will dive head first into the world of HTML!"
+      },
+      {
+        start: 10,
+        end: 16.9,
+        display: "First, every HTML needs a <!DOCTYPE html> tag.",
+        speak: "First, every HTML needs a doc type HTML tag."
+      },
+      {
+        start: 17,
+        end: 30.9,
+        display: "So we add that here, after we need a <head> and <meta charset> tag.",
+        speak: "So we add that here, after we need a head and meta char set tag."
+      },
+      {
+        start: 31,
+        end: 45.9,
+        display: "After the charset tag we need a <style> tag and a body style tag.",
+        speak: "After the charset tag we need a style tag and a body style tag."
+      },
+      {
+        start: 46,
+        end: 60.9,
+        display: "Then we will assign background-color: #f5f5f5 or any other color you want — the next lesson will be on colors.",
+        speak: "Then we will assign background color hashtag f5 f5 f5 or any other color you want, the next lesson will be on colors."
+      },
+      {
+        start: 61,
+        end: 79.9,
+        display: "Then close your style tag with a </style> and add a </head>, a <body>, and then a closing </body> and a closing </html>.",
+        speak: "Then close your style tag with a slash style and add a slash head, a body, and then a closing body and a closing HTML."
+      },
+      {
+        start: 80,
+        end: 85,
+        display: "{outro music}",
+        speak: null
+      }
+    ];
+
+    // DOM Elements
+    const video = document.getElementById("lessonVideo");
+    const videoFallback = document.getElementById("videoFallback");
+    const captionBox = document.getElementById("captionBox");
+    const cueList = document.getElementById("cueList");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const voiceStatus = document.getElementById("voiceStatus");
+    const storageStatus = document.getElementById("storageStatus");
+    const timeDisplay = document.getElementById("timeDisplay");
+    const modeLabel = document.getElementById("modeLabel");
+    const completionBadge = document.getElementById("completionBadge");
+    const transcriptHint = document.getElementById("transcriptHint");
+
+    const progressBarBg = document.getElementById("progressBarBg");
+    const progressBarFill = document.getElementById("progressBarFill");
+    const rewatchSlider = document.getElementById("rewatchSlider");
+
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const rewind5Btn = document.getElementById("rewind5Btn");
+    const toggleTtsBtn = document.getElementById("toggleTtsBtn");
+    const simulateBtn = document.getElementById("simulateBtn");
+
+    const endModal = document.getElementById("endModal");
+    const nextLessonBtn = document.getElementById("nextLessonBtn");
+    const rewatchBtn = document.getElementById("rewatchBtn");
+
+    // State
+    let ttsEnabled = true;
+    let activeCueIndex = -1;
+    let availableVoices = [];
+    let selectedVoice = null;
+
+    let isCompleted = localStorage.getItem(STORAGE_KEY) === "true";
+    let isRewatchMode = isCompleted; // Unlocks slider automatically if previously completed
+    let maxWatchedTime = 0;
+
+    // Simulation state (for testing without video file)
+    let isSimulating = false;
+    let simPlaying = false;
+    let simInterval = null;
+    let simTime = 0;
+    let videoFailed = false;
+
+    // Format seconds as M:SS
+    function formatTime(sec) {
+      const clamped = Math.max(0, Math.min(TOTAL_DURATION, sec));
+      const m = Math.floor(clamped / 60);
+      const s = Math.floor(clamped % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    // Apply UI state for First Watch vs Rewatch Mode / Completed
+    function updateModeUI() {
+      if (isCompleted) {
+        completionBadge.textContent = "✓ Completed";
+        completionBadge.classList.add("completed");
+        storageStatus.textContent = "Lesson 1 completed (saved in localStorage)";
+      } else {
+        completionBadge.textContent = "In Progress";
+        completionBadge.classList.remove("completed");
+        storageStatus.textContent = "Not completed yet";
+      }
+
+      if (isRewatchMode) {
+        modeLabel.textContent = "Rewatch Mode (Full forward/backward slider unlocked)";
+        progressBarBg.style.display = "none";
+        rewatchSlider.style.display = "block";
+        transcriptHint.textContent = "Click any line to jump forward or backward";
+      } else {
+        modeLabel.textContent = "First Watch Mode (Only pause & -5s rewind allowed)";
+        progressBarBg.style.display = "block";
+        rewatchSlider.style.display = "none";
+        transcriptHint.textContent = "You can click earlier lines to rewind, or finish video to unlock slider";
+      }
+
+      renderTranscript();
+    }
+
+    // Build transcript list (only allows jumping backward unless in Rewatch Mode)
+    function renderTranscript() {
+      cueList.innerHTML = "";
+      const currentPos = isSimulating ? simTime : video.currentTime;
+
+      captionsData.forEach((cue, idx) => {
+        const canJump = isRewatchMode || cue.start <= maxWatchedTime;
+        const item = document.createElement("div");
+        item.className = `cue-item ${canJump ? "clickable" : "locked"}`;
+        if (idx === activeCueIndex) item.classList.add("active");
+        item.dataset.index = idx;
+
+        item.innerHTML = `
+          <span class="cue-time">${formatTime(cue.start)} - ${formatTime(Math.floor(cue.end))}</span>
+          <span class="cue-text">${escapeHtml(cue.display)}</span>
+        `;
+
+        item.addEventListener("click", () => {
+          if (!isRewatchMode && cue.start > maxWatchedTime) {
+            return; // Block jumping forward
+          }
+          seekTo(cue.start);
+          startPlayback();
+        });
+
+        cueList.appendChild(item);
+      });
+    }
+
+    // Load voices and prioritize Google TTS voices
+    function populateVoices() {
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      availableVoices = voices;
+      voiceSelect.innerHTML = "";
+
+      const sorted = [...voices].sort((a, b) => {
+        const aGoogle = a.name.toLowerCase().includes("google") ? 0 : 1;
+        const bGoogle = b.name.toLowerCase().includes("google") ? 0 : 1;
+        return aGoogle - bGoogle;
+      });
+
+      let preferredIndex = 0;
+      sorted.forEach((voice, i) => {
+        const option = document.createElement("option");
+        option.value = voice.name;
+        option.textContent = `${voice.name} (${voice.lang})`;
+        voiceSelect.appendChild(option);
+
+        if (
+          preferredIndex === 0 &&
+          voice.name.toLowerCase().includes("google") &&
+          voice.lang.startsWith("en")
+        ) {
+          preferredIndex = i;
+        }
+      });
+
+      voiceSelect.selectedIndex = preferredIndex;
+      selectedVoice = sorted[preferredIndex];
+      voiceStatus.textContent = `Active Voice: ${selectedVoice.name}`;
+    }
+
+    populateVoices();
+    if (typeof speechSynthesis !== "undefined" && speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    voiceSelect.addEventListener("change", () => {
+      selectedVoice = availableVoices.find(v => v.name === voiceSelect.value) || null;
+      if (selectedVoice) {
+        voiceStatus.textContent = `Active Voice: ${selectedVoice.name}`;
+      }
+    });
+
+    function speakCaption(text) {
+      if (!ttsEnabled || !text || !("speechSynthesis" in window)) return;
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+      }
+      utterance.rate = 1.02;
+      utterance.pitch = 1.0;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Unified Seek Helper
+    function seekTo(targetTime) {
+      let clamped = Math.max(0, Math.min(TOTAL_DURATION, targetTime));
+
+      // Enforce no forward skipping when not in Rewatch Mode
+      if (!isRewatchMode && clamped > maxWatchedTime) {
+        clamped = maxWatchedTime;
+      }
+
+      activeCueIndex = -1; // Force caption & TTS re-evaluation at new timestamp
+      if (isSimulating) {
+        simTime = clamped;
+        handleTimeUpdate(simTime);
+      } else {
+        video.currentTime = clamped;
+        handleTimeUpdate(clamped);
+      }
+    }
+
+    // Unified Play / Pause Helpers
+    function startPlayback() {
+      endModal.style.display = "none";
+
+      if (videoFailed || isSimulating) {
+        isSimulating = true;
+        simPlaying = true;
+        playPauseBtn.textContent = "⏸ Pause";
+        simulateBtn.style.display = "none";
+
+        if (!simInterval) {
+          handleTimeUpdate(simTime);
+          simInterval = setInterval(() => {
+            if (!simPlaying) return;
+            simTime += 0.25;
+            if (simTime >= TOTAL_DURATION) {
+              simTime = TOTAL_DURATION;
+              handleTimeUpdate(simTime);
+              onLessonComplete();
+              return;
+            }
+            handleTimeUpdate(simTime);
+          }, 250);
+        }
+      } else {
+        video.play().catch(() => {});
+      }
+    }
+
+    function pausePlayback() {
+      window.speechSynthesis.cancel();
+      if (isSimulating) {
+        simPlaying = false;
+        playPauseBtn.textContent = "▶ Play";
+      } else {
+        video.pause();
+      }
+    }
+
+    // Handle completion: save to localStorage and show Pop-up Modal
+    function onLessonComplete() {
+      pausePlayback();
+      if (simInterval) {
+        clearInterval(simInterval);
+        simInterval = null;
+      }
+
+      isCompleted = true;
+      localStorage.setItem(STORAGE_KEY, "true");
+      updateModeUI();
+
+      captionBox.textContent = "";
+      captionBox.classList.add("empty");
+      endModal.style.display = "flex";
+    }
+
+    // Synchronize captions, progress bar, slider, and TTS
+    function handleTimeUpdate(currentTime) {
+      if (currentTime > maxWatchedTime) {
+        maxWatchedTime = currentTime;
+      }
+
+      const duration = (!isSimulating && video.duration && !isNaN(video.duration))
+        ? video.duration
+        : TOTAL_DURATION;
+
+      timeDisplay.textContent = `${formatTime(currentTime)} / ${formatTime(duration)}`;
+
+      const pct = Math.min(100, (currentTime / duration) * 100);
+      progressBarFill.style.width = `${pct}%`;
+
+      rewatchSlider.max = duration;
+      rewatchSlider.value = currentTime;
+
+      const foundIndex = captionsData.findIndex(
+        cue => currentTime >= cue.start && currentTime <= cue.end
+      );
+
+      if (foundIndex !== activeCueIndex) {
+        activeCueIndex = foundIndex;
+        renderTranscript();
+
+        if (activeCueIndex !== -1) {
+          const cue = captionsData[activeCueIndex];
+          captionBox.textContent = cue.display;
+          captionBox.classList.remove("empty");
+
+          const isPlayingNow = isSimulating ? simPlaying : !video.paused;
+          if (isPlayingNow) {
+            speakCaption(cue.speak);
+          }
+        } else {
+          captionBox.textContent = "";
+          captionBox.classList.add("empty");
+        }
+      }
+    }
+
+    // Prevent native seeking forward on <video> if someone uses keyboard shortcuts
+    video.addEventListener("seeking", () => {
+      if (!isRewatchMode && video.currentTime > maxWatchedTime + 0.5) {
+        video.currentTime = maxWatchedTime;
+      }
+    });
+
+    video.addEventListener("timeupdate", () => {
+      if (!isSimulating) {
+        handleTimeUpdate(video.currentTime);
+      }
+    });
+
+    video.addEventListener("play", () => {
+      playPauseBtn.textContent = "⏸ Pause";
+      if (activeCueIndex !== -1) {
+        speakCaption(captionsData[activeCueIndex].speak);
+      }
+    });
+
+    video.addEventListener("pause", () => {
+      playPauseBtn.textContent = "▶ Play";
+      window.speechSynthesis.cancel();
+    });
+
+    video.addEventListener("ended", () => {
+      onLessonComplete();
+    });
+
+    video.addEventListener("error", () => {
+      videoFailed = true;
+      videoFallback.style.display = "flex";
+    });
+
+    // Control Button Events
+    playPauseBtn.addEventListener("click", () => {
+      const isPlayingNow = isSimulating ? simPlaying : !video.paused;
+      if (isPlayingNow) {
+        pausePlayback();
+      } else {
+        startPlayback();
+      }
+    });
+
+    // Rewind 5 seconds button
+    rewind5Btn.addEventListener("click", () => {
+      const currentPos = isSimulating ? simTime : video.currentTime;
+      seekTo(currentPos - 5);
+      const isPlayingNow = isSimulating ? simPlaying : !video.paused;
+      if (isPlayingNow && activeCueIndex !== -1) {
+        speakCaption(captionsData[activeCueIndex].speak);
+      }
+    });
+
+    // Rewatch Mode Slider (forward & backward scrubbing)
+    rewatchSlider.addEventListener("input", () => {
+      if (!isRewatchMode) return;
+      seekTo(parseFloat(rewatchSlider.value));
+    });
+
+    // Toggle TTS On/Off
+    toggleTtsBtn.addEventListener("click", () => {
+      ttsEnabled = !ttsEnabled;
+      toggleTtsBtn.textContent = ttsEnabled ? "🔊 TTS: ON" : "🔇 TTS: OFF";
+      if (!ttsEnabled) {
+        window.speechSynthesis.cancel();
+      } else if (activeCueIndex !== -1) {
+        speakCaption(captionsData[activeCueIndex].speak);
+      }
+    });
+
+    // Simulate Timeline Button (for testing without lesson1.mp4)
+    simulateBtn.addEventListener("click", () => {
+      video.pause();
+      isSimulating = true;
+      simTime = 0;
+      activeCueIndex = -1;
+      startPlayback();
+    });
+
+    // End-of-Lesson Pop-Up Buttons
+    nextLessonBtn.addEventListener("click", () => {
+      window.location.href = "index.html";
+    });
+
+    rewatchBtn.addEventListener("click", () => {
+      endModal.style.display = "none";
+      isRewatchMode = true;
+      updateModeUI();
+      seekTo(0);
+      startPlayback();
+    });
+
+    // Initialize UI on load
+    updateModeUI();
+  </script>
+</body>
+</html>
