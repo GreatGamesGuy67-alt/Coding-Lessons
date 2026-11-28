@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Course - Lesson 1: Intro</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1.5rem 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    header span.badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Fallback overlay if local video file isn't found yet */
+    .video-fallback {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+    }
+
+    .video-fallback code {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent);
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      margin-top: 0.5rem;
+      display: inline-block;
+    }
+
+    /* Live Caption Overlay */
+    .caption-overlay {
+      position: absolute;
+      bottom: 56px;
+      left: 5%;
+      right: 5%;
+      text-align: center;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .caption-box {
+      display: inline-block;
+      background: rgba(0, 0, 0, 0.82);
+      color: #ffffff;
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      font-size: clamp(0.95rem, 2.2vw, 1.25rem);
+      line-height: 1.4;
+      max-width: 90%;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.2s ease;
+    }
+
+    .caption-box.empty {
+      opacity: 0;
+    }
+
+    /* Controls & TTS Bar */
+    .controls-panel {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: var(--card-bg);
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.secondary {
+      background: #334155;
+      color: var(--text-main);
+    }
+
+    button.secondary:hover {
+      background: #475569;
+    }
+
+    .voice-selector {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      flex: 1;
+      min-width: 240px;
+      justify-content: flex-end;
+    }
+
+    label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    select {
+      background: #0f172a;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 0.55rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      max-width: 100%;
+      cursor: pointer;
+    }
+
+    .status-bar {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Interactive Transcript */
+    .transcript-section {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .transcript-section h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .cue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .cue-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      background: rgba(30, 41, 59, 0.6);
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cue-item:hover {
+      background: rgba(51, 65, 85, 0.7);
+    }
+
+    .cue-item.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent);
+    }
+
+    .cue-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.8rem;
+      color: var(--accent);
+      white-space: nowrap;
+      padding-top: 0.15rem;
+    }
+
+    .cue-text {
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Lesson 1: Diving &lt;head&gt; First into HTML</h1>
+      <span class="badge">HTML5 Course</span>
+    </header>
+
+    <div class="video-wrapper">
+      <!-- Loads your requested video file -->
+      <video id="lessonVideo" src="lessons/html/lesson1.mp4" controls playsinline></video>
+
+      <!-- Shown if lessons/html/lesson1.mp4 is missing locally -->
+      <div id="videoFallback" class="video-fallback">
+        <p><strong>Video file not found at:</strong></p>
+        <code>lessons/html/lesson1.mp4</code>
+        <p style="margin-top: 0.75rem; font-size: 0.85rem;">
+          Place your MP4 file in that folder, or use <strong>Simulate Timeline</strong> below to preview the captions &amp; Google TTS right now!
+        </p>
+      </div>
+
+      <!-- On-screen Captions -->
+      <div class="caption-overlay">
+        <div id="captionBox" class="caption-box empty"></div>
+      </div>
+    </div>
+
+    <div class="controls-panel">
+      <div class="control-row">
+        <div class="btn-group">
+          <button id="toggleTtsBtn" type="button">🔊 TTS: ON</button>
+          <button id="simulateBtn" class="secondary" type="button">▶ Simulate Timeline (No Video)</button>
+          <button id="stopSimBtn" class="secondary" type="button" style="display:none;">⏹ Stop Simulation</button>
+        </div>
+
+        <div class="voice-selector">
+          <label for="voiceSelect">Voice:</label>
+          <select id="voiceSelect">
+            <option value="">Loading Google voices...</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <span id="voiceStatus">Initializing speech synthesis...</span>
+        <span id="timeDisplay">0:00 / 1:25</span>
+      </div>
+    </div>
+
+    <div class="transcript-section">
+      <h2>Lesson Captions &amp; Timestamps (Click to Jump)</h2>
+      <div id="cueList" class="cue-list"></div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Caption Timeline Data (in seconds)
+    // "display" is shown on screen; "speak" is formatted so TTS reads tags & jokes naturally
+    const captionsData = [
+      {
+        start: 0,
+        end: 3.9,
+        display: "{intro music}",
+        speak: null // Don't speak "{intro music}" out loud
+      },
+      {
+        start: 4,
+        end: 9.9,
+        display: "Today we will dive <head> first into the world of HTML!",
+        speak: "Today we will dive head first into the world of HTML!"
+      },
+      {
+        start: 10,
+        end: 16.9,
+        display: "First, every HTML needs a <!DOCTYPE html> tag.",
+        speak: "First, every HTML needs a doc type HTML tag."
+      },
+      {
+        start: 17,
+        end: 30.9,
+        display: "So we add that here, after we need a <head> and <meta charset> tag.",
+        speak: "So we add that here, after we need a head and meta char set tag."
+      },
+      {
+        start: 31,
+        end: 45.9,
+        display: "After the charset tag we need a <style> tag and a body style tag.",
+        speak: "After the charset tag we need a style tag and a body style tag."
+      },
+      {
+        start: 46,
+        end: 60.9,
+        display: "Then we will assign background-color: #f5f5f5 or any other color you want — the next lesson will be on colors.",
+        speak: "Then we will assign background color hashtag f5 f5 f5 or any other color you want, the next lesson will be on colors."
+      },
+      {
+        start: 61,
+        end: 79.9,
+        display: "Then close your style tag with a </style> and add a </head>, a <body>, and then a closing </body> and a closing </html>.",
+        speak: "Then close your style tag with a slash style and add a slash head, a body, and then a closing body and a closing HTML."
+      },
+      {
+        start: 80,
+        end: 85,
+        display: "{outro music}",
+        speak: null // Don't speak "{outro music}" out loud
+      }
+    ];
+
+    // DOM Elements
+    const video = document.getElementById("lessonVideo");
+    const videoFallback = document.getElementById("videoFallback");
+    const captionBox = document.getElementById("captionBox");
+    const cueList = document.getElementById("cueList");
+    const voiceSelect = document.getElementById("voiceSelect");
+    const voiceStatus = document.getElementById("voiceStatus");
+    const timeDisplay = document.getElementById("timeDisplay");
+    const toggleTtsBtn = document.getElementById("toggleTtsBtn");
+    const simulateBtn = document.getElementById("simulateBtn");
+    const stopSimBtn = document.getElementById("stopSimBtn");
+
+    // State
+    let ttsEnabled = true;
+    let activeCueIndex = -1;
+    let availableVoices = [];
+    let selectedVoice = null;
+    let simInterval = null;
+    let simTime = 0;
+
+    // Format seconds as M:SS
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    // Build clickable transcript list
+    function renderTranscript() {
+      cueList.innerHTML = "";
+      captionsData.forEach((cue, idx) => {
+        const item = document.createElement("div");
+        item.className = "cue-item";
+        item.dataset.index = idx;
+        item.innerHTML = `
+          <span class="cue-time">${formatTime(cue.start)} - ${formatTime(Math.floor(cue.end))}</span>
+          <span class="cue-text">${escapeHtml(cue.display)}</span>
+        `;
+        item.addEventListener("click", () => {
+          if (simInterval) {
+            simTime = cue.start;
+            handleTimeUpdate(simTime);
+          } else {
+            video.currentTime = cue.start;
+            video.play().catch(() => {});
+          }
+        });
+        cueList.appendChild(item);
+      });
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    // Load voices and prioritize Google TTS voices (e.g., Google US English / Google UK English)
+    function populateVoices() {
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+
+      availableVoices = voices;
+      voiceSelect.innerHTML = "";
+
+      // Sort so Google voices appear at the very top
+      const sorted = [...voices].sort((a, b) => {
+        const aGoogle = a.name.toLowerCase().includes("google") ? 0 : 1;
+        const bGoogle = b.name.toLowerCase().includes("google") ? 0 : 1;
+        return aGoogle - bGoogle;
+      });
+
+      let preferredIndex = 0;
+      sorted.forEach((voice, i) => {
+        const option = document.createElement("option");
+        option.value = voice.name;
+        option.textContent = `${voice.name} (${voice.lang})`;
+        voiceSelect.appendChild(option);
+
+        // Auto-select Google US English or first Google English voice
+        if (
+          preferredIndex === 0 &&
+          voice.name.toLowerCase().includes("google") &&
+          voice.lang.startsWith("en")
+        ) {
+          preferredIndex = i;
+        }
+      });
+
+      voiceSelect.selectedIndex = preferredIndex;
+      selectedVoice = sorted[preferredIndex];
+      voiceStatus.textContent = `Active Voice: ${selectedVoice.name}`;
+    }
+
+    // Browsers load voices asynchronously
+    populateVoices();
+    if (typeof speechSynthesis !== "undefined" && speechSynthesis.onvoiceschanged !== undefined) {
+      speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    voiceSelect.addEventListener("change", () => {
+      selectedVoice = availableVoices.find(v => v.name === voiceSelect.value) || null;
+      if (selectedVoice) {
+        voiceStatus.textContent = `Active Voice: ${selectedVoice.name}`;
+      }
+    });
+
+    // Speak caption using selected Google TTS voice
+    function speakCaption(text) {
+      if (!ttsEnabled || !text || !("speechSynthesis" in window)) return;
+
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+
+      if (selectedVoice) {
+        utterance.voice = selectedVoice;
+      }
+      // Slightly natural pacing so it fits comfortably inside the caption window
+      utterance.rate = 1.02;
+      utterance.pitch = 1.0;
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // Synchronize captions and TTS with current playback time
+    function handleTimeUpdate(currentTime) {
+      timeDisplay.textContent = `${formatTime(currentTime)} / 1:25`;
+
+      const foundIndex = captionsData.findIndex(
+        cue => currentTime >= cue.start && currentTime <= cue.end
+      );
+
+      if (foundIndex !== activeCueIndex) {
+        activeCueIndex = foundIndex;
+
+        // Update transcript highlight
+        document.querySelectorAll(".cue-item").forEach((el, idx) => {
+          el.classList.toggle("active", idx === activeCueIndex);
+        });
+
+        if (activeCueIndex !== -1) {
+          const cue = captionsData[activeCueIndex];
+          captionBox.textContent = cue.display;
+          captionBox.classList.remove("empty");
+          speakCaption(cue.speak);
+        } else {
+          captionBox.textContent = "";
+          captionBox.classList.add("empty");
+        }
+      }
+    }
+
+    // Video Event Listeners
+    video.addEventListener("timeupdate", () => {
+      if (!simInterval) {
+        handleTimeUpdate(video.currentTime);
+      }
+    });
+
+    video.addEventListener("pause", () => {
+      window.speechSynthesis.cancel();
+    });
+
+    video.addEventListener("ended", () => {
+      window.speechSynthesis.cancel();
+      activeCueIndex = -1;
+    });
+
+    video.addEventListener("error", () => {
+      videoFallback.style.display = "flex";
+    });
+
+    // Toggle TTS On/Off
+    toggleTtsBtn.addEventListener("click", () => {
+      ttsEnabled = !ttsEnabled;
+      toggleTtsBtn.textContent = ttsEnabled ? "🔊 TTS: ON" : "🔇 TTS: OFF";
+      if (!ttsEnabled) {
+        window.speechSynthesis.cancel();
+      } else if (activeCueIndex !== -1) {
+        speakCaption(captionsData[activeCueIndex].speak);
+      }
+    });
+
+    // Simulation Mode (lets you test the 0:00 - 1:25 captions & TTS even before adding lesson1.mp4)
+    simulateBtn.addEventListener("click", () => {
+      video.pause();
+      if (simInterval) clearInterval(simInterval);
+
+      simTime = 0;
+      activeCueIndex = -1;
+      simulateBtn.style.display = "none";
+      stopSimBtn.style.display = "inline-flex";
+
+      handleTimeUpdate(simTime);
+      simInterval = setInterval(() => {
+        simTime += 0.25;
+        if (simTime > 85) {
+          stopSimulation();
+          return;
+        }
+        handleTimeUpdate(simTime);
+      }, 250);
+    });
+
+    function stopSimulation() {
+      if (simInterval) {
+        clearInterval(simInterval);
+        simInterval = null;
+      }
+      window.speechSynthesis.cancel();
+      simulateBtn.style.display = "inline-flex";
+      stopSimBtn.style.display = "none";
+      activeCueIndex = -1;
+      captionBox.classList.add("empty");
+    }
+
+    stopSimBtn.addEventListener("click", stopSimulation);
+
+    // Initialize transcript
+    renderTranscript();
+  </script>
+</body>
+</html>
