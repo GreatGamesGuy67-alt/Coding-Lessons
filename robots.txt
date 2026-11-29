@@ -1,0 +1,14 @@
+# robots.txt for GrapeGreen Lessons (GrapeGreen-Inc)
+# Allows full access strictly for GrapeGreenBot,
+# while blocking all other bots from indexing /lessons/
+
+User-agent: GrapeGreenBot
+Allow: /
+
+User-agent: *
+Allow: /$
+Allow: /index.html
+Allow: /site.html
+Allow: /manifest.json
+Allow: /icons/
+Disallow: /lessons/
