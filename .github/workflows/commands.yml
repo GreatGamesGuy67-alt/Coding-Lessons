@@ -1,0 +1,130 @@
+name: Update PWA Manifest and Service Worker
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pwa-files:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate manifest.json and sw.js
+        run: |
+          # 1. Generate SVG app icons if none exist so PWA install criteria are met
+          mkdir -p icons
+          if [ ! -f icons/icon-192.svg ]; then
+            cat << 'EOF' > icons/icon-192.svg
+          <svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+            <rect width="192" height="192" rx="36" fill="#130f26"/>
+            <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#4ade80" font-family="sans-serif" font-weight="900" font-size="68">GGL</text>
+          </svg>
+          EOF
+          fi
+
+          if [ ! -f icons/icon-512.svg ]; then
+            cat << 'EOF' > icons/icon-512.svg
+          <svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+            <rect width="512" height="512" rx="96" fill="#130f26"/>
+            <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" fill="#4ade80" font-family="sans-serif" font-weight="900" font-size="180">GGL</text>
+          </svg>
+          EOF
+          fi
+
+          # 2. Generate/Update manifest.json for GrapeGreen Lessons
+          cat << 'EOF' > manifest.json
+          {
+            "name": "GrapeGreen Lessons",
+            "short_name": "GGL",
+            "description": "Interactive HTML, CSS, JS & Python coding courses and sandbox.",
+            "start_url": "./index.html",
+            "scope": "./",
+            "display": "standalone",
+            "orientation": "any",
+            "background_color": "#090714",
+            "theme_color": "#130f26",
+            "icons": [
+              {
+                "src": "./icons/icon-192.svg",
+                "sizes": "192x192",
+                "type": "image/svg+xml",
+                "purpose": "any maskable"
+              },
+              {
+                "src": "./icons/icon-512.svg",
+                "sizes": "512x512",
+                "type": "image/svg+xml",
+                "purpose": "any maskable"
+              }
+            ]
+          }
+          EOF
+
+          # 3. Collect all HTML/JSON/SVG lesson files in repo to cache in sw.js
+          ASSET_LIST=$(find . -maxdepth 4 -type f \( -name "*.html" -o -name "*.json" -o -name "*.svg" \) ! -path "./.git/*" | sed 's|^\./|  "./|' | sed 's|$|",|' | sort)
+          CACHE_VER="ggl-cache-$(date +%s)"
+
+          cat << EOF > sw.js
+          const CACHE_NAME = "${CACHE_VER}";
+          const CORE_ASSETS = [
+            "./",
+          ${ASSET_LIST}
+          ];
+
+          self.addEventListener("install", (event) => {
+            event.waitUntil(
+              caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
+            );
+            self.skipWaiting();
+          });
+
+          self.addEventListener("activate", (event) => {
+            event.waitUntil(
+              caches.keys().then((keys) =>
+                Promise.all(
+                  keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))
+                )
+              )
+            );
+            self.clients.claim();
+          });
+
+          self.addEventListener("fetch", (event) => {
+            if (event.request.method !== "GET") return;
+            event.respondWith(
+              caches.match(event.request).then((cached) => {
+                const networkFetch = fetch(event.request)
+                  .then((response) => {
+                    if (response && response.status === 200 && response.type === "basic") {
+                      const clone = response.clone();
+                      caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+                    }
+                    return response;
+                  })
+                  .catch(() => cached);
+                return cached || networkFetch;
+              })
+            );
+          });
+          EOF
+
+      - name: Commit updated manifest.json and sw.js
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json sw.js icons/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update PWA manifest.json and sw.js"
+            git push
+          else
+            echo "No PWA file changes to commit."
+          fi
