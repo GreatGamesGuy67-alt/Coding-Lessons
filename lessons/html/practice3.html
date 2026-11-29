@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GrapeGreen Lessons — Practice 3: Personal Page</title>
+  <style>
+    :root {
+      --bg-dark: #090714;
+      --bg-panel: #130f26;
+      --bg-elevated: #1c1638;
+      --purple-main: #9333ea;
+      --purple-light: #c084fc;
+      --green-main: #22c55e;
+      --green-light: #4ade80;
+      --gold: #facc15;
+      --danger: #ef4444;
+      --text-main: #f8fafc;
+      --text-muted: #a1a1aa;
+      --border: #2e2459;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    header {
+      background: var(--bg-panel);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--purple-main), var(--green-main));
+      color: #fff;
+      font-weight: 900;
+      font-size: 0.85rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      letter-spacing: 0.06em;
+    }
+
+    header h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: rgba(147, 51, 234, 0.18);
+      border: 1px solid var(--purple-light);
+      color: var(--purple-light);
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .timer-pill.warning {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: var(--danger);
+      color: #fca5a5;
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 0.5rem 0.95rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    button:hover {
+      filter: brightness(1.1);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--green-main), #16a34a);
+      color: #052e16;
+      font-weight: 700;
+    }
+
+    /* Anti-Paste Toast Banner */
+    .paste-toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-14px);
+      background: #450a0a;
+      color: #fecaca;
+      border: 2px solid var(--danger);
+      padding: 0.7rem 1.35rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 12px 30px rgba(239, 68, 68, 0.45);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .paste-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Goal Checklist Bar */
+    .goals-bar {
+      background: #0e0b1d;
+      border-bottom: 1px solid var(--border);
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .goals-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .goal-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .goal-chip.done {
+      background: rgba(34, 197, 94, 0.16);
+      border-color: var(--green-main);
+      color: var(--green-light);
+      font-weight: 600;
+    }
+
+    .goal-chip code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(0, 0, 0, 0.35);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+      color: inherit;
+    }
+
+    /* Split Editor + Live Preview Workspace */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      min-height: 0;
+    }
+
+    @media (max-width: 860px) {
+      .workspace {
+        grid-template-columns: 1fr;
+        grid-template-rows: 1fr 1fr;
+      }
+    }
+
+    .editor-pane {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      min-height: 0;
+    }
+
+    .pane-header {
+      background: var(--bg-panel);
+      padding: 0.45rem 1rem;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    #monacoContainer {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .preview-pane {
+      display: flex;
+      flex-direction: column;
+      background: #1e1b2e;
+      min-height: 0;
+    }
+
+    .browser-bar {
+      background: #161229;
+      padding: 0.45rem 0.85rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-shrink: 0;
+    }
+
+    .browser-dots {
+      display: flex;
+      gap: 0.35rem;
+    }
+
+    .browser-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #3f3866;
+    }
+
+    .browser-tab {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: var(--text-main);
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    iframe#previewFrame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #ffffff;
+    }
+
+    /* Click-to-Close Intro Modal & Result Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 12, 0.86);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .intro-card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--bg-panel);
+      border: 2px solid var(--purple-light);
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65), 0 0 35px rgba(147, 51, 234, 0.25);
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .intro-pill {
+      display: inline-block;
+      background: rgba(74, 222, 128, 0.15);
+      color: var(--green-light);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .intro-card h2 {
+      font-size: 1.45rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .intro-card p {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+      line-height: 1.5;
+      margin-bottom: 0.9rem;
+    }
+
+    .mission-box {
+      background: var(--bg-dark);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem 1rem;
+      text-align: left;
+      margin-bottom: 0.85rem;
+    }
+
+    .mission-box h3 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--green-light);
+      margin-bottom: 0.5rem;
+    }
+
+    .mission-box ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .mission-box code {
+      color: #7dd3fc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.1rem 0.35rem;
+      border-radius: 4px;
+    }
+
+    .hint-box {
+      background: rgba(250, 204, 21, 0.1);
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.15rem;
+      color: #fef08a;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .hint-box code {
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      padding: 0.15rem 0.45rem;
+      border-radius: 5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 700;
+    }
+
+    .start-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 0.85rem 1.25rem;
+      font-size: 1rem;
+      background: linear-gradient(135deg, var(--purple-main), var(--green-main));
+      color: #fff;
+      font-weight: 800;
+      border-radius: 12px;
+    }
+
+    .result-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-panel);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.7);
+    }
+
+    .result-card.failed {
+      border-color: var(--danger);
+    }
+
+    .result-icon {
+      font-size: 3rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .result-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 1.35rem;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Anti-Paste Warning Toast -->
+  <div id="pasteToast" class="paste-toast" role="alert">
+    🚫 nice try pasting, don't use chatgpt
+  </div>
+
+  <!-- Click-to-Close Quick Intro Modal -->
+  <div id="introModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="intro-card" id="introCard">
+      <span class="intro-pill">HTML Practice 3 • 5:00 Max Time</span>
+      <h2>Build Your Personal Page</h2>
+      <p>Use the skeleton in the editor to build a complete personal page using everything you learned in Lesson 3!</p>
+
+      <div class="mission-box">
+        <h3>Your 6 Mission Goals:</h3>
+        <ul>
+          <li>• Add a page <code>&lt;title&gt;...&lt;/title&gt;</code> inside <code>&lt;head&gt;</code></li>
+          <li>• Set the page background color to <code>yellow</code></li>
+          <li>• Add an <code>&lt;h1&gt;</code> heading ending with <code>Page</code> (e.g. <code>&lt;h1&gt;Alex Page&lt;/h1&gt;</code>)</li>
+          <li>• Add a <code>&lt;p&gt;</code> about you that includes <code>"i can code"</code> and a <code>&lt;br&gt;</code> line break</li>
+          <li>• Add a link: <code>&lt;a href="https://Google.com"&gt;...&lt;/a&gt;</code></li>
+          <li>• Add a <code>&lt;footer&gt;</code> containing <code>"made with GrapeGreen"</code></li>
+        </ul>
+      </div>
+
+      <div class="hint-box">
+        💡 <strong>Quick Hint:</strong> Put <code>&lt;br&gt;</code> right inside your <code>&lt;p&gt;</code> tag (for example: <code>&lt;p&gt;Hi! My name is Alex.&lt;br&gt;i can code&lt;/p&gt;</code>) — no pasting allowed!
+      </div>
+
+      <button type="button" class="start-btn" id="startPracticeBtn">
+        ✕ Close Intro &amp; Start 5:00 Practice →
+      </button>
+    </div>
+  </div>
+
+  <!-- Completion Modal -->
+  <div id="successModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="result-card">
+      <div class="result-icon">🏆</div>
+      <h2 style="color: var(--gold);">Practice 3 Completed!</h2>
+      <p id="successStats">Awesome job! You built your personal page with a yellow background, title, heading, paragraph with &lt;br&gt;, Google link, and GrapeGreen footer.</p>
+      <div class="result-actions">
+        <button type="button" class="btn-primary" id="returnHubBtn">Return to Course Hub →</button>
+        <button type="button" class="btn-secondary" id="keepCodingBtn">Keep Coding</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Time Expired Modal -->
+  <div id="timeoutModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="result-card failed">
+      <div class="result-icon">⏰</div>
+      <h2 style="color: #fca5a5;">Time's Up!</h2>
+      <p>The 5-minute practice timer ran out before all 6 goals were met. Reset the timer and try again!</p>
+      <div class="result-actions">
+        <button type="button" class="btn-primary" id="retryBtn">↻ Try Again (5:00)</button>
+        <button type="button" class="btn-secondary" onclick="window.location.href='../../index.html'">Back to Hub</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header>
+    <div class="brand-group">
+      <span class="brand-badge">GGL</span>
+      <h1>Practice 3: Personal Page Challenge</h1>
+    </div>
+
+    <div id="timerPill" class="timer-pill">
+      <span>⏱</span>
+      <span id="timerText">05:00</span>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" class="btn-secondary" id="showIntroBtn">💡 Hint</button>
+      <button type="button" class="btn-secondary" id="resetCodeBtn">↺ Reset Skeleton</button>
+      <button type="button" class="btn-secondary" onclick="window.location.href='../../index.html'">← Course Hub</button>
+    </div>
+  </header>
+
+  <!-- Live Goals Checklist -->
+  <div class="goals-bar">
+    <div class="goals-list">
+      <div id="goalTitle" class="goal-chip">⬜ 1. Add <code>&lt;title&gt;</code></div>
+      <div id="goalBg" class="goal-chip">⬜ 2. <code>yellow</code> background</div>
+      <div id="goalH1" class="goal-chip">⬜ 3. <code>&lt;h1&gt;*username* Page&lt;/h1&gt;</code></div>
+      <div id="goalP" class="goal-chip">⬜ 4. <code>&lt;p&gt;</code> with <code>&lt;br&gt;</code> &amp; <code>"i can code"</code></div>
+      <div id="goalLink" class="goal-chip">⬜ 5. <code>href="https://Google.com"</code></div>
+      <div id="goalFooter" class="goal-chip">⬜ 6. <code>&lt;footer&gt;</code> <code>"made with GrapeGreen"</code></div>
+    </div>
+    <button type="button" class="btn-primary" id="checkSolutionBtn">✓ Submit &amp; Check</button>
+  </div>
+
+  <!-- Split Monaco Editor & Live Output -->
+  <main class="workspace">
+    <section class="editor-pane">
+      <div class="pane-header">
+        <span>📄 index.html (Monaco Editor — Paste Disabled)</span>
+        <span id="liveStatusText">Waiting to start...</span>
+      </div>
+      <div id="monacoContainer"></div>
+    </section>
+
+    <section class="preview-pane">
+      <div class="browser-bar">
+        <div class="browser-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div id="browserTabTitle" class="browser-tab">Untitled Tab</div>
+      </div>
+      <iframe id="previewFrame" title="Live HTML Output"></iframe>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs/loader.js"></script>
+  <script>
+    const MAX_SECONDS = 300; // 5 minutes
+    const STORAGE_KEY = "ggl_html_practice_3";
+
+    const starterCode = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Add your <title> tag here -->
+
+  <style>
+    body {
+      /* Set background-color to yellow */
+
+    }
+  </style>
+</head>
+<body>
+  <!-- 1. Add <h1>YourName Page</h1> -->
+
+  <!-- 2. Add <p> about you with a <br> and "i can code" -->
+
+  <!-- 3. Add a link to https://Google.com -->
+
+  <!-- 4. Add <footer>made with GrapeGreen</footer> -->
+
+</body>
+</html>`;
+
+    let editor = null;
+    let remainingSeconds = MAX_SECONDS;
+    let timerInterval = null;
+    let practiceStarted = false;
+    let practiceCompleted = false;
+    let pasteToastTimeout = null;
+
+    const introModal = document.getElementById("introModal");
+    const introCard = document.getElementById("introCard");
+    const startPracticeBtn = document.getElementById("startPracticeBtn");
+    const showIntroBtn = document.getElementById("showIntroBtn");
+    const resetCodeBtn = document.getElementById("resetCodeBtn");
+    const checkSolutionBtn = document.getElementById("checkSolutionBtn");
+    const timerPill = document.getElementById("timerPill");
+    const timerText = document.getElementById("timerText");
+    const liveStatusText = document.getElementById("liveStatusText");
+    const browserTabTitle = document.getElementById("browserTabTitle");
+    const previewFrame = document.getElementById("previewFrame");
+    const pasteToast = document.getElementById("pasteToast");
+
+    const goalTitle = document.getElementById("goalTitle");
+    const goalBg = document.getElementById("goalBg");
+    const goalH1 = document.getElementById("goalH1");
+    const goalP = document.getElementById("goalP");
+    const goalLink = document.getElementById("goalLink");
+    const goalFooter = document.getElementById("goalFooter");
+
+    const successModal = document.getElementById("successModal");
+    const successStats = document.getElementById("successStats");
+    const returnHubBtn = document.getElementById("returnHubBtn");
+    const keepCodingBtn = document.getElementById("keepCodingBtn");
+    const timeoutModal = document.getElementById("timeoutModal");
+    const retryBtn = document.getElementById("retryBtn");
+
+    function triggerPasteWarning() {
+      pasteToast.classList.add("show");
+      if (pasteToastTimeout) clearTimeout(pasteToastTimeout);
+      pasteToastTimeout = setTimeout(() => {
+        pasteToast.classList.remove("show");
+      }, 2800);
+    }
+
+    // Block document-level paste events anywhere on the page
+    document.addEventListener("paste", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      triggerPasteWarning();
+    }, true);
+
+    // Load Monaco Editor 0.33.0
+    require.config({
+      paths: {
+        vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs"
+      }
+    });
+
+    require(["vs/editor/editor.main"], function () {
+      editor = monaco.editor.create(document.getElementById("monacoContainer"), {
+        value: starterCode,
+        language: "html",
+        theme: "vs-dark",
+        fontSize: 15,
+        minimap: { enabled: false },
+        automaticLayout: true,
+        scrollBeyondLastLine: false,
+        padding: { top: 12 }
+      });
+
+      // Intercept Ctrl+V / Cmd+V inside Monaco Editor
+      editor.onKeyDown((e) => {
+        const isPasteShortcut =
+          (e.ctrlKey || e.metaKey) && e.keyCode === monaco.KeyCode.KeyV;
+        const isShiftInsert =
+          e.shiftKey && e.keyCode === monaco.KeyCode.Insert;
+
+        if (isPasteShortcut || isShiftInsert) {
+          e.preventDefault();
+          e.stopPropagation();
+          triggerPasteWarning();
+        }
+      });
+
+      // Intercept Monaco DOM paste & context-menu paste
+      const editorDom = editor.getDomNode();
+      if (editorDom) {
+        editorDom.addEventListener("paste", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          triggerPasteWarning();
+        }, true);
+      }
+
+      editor.onDidChangeModelContent(() => {
+        updatePreviewAndValidate(false);
+      });
+
+      updatePreviewAndValidate(false);
+    });
+
+    function formatClock(totalSec) {
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(() => {
+        if (practiceCompleted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        remainingSeconds--;
+        timerText.textContent = formatClock(Math.max(0, remainingSeconds));
+
+        if (remainingSeconds <= 30) {
+          timerPill.classList.add("warning");
+        }
+
+        if (remainingSeconds <= 0) {
+          clearInterval(timerInterval);
+          timeoutModal.classList.remove("hidden");
+        }
+      }, 1000);
+    }
+
+    function closeIntroAndBegin() {
+      introModal.classList.add("hidden");
+      if (!practiceStarted) {
+        practiceStarted = true;
+        liveStatusText.textContent = "Timer running — type your HTML!";
+        startTimer();
+      }
+      if (editor) editor.focus();
+    }
+
+    introCard.addEventListener("click", closeIntroAndBegin);
+    startPracticeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeIntroAndBegin();
+    });
+
+    showIntroBtn.addEventListener("click", () => {
+      introModal.classList.remove("hidden");
+    });
+
+    resetCodeBtn.addEventListener("click", () => {
+      if (editor) {
+        editor.setValue(starterCode);
+        editor.focus();
+      }
+    });
+
+    retryBtn.addEventListener("click", () => {
+      timeoutModal.classList.add("hidden");
+      remainingSeconds = MAX_SECONDS;
+      timerText.textContent = formatClock(remainingSeconds);
+      timerPill.classList.remove("warning");
+      practiceCompleted = false;
+      practiceStarted = true;
+      if (editor) {
+        editor.setValue(starterCode);
+        editor.focus();
+      }
+      startTimer();
+    });
+
+    function updatePreviewAndValidate(manualSubmit) {
+      const code = editor ? editor.getValue() : starterCode;
+      previewFrame.srcdoc = code;
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(code, "text/html");
+
+      // 1. Check <title> tag exists and is non-empty
+      const titleEl = doc.querySelector("title");
+      const titleVal = titleEl ? titleEl.textContent.trim() : "";
+      browserTabTitle.textContent = titleVal || "Untitled Tab";
+      const hasTitle = titleVal.length > 0;
+
+      // 2. Check background color is yellow (in <style> or inline body style)
+      const normalizedCode = code.toLowerCase();
+      const hasYellowBg =
+        /background(-color)?\s*:\s*(yellow|#ffff00|#ff0|rgb\(\s*255\s*,\s*255\s*,\s*0\s*\))/i.test(code) ||
+        (doc.body && doc.body.getAttribute("bgcolor") && doc.body.getAttribute("bgcolor").toLowerCase() === "yellow");
+
+      // 3. Check <h1>*username* Page</h1> (has non-empty username before "Page")
+      const h1Elements = Array.from(doc.querySelectorAll("h1"));
+      const hasUsernamePageH1 = h1Elements.some((h1) => {
+        const text = h1.textContent.trim();
+        return /^.+\s+page$/i.test(text);
+      });
+
+      // 4. Check <p> contains <br> and "i can code"
+      const pElements = Array.from(doc.querySelectorAll("p"));
+      const hasValidP = pElements.some((p) => {
+        const hasBr = p.querySelector("br") !== null;
+        const hasPhrase = p.textContent.toLowerCase().includes("i can code");
+        return hasBr && hasPhrase;
+      });
+
+      // 5. Check <a href="https://Google.com"> (case-insensitive on Google.com)
+      const aElements = Array.from(doc.querySelectorAll("a[href]"));
+      const hasGoogleLink = aElements.some((a) => {
+        const href = (a.getAttribute("href") || "").trim().toLowerCase();
+        return href === "https://google.com" || href === "https://google.com/";
+      });
+
+      // 6. Check <footer> contains "made with GrapeGreen"
+      const footerElements = Array.from(doc.querySelectorAll("footer"));
+      const hasGrapeGreenFooter = footerElements.some((f) =>
+        f.textContent.toLowerCase().includes("made with grapegreen")
+      );
+
+      // Update checklist chips
+      goalTitle.classList.toggle("done", hasTitle);
+      goalTitle.innerHTML = `${hasTitle ? "✅" : "⬜"} 1. Add <code>&lt;title&gt;</code>`;
+
+      goalBg.classList.toggle("done", hasYellowBg);
+      goalBg.innerHTML = `${hasYellowBg ? "✅" : "⬜"} 2. <code>yellow</code> background`;
+
+      goalH1.classList.toggle("done", hasUsernamePageH1);
+      goalH1.innerHTML = `${hasUsernamePageH1 ? "✅" : "⬜"} 3. <code>&lt;h1&gt;*username* Page&lt;/h1&gt;</code>`;
+
+      goalP.classList.toggle("done", hasValidP);
+      goalP.innerHTML = `${hasValidP ? "✅" : "⬜"} 4. <code>&lt;p&gt;</code> with <code>&lt;br&gt;</code> &amp; <code>"i can code"</code>`;
+
+      goalLink.classList.toggle("done", hasGoogleLink);
+      goalLink.innerHTML = `${hasGoogleLink ? "✅" : "⬜"} 5. <code>href="https://Google.com"</code>`;
+
+      goalFooter.classList.toggle("done", hasGrapeGreenFooter);
+      goalFooter.innerHTML = `${hasGrapeGreenFooter ? "✅" : "⬜"} 6. <code>&lt;footer&gt;</code> <code>"made with GrapeGreen"</code>`;
+
+      const allPassed =
+        hasTitle &&
+        hasYellowBg &&
+        hasUsernamePageH1 &&
+        hasValidP &&
+        hasGoogleLink &&
+        hasGrapeGreenFooter;
+
+      if (allPassed && !practiceCompleted) {
+        practiceCompleted = true;
+        if (timerInterval) clearInterval(timerInterval);
+        localStorage.setItem(STORAGE_KEY, "true");
+
+        const elapsed = MAX_SECONDS - remainingSeconds;
+        successStats.textContent = `You completed all 6 Practice 3 requirements in ${formatClock(elapsed)}!`;
+        liveStatusText.textContent = "✅ All 6 goals passed!";
+        successModal.classList.remove("hidden");
+      } else if (manualSubmit && !allPassed) {
+        liveStatusText.textContent = "Keep going! Complete all 6 green checkmarks above.";
+      }
+    }
+
+    checkSolutionBtn.addEventListener("click", () => {
+      updatePreviewAndValidate(true);
+    });
+
+    returnHubBtn.addEventListener("click", () => {
+      window.location.href = "../../index.html";
+    });
+
+    keepCodingBtn.addEventListener("click", () => {
+      successModal.classList.add("hidden");
+    });
+  </script>
+</body>
+</html>
