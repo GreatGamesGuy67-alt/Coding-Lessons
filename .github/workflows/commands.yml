@@ -1,18 +1,22 @@
 name: Update PWA Manifest and Service Worker
 
 on:
-  push:
-    branches:
-      - main
-      - master
   workflow_dispatch:
+  issues:
+    types: [opened]
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   build-pwa-files:
     runs-on: ubuntu-latest
+    if: >
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issues' &&
+       github.event.issue.title == '/update_lessons' &&
+       contains(github.event.issue.body, 'API: XLMNS30YU2'))
 
     steps:
       - name: Checkout repository
@@ -128,3 +132,11 @@ jobs:
           else
             echo "No PWA file changes to commit."
           fi
+
+      - name: Close trigger issue
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          gh issue close "$ISSUE_NUMBER" --comment "✅ PWA manifest.json and sw.js have been updated."
