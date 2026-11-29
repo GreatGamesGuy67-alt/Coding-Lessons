@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML Course - Lesson 3: Headings, Text, Links &amp; Footer</title>
+  <style>
+    :root {
+      --bg-color: #0f172a;
+      --card-bg: #1e293b;
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-hover: #0284c7;
+      --success: #22c55e;
+      --border: #334155;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+      padding: 1.5rem 1rem;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 900px;
+      background: var(--card-bg);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    }
+
+    header {
+      padding: 1.15rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    header h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .back-link:hover {
+      color: var(--text-main);
+    }
+
+    span.badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    span.badge.completed {
+      background: rgba(34, 197, 94, 0.2);
+      color: #4ade80;
+    }
+
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: contain;
+    }
+
+    .caption-overlay {
+      position: absolute;
+      bottom: 8%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 780px;
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(6px);
+      color: #fff;
+      padding: 0.75rem 1.25rem;
+      border-radius: 10px;
+      text-align: center;
+      font-size: 1.1rem;
+      line-height: 1.45;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    }
+
+    .caption-overlay.hidden {
+      opacity: 0;
+    }
+
+    .controls-panel {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      background: var(--card-bg);
+    }
+
+    .scrubber-container {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .scrubber-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    input[type="range"]#seekSlider {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 8px;
+    }
+
+    .hidden-control {
+      display: none !important;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    button {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 0.6rem 1.1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.secondary {
+      background: #334155;
+      color: var(--text-main);
+    }
+
+    button.secondary:hover {
+      background: #475569;
+    }
+
+    .video-error {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      background: rgba(15, 23, 42, 0.94);
+      color: var(--text-muted);
+      gap: 0.75rem;
+    }
+
+    .video-error strong {
+      color: #f87171;
+      font-size: 1.05rem;
+    }
+
+    code {
+      background: rgba(15, 23, 42, 0.8);
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+      color: #7dd3fc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <h1>Lesson 3: Headings, Text, Links &amp; Footer</h1>
+      <div class="header-actions">
+        <span id="completionBadge" class="badge">HTML Course</span>
+        <a href="../../index.html" class="back-link">← Course Hub</a>
+      </div>
+    </header>
+
+    <div class="video-wrapper">
+      <video id="lessonVideo" src="lesson3.mp4" playsinline preload="metadata"></video>
+
+      <div id="captionOverlay" class="caption-overlay hidden"></div>
+
+      <div id="videoError" class="video-error">
+        <strong>Video file not found at <code>lessons/html/lesson3.mp4</code></strong>
+        <p>Place <code>lesson3.mp4</code> in the <code>lessons/html/</code> folder next to this HTML file.</p>
+      </div>
+    </div>
+
+    <div class="controls-panel">
+      <div class="scrubber-container">
+        <div class="scrubber-header">
+          <span id="modeLabel">First Watch (Start/Pause &amp; -5s rewind only)</span>
+          <span id="timeDisplay">0:00 / 1:58</span>
+        </div>
+        <input type="range" id="seekSlider" class="hidden-control" min="0" max="118" step="0.1" value="0" aria-label="Seek timeline">
+      </div>
+
+      <div class="control-row">
+        <div class="btn-group">
+          <button id="playPauseBtn" type="button">▶ Start</button>
+          <button id="rewind5Btn" class="secondary" type="button">↺ -5s</button>
+          <button id="forward5Btn" class="secondary hidden-control" type="button">↻ +5s</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const LESSON_STORAGE_KEY = "ggl_html_video_3";
+    const FALLBACK_DURATION = 118; // 1:58 trimmed length
+
+    const captionsData = [
+      {
+        start: 0,
+        end: 3.9,
+        display: "{intro music}"
+      },
+      {
+        start: 4,
+        end: 13.9,
+        display: "Welcome back! Today we're filling our <body> tag with real content: headings, paragraphs, line breaks, underlines, links, and a footer."
+      },
+      {
+        start: 14,
+        end: 33.9,
+        display: "First are headings from <h1> down to <h6>. <h1> is the biggest main title, while <h6> is the smallest subheading."
+      },
+      {
+        start: 34,
+        end: 53.9,
+        display: "Next is <p> for paragraphs, and <br> when your text needs a <br>—a quick break! Unlike other tags, <br> doesn't need a closing tag, so give yourself a <br> and drop down to a new line."
+      },
+      {
+        start: 54,
+        end: 69.9,
+        display: "To underline important words, wrap them inside a <u> and closing </u> tag."
+      },
+      {
+        start: 70,
+        end: 94.9,
+        display: "Want a clickable link? Use <a href=\"\"> with the website URL inside the quotes, and put the clickable link text before </a>."
+      },
+      {
+        start: 95,
+        end: 113.9,
+        display: "And to wrap things up—let's end on the right foot with a <footer> tag! Keep your <footer> at the bottom of your <body>, right where feet belong, and close it with </footer>."
+      },
+      {
+        start: 114,
+        end: 118,
+        display: "{outro music}"
+      }
+    ];
+
+    const video = document.getElementById("lessonVideo");
+    const captionOverlay = document.getElementById("captionOverlay");
+    const videoError = document.getElementById("videoError");
+    const completionBadge = document.getElementById("completionBadge");
+    const modeLabel = document.getElementById("modeLabel");
+    const timeDisplay = document.getElementById("timeDisplay");
+    const seekSlider = document.getElementById("seekSlider");
+
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const rewind5Btn = document.getElementById("rewind5Btn");
+    const forward5Btn = document.getElementById("forward5Btn");
+
+    let activeCaptionIndex = -1;
+    let isCompleted = localStorage.getItem(LESSON_STORAGE_KEY) === "true";
+    let maxWatchedTime = 0;
+
+    function formatTime(sec) {
+      const safeSec = Math.max(0, sec || 0);
+      const m = Math.floor(safeSec / 60);
+      const s = Math.floor(safeSec % 60);
+      return `${m}:${s < 10 ? "0" : ""}${s}`;
+    }
+
+    function getDuration() {
+      return video.duration && !isNaN(video.duration) && isFinite(video.duration)
+        ? video.duration
+        : FALLBACK_DURATION;
+    }
+
+    function applyCompletionState() {
+      if (isCompleted) {
+        completionBadge.textContent = "✓ Completed";
+        completionBadge.classList.add("completed");
+        seekSlider.classList.remove("hidden-control");
+        forward5Btn.classList.remove("hidden-control");
+        modeLabel.textContent = "Completed (Slider & +5s forward unlocked)";
+      } else {
+        completionBadge.textContent = "HTML Course";
+        completionBadge.classList.remove("completed");
+        seekSlider.classList.add("hidden-control");
+        forward5Btn.classList.add("hidden-control");
+        modeLabel.textContent = "First Watch (Start/Pause & -5s rewind only)";
+      }
+    }
+
+    function markLessonCompleted() {
+      if (!isCompleted) {
+        isCompleted = true;
+        localStorage.setItem(LESSON_STORAGE_KEY, "true");
+        applyCompletionState();
+      }
+    }
+
+    function updateCaptionsAndUI(currentTime) {
+      const duration = getDuration();
+      timeDisplay.textContent = `${formatTime(currentTime)} / ${formatTime(duration)}`;
+
+      if (isCompleted) {
+        seekSlider.max = duration;
+        seekSlider.value = currentTime;
+      }
+
+      const foundIndex = captionsData.findIndex(
+        cap => currentTime >= cap.start && currentTime <= cap.end
+      );
+
+      if (foundIndex !== activeCaptionIndex) {
+        activeCaptionIndex = foundIndex;
+        if (activeCaptionIndex !== -1) {
+          captionOverlay.textContent = captionsData[activeCaptionIndex].display;
+          captionOverlay.classList.remove("hidden");
+        } else {
+          captionOverlay.classList.add("hidden");
+        }
+      }
+    }
+
+    // Prevent skipping ahead during first watch
+    video.addEventListener("seeking", () => {
+      if (!isCompleted && video.currentTime > maxWatchedTime + 0.5) {
+        video.currentTime = maxWatchedTime;
+      }
+    });
+
+    video.addEventListener("loadedmetadata", () => {
+      seekSlider.max = getDuration();
+      updateCaptionsAndUI(0);
+    });
+
+    video.addEventListener("timeupdate", () => {
+      if (!isCompleted && video.currentTime > maxWatchedTime) {
+        maxWatchedTime = video.currentTime;
+      }
+      updateCaptionsAndUI(video.currentTime);
+    });
+
+    video.addEventListener("play", () => {
+      playPauseBtn.textContent = "❚❚ Pause";
+      updateCaptionsAndUI(video.currentTime);
+    });
+
+    video.addEventListener("pause", () => {
+      playPauseBtn.textContent = "▶ Start";
+    });
+
+    video.addEventListener("ended", () => {
+      playPauseBtn.textContent = "▶ Start";
+      markLessonCompleted();
+    });
+
+    video.addEventListener("error", () => {
+      videoError.style.display = "flex";
+    });
+
+    playPauseBtn.addEventListener("click", () => {
+      if (video.paused || video.ended) {
+        if (video.ended) {
+          video.currentTime = 0;
+          activeCaptionIndex = -1;
+        }
+        video.play();
+      } else {
+        video.pause();
+      }
+    });
+
+    rewind5Btn.addEventListener("click", () => {
+      video.currentTime = Math.max(0, video.currentTime - 5);
+      updateCaptionsAndUI(video.currentTime);
+    });
+
+    forward5Btn.addEventListener("click", () => {
+      if (!isCompleted) return;
+      video.currentTime = Math.min(getDuration(), video.currentTime + 5);
+      updateCaptionsAndUI(video.currentTime);
+    });
+
+    seekSlider.addEventListener("input", () => {
+      if (!isCompleted) return;
+      video.currentTime = parseFloat(seekSlider.value);
+      updateCaptionsAndUI(video.currentTime);
+    });
+
+    applyCompletionState();
+    updateCaptionsAndUI(0);
+  </script>
+</body>
+</html>
