@@ -218,7 +218,7 @@
       padding: 1.35rem 1.15rem;
       display: flex;
       flex-direction: column;
-      gap: 1.35rem;
+      gap: 1.15rem;
       flex-shrink: 0;
     }
 
@@ -271,6 +271,66 @@
     .grades-btn:hover {
       transform: translateY(-1px);
       filter: brightness(1.1);
+    }
+
+    /* Activities Dropdown in Sidebar */
+    .activities-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .activities-toggle {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-main);
+      padding: 0.72rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .activities-toggle:hover {
+      background: rgba(192, 132, 252, 0.1);
+    }
+
+    .activities-menu {
+      display: none;
+      flex-direction: column;
+      padding: 0.4rem 0.6rem 0.65rem;
+      border-top: 1px solid var(--border);
+      gap: 0.4rem;
+    }
+
+    .activities-menu.open {
+      display: flex;
+    }
+
+    .activity-item {
+      background: rgba(9, 7, 20, 0.65);
+      border: 1px solid var(--border);
+      color: var(--green-light);
+      padding: 0.6rem 0.75rem;
+      border-radius: 9px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: all 0.15s ease;
+    }
+
+    .activity-item:hover,
+    .activity-item.active {
+      border-color: var(--green-light);
+      background: rgba(34, 197, 94, 0.16);
+      box-shadow: 0 0 12px rgba(74, 222, 128, 0.2);
     }
 
     .sidebar-section-title {
@@ -450,7 +510,6 @@
       position: relative;
     }
 
-    /* Winding horizontal offset for a fun branching feel */
     .path-row.offset-left .node-wrapper {
       transform: translateX(-75px);
     }
@@ -459,7 +518,6 @@
       transform: translateX(75px);
     }
 
-    /* SVG / CSS Branch Connector Line between nodes */
     .branch-connector {
       width: 160px;
       height: 46px;
@@ -485,7 +543,6 @@
       opacity: 0.75;
     }
 
-    /* Node Circle + Label */
     .node-wrapper {
       display: flex;
       flex-direction: column;
@@ -519,7 +576,6 @@
       transform: scale(1.08);
     }
 
-    /* Practice & Test distinct shapes/accents */
     .node-circle.practice {
       border-radius: 22px;
       background: #272042;
@@ -534,7 +590,6 @@
       border-color: var(--green-light);
     }
 
-    /* Golden state when completed in localStorage */
     .node-circle.completed {
       background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 75%);
       border-color: #fef9c3;
@@ -542,7 +597,6 @@
       box-shadow: 0 0 24px var(--gold-glow), 0 8px 20px rgba(0, 0, 0, 0.5);
     }
 
-    /* Red dashed border past final_lesson (not created yet) */
     .node-circle.unbuilt {
       background: rgba(127, 29, 29, 0.25);
       border: 3px dashed var(--red-unbuilt);
@@ -580,33 +634,219 @@
       line-height: 1.35;
     }
 
-    /* Unbuilt Section Divider Banner */
     .unbuilt-divider {
-      margin: 1.5rem 0 0.75rem;
-      padding: 0.55rem 1rem;
-      border-radius: 10px;
-      border: 1px dashed var(--red-unbuilt);
-      background: rgba(239, 68, 68, 0.1);
-      color: #fca5a5;
-      font-size: 0.8rem;
-      font-weight: 600;
+      width: 100%;
+      max-width: 580px;
+      margin: 1.75rem 0 1rem;
+      padding: 1.15rem 1.35rem;
+      border-radius: 14px;
+      border: 4px solid var(--red-unbuilt);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fecaca;
+      font-size: 1rem;
+      font-weight: 800;
       text-align: center;
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.35);
+      letter-spacing: 0.01em;
     }
 
-    /* Next Level Gate Banner at the end of Test 10 */
     .next-tier-card {
       margin-top: 1.75rem;
-      padding: 1.35rem 1.75rem;
+      padding: 1.5rem 1.85rem;
       border-radius: 16px;
       border: 2px dashed var(--red-unbuilt);
       background: rgba(239, 68, 68, 0.08);
       text-align: center;
-      max-width: 440px;
+      max-width: 480px;
+      width: 100%;
     }
 
     .next-tier-card.unlocked {
       border: 2px solid var(--green-light);
       background: rgba(34, 197, 94, 0.12);
+    }
+
+    /* ================= CODE-FOR-FUN SANDBOX VIEW ================= */
+    .sandbox-view {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      flex: 1;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .sandbox-view.active {
+      display: flex;
+    }
+
+    .sandbox-toolbar {
+      background: #0e0b1f;
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .sandbox-left-tools,
+    .sandbox-right-tools {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .file-input {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      width: 145px;
+    }
+
+    .lang-select,
+    .saved-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.65rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .tool-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition: all 0.15s ease;
+    }
+
+    .tool-btn:hover {
+      border-color: var(--grape-light);
+      background: rgba(147, 51, 234, 0.2);
+    }
+
+    .tool-btn.green {
+      background: linear-gradient(135deg, var(--green), #16a34a);
+      color: #052e16;
+      border: none;
+    }
+
+    .sandbox-tabs-bar {
+      background: #120e24;
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      overflow-x: auto;
+    }
+
+    .file-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+      padding: 0.32rem 0.7rem;
+      border-radius: 7px;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      white-space: nowrap;
+    }
+
+    .file-tab.active {
+      border-color: var(--green-light);
+      background: rgba(74, 222, 128, 0.16);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .file-tab .del-x {
+      color: #f87171;
+      font-weight: 900;
+      margin-left: 0.2rem;
+    }
+
+    .sandbox-workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      min-height: 520px;
+    }
+
+    .sandbox-workspace.preview-hidden {
+      grid-template-columns: 1fr;
+    }
+
+    .sandbox-workspace.preview-hidden .side-preview-pane {
+      display: none;
+    }
+
+    #funMonacoContainer {
+      width: 100%;
+      height: 100%;
+      min-height: 500px;
+      border-right: 1px solid var(--border);
+    }
+
+    .side-preview-pane {
+      display: flex;
+      flex-direction: column;
+      background: #090714;
+      min-height: 500px;
+    }
+
+    .side-preview-header {
+      background: #181330;
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #funPreviewFrame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #ffffff;
+    }
+
+    .py-console-output {
+      display: none;
+      flex: 1;
+      padding: 1rem;
+      background: #070510;
+      color: #4ade80;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      white-space: pre-wrap;
+      overflow-y: auto;
     }
 
     /* ================= MODALS (GRADES & TOAST) ================= */
@@ -675,8 +915,8 @@
       bottom: 20px;
       right: 20px;
       background: #1e1b4b;
-      border: 1px solid var(--red-unbuilt);
-      color: #fecaca;
+      border: 1px solid var(--grape-light);
+      color: #f3e8ff;
       padding: 0.8rem 1.15rem;
       border-radius: 12px;
       font-size: 0.88rem;
@@ -686,7 +926,7 @@
       display: none;
     }
 
-    @media (max-width: 780px) {
+    @media (max-width: 860px) {
       .app-layout {
         flex-direction: column;
       }
@@ -694,6 +934,9 @@
         width: 100%;
         border-right: none;
         border-bottom: 1px solid var(--border);
+      }
+      .sandbox-workspace {
+        grid-template-columns: 1fr;
       }
       .path-row.offset-left .node-wrapper {
         transform: translateX(-36px);
@@ -766,6 +1009,20 @@
         📊 Check Grades in Courses
       </button>
 
+      <!-- Activities Dropdown with Code-For-Fun -->
+      <div class="activities-box">
+        <button type="button" id="activitiesToggleBtn" class="activities-toggle" onclick="toggleActivitiesDropdown()">
+          <span>🎮 Activities</span>
+          <span id="activitiesChevron">▾</span>
+        </button>
+        <div id="activitiesMenu" class="activities-menu open">
+          <button type="button" id="codeForFunNavBtn" class="activity-item" onclick="openCodeForFun()">
+            <span>💻 Code-For-Fun</span>
+            <span style="font-size:0.72rem; opacity:0.85;">IDE</span>
+          </button>
+        </div>
+      </div>
+
       <div>
         <div class="sidebar-section-title">Subjects &amp; Progress</div>
         <div id="subjectList" class="subject-list"></div>
@@ -773,30 +1030,73 @@
 
       <div class="sidebar-footer">
         <button type="button" class="pill-btn" onclick="reopenPlacement()">🎯 Change / Retake Placement</button>
-        <button type="button" class="pill-btn" onclick="demoToggleLesson1()">✨ Demo: Toggle Lesson 1 Gold</button>
       </div>
     </aside>
 
-    <!-- Right Branching Dashboard -->
+    <!-- Right Area: Either Course Pathway OR Code-For-Fun Sandbox -->
     <main class="main-content">
-      <div class="top-banner">
-        <div>
-          <h1 id="courseHeading">HTML — Beginner Pathway</h1>
-          <p id="courseSubheading" style="color:var(--text-muted); font-size:0.86rem; margin-top:0.2rem;">
-            Complete videos, practices, and tests up to Test 10 to unlock Intermediate HTML.
-          </p>
+      <!-- COURSE PATHWAY VIEW -->
+      <div id="courseDashboardView" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+        <div class="top-banner">
+          <div>
+            <h1 id="courseHeading">HTML — Beginner Pathway</h1>
+            <p id="courseSubheading" style="color:var(--text-muted); font-size:0.86rem; margin-top:0.2rem;">
+              Complete videos, practices, and tests up to Test 10 to unlock Intermediate HTML.
+            </p>
+          </div>
+          <span id="currentLevelBadge" class="level-pill">Level: Beginner</span>
         </div>
-        <span id="currentLevelBadge" class="level-pill">Level: Beginner</span>
+
+        <div id="legendBar" class="legend-bar">
+          <span class="legend-item"><span class="dot gold"></span> Completed</span>
+          <span class="legend-item"><span class="dot gray"></span> Available</span>
+          <span class="legend-item"><span class="dot red"></span> Upcoming</span>
+        </div>
+
+        <div id="pathwayContainer" class="path-container"></div>
       </div>
 
-      <div class="legend-bar">
-        <span class="legend-item"><span class="dot gold"></span> Completed (Golden)</span>
-        <span class="legend-item"><span class="dot gray"></span> Ready / Available</span>
-        <span class="legend-item"><span class="dot red"></span> Coming Soon (Past final_lesson)</span>
-      </div>
+      <!-- CODE-FOR-FUN IDE VIEW -->
+      <div id="codeForFunView" class="sandbox-view">
+        <div class="sandbox-toolbar">
+          <div class="sandbox-left-tools">
+            <strong style="color:var(--green-light); font-size:0.92rem; margin-right:0.3rem;">💻 Code-For-Fun</strong>
+            <input id="fileNameInput" class="file-input" type="text" value="index" placeholder="filename">
+            <select id="fileExtSelect" class="lang-select" aria-label="File extension">
+              <option value="html">.html</option>
+              <option value="css">.css</option>
+              <option value="js">.js</option>
+              <option value="py">.py</option>
+            </select>
+            <button type="button" class="tool-btn green" onclick="saveCurrentFile()">💾 Save File</button>
+            <button type="button" class="tool-btn" onclick="newBlankFile()">+ New</button>
+          </div>
 
-      <!-- Winding Branching Pathway -->
-      <div id="pathwayContainer" class="path-container"></div>
+          <div class="sandbox-right-tools">
+            <button type="button" class="tool-btn" onclick="runInSideWindow()">▶ Run / Preview</button>
+            <button type="button" id="toggleSideWindowBtn" class="tool-btn" onclick="toggleSideWindow()">◫ Side Window: ON</button>
+            <button type="button" class="tool-btn" onclick="exportCurrentFile()">⬇ Export File</button>
+            <button type="button" class="tool-btn" onclick="closeCodeForFun()">✕ Back to Lessons</button>
+          </div>
+        </div>
+
+        <!-- Saved Files Tabs -->
+        <div id="savedFilesBar" class="sandbox-tabs-bar"></div>
+
+        <!-- Monaco Editor + Side Preview Window -->
+        <div id="sandboxWorkspace" class="sandbox-workspace">
+          <div id="funMonacoContainer"></div>
+
+          <div class="side-preview-pane">
+            <div class="side-preview-header">
+              <span id="sideWindowTitle">Side Window Preview (index.html)</span>
+              <span style="font-size:0.72rem; color:var(--green-light);">Live Sandbox</span>
+            </div>
+            <iframe id="funPreviewFrame" title="Code-For-Fun Side Window"></iframe>
+            <div id="pyConsoleOutput" class="py-console-output"></div>
+          </div>
+        </div>
+      </div>
     </main>
   </div>
 
@@ -811,21 +1111,17 @@
     </div>
   </div>
 
-  <!-- Toast notification for unbuilt lessons -->
+  <!-- Toast notification -->
   <div id="toast" class="toast"></div>
 
+  <!-- Monaco Editor 0.33.0 AMD Loader -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs/loader.js"></script>
   <script>
-    // =========================================================================
-    // MANUAL COURSE CONFIG: Change `final_lesson` as you create more lessons!
-    // Right now `final_lesson = 2` means Video 1, Video 2, and Practice 2 exist.
-    // Everything after Practice 2 gets a red dashed border until you raise this.
-    // =========================================================================
     let final_lesson = 2;
 
-    // Lesson subtitles for HTML Beginner (50 lessons -> 10 tests, every 5th is a Test)
     const htmlSubtitles = {
       1: "Diving <head> first into HTML structure & background colors",
-      2: "Headings, paragraphs, and formatting text tags",
+      2: "HTML color palettes: Hexadecimal & RGBA transparency",
       3: "Links, anchor tags, and navigating pages",
       4: "Adding images, alt text, and media",
       5: "Checkpoint: HTML Basics & Structure",
@@ -836,19 +1132,11 @@
       10: "Checkpoint: Lists, Forms & Semantics"
     };
 
-    // Build the full 50-step Beginner HTML sequence up to Test 10:
-    // Step 1: Video 1
-    // Step 2: Video 2 -> Practice 2
-    // Step 3: Video 3 -> Practice 3
-    // Step 4: Video 4 -> Practice 4
-    // Step 5: Video 5 -> Test 1  (every 5th lesson has Test instead of Practice)
-    // ... up to Step 50: Video 50 -> Test 10
     function buildHtmlRoadmap() {
       const nodes = [];
       for (let lessonNum = 1; lessonNum <= 50; lessonNum++) {
         const sub = htmlSubtitles[lessonNum] || `HTML Lesson ${lessonNum} concepts & tags`;
 
-        // Video Node
         nodes.push({
           id: `html_video_${lessonNum}`,
           lessonNum: lessonNum,
@@ -857,13 +1145,11 @@
           title: lessonNum === 1 ? "Lesson 1: Intro" : `Lesson ${lessonNum}`,
           subtitle: sub,
           url: `lesson${lessonNum}.html`,
-          // Checks both our hub key and your lesson1.html localStorage key!
           storageKeys: lessonNum === 1
             ? ["html_course_lesson1_completed", "ggl_html_video_1"]
             : [`ggl_html_video_${lessonNum}`]
         });
 
-        // After Lesson 1, goes directly to Lesson 2 (as requested: Video 1 -> Video 2 -> Practice 2 -> Video 3 -> Practice 3...)
         if (lessonNum >= 2) {
           if (lessonNum % 5 === 0) {
             const testNumber = lessonNum / 5;
@@ -896,7 +1182,6 @@
 
     const htmlNodes = buildHtmlRoadmap();
 
-    // Subjects metadata for Sidebar & Grades Modal
     const subjects = [
       { id: "html", name: "HTML", totalAvailable: () => htmlNodes.filter(n => n.lessonNum <= final_lesson).length },
       { id: "css",  name: "CSS",  totalAvailable: () => 0 },
@@ -905,8 +1190,8 @@
     ];
 
     let activeSubject = "html";
+    let inCodeForFun = false;
 
-    // Placement Quizzes (Intermediate & harder Advanced)
     const placementQuizzes = {
       intermediate: {
         title: "Intermediate Placement Quiz",
@@ -964,12 +1249,10 @@
 
     let selectedQuizTier = null;
 
-    // Check if a node is marked completed in localStorage
     function isNodeCompleted(node) {
       return node.storageKeys.some(key => localStorage.getItem(key) === "true");
     }
 
-    // Calculate % completion for each subject
     function getSubjectStats(subjectId) {
       if (subjectId === "html") {
         const availableNodes = htmlNodes.filter(n => n.lessonNum <= final_lesson);
@@ -985,7 +1268,6 @@
       return { completed: 0, total: 0, pct: savedPct, grade: savedGrade };
     }
 
-    // Render Sidebar Subjects
     function renderSidebar() {
       const container = document.getElementById("subjectList");
       container.innerHTML = "";
@@ -993,7 +1275,7 @@
       subjects.forEach(subj => {
         const stats = getSubjectStats(subj.id);
         const card = document.createElement("div");
-        card.className = `subject-card ${activeSubject === subj.id ? "active" : ""}`;
+        card.className = `subject-card ${!inCodeForFun && activeSubject === subj.id ? "active" : ""}`;
         card.innerHTML = `
           <div class="subject-top">
             <span>${subj.name}</span>
@@ -1005,6 +1287,7 @@
         `;
         card.addEventListener("click", () => {
           activeSubject = subj.id;
+          closeCodeForFun();
           renderSidebar();
           renderPathway();
         });
@@ -1012,32 +1295,53 @@
       });
     }
 
-    // Render Winding Branching Pathway
     function renderPathway() {
       const container = document.getElementById("pathwayContainer");
       const heading = document.getElementById("courseHeading");
       const subheading = document.getElementById("courseSubheading");
+      const legendBar = document.getElementById("legendBar");
       const level = localStorage.getItem("ggl_user_level") || "Beginner";
 
       document.getElementById("currentLevelBadge").textContent = `Level: ${level}`;
 
+      if (level === "Intermediate" || level === "Advanced") {
+        heading.textContent = `${activeSubject.toUpperCase()} — ${level} Pathway`;
+        subheading.textContent = `${level} lessons are coming soon.`;
+        legendBar.style.display = "none";
+        container.innerHTML = `
+          <div class="next-tier-card" style="margin-top:0.5rem;">
+            <div style="font-size:2.4rem; margin-bottom:0.5rem;">🚧</div>
+            <h3 style="color:#fca5a5; margin-bottom:0.5rem;">${level} Track — Coming Soon</h3>
+            <p style="font-size:0.88rem; color:#cbd5e1; line-height:1.5; margin-bottom:1.1rem;">
+              ${level} videos and lessons have not been released yet. You can start with the <strong>Beginner</strong> pathway or practice in <strong>Code-For-Fun</strong>!
+            </p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.6rem; justify-content:center;">
+              <button type="button" class="primary-btn" onclick="chooseBeginner()">🌱 Switch to Beginner Lessons</button>
+              <button type="button" class="pill-btn" onclick="openCodeForFun()">💻 Open Code-For-Fun</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
       if (activeSubject !== "html") {
         heading.textContent = `${activeSubject.toUpperCase()} — ${level} Pathway`;
-        subheading.textContent = "Subject curriculum coming soon! Switch back to HTML in the sidebar.";
+        subheading.textContent = "Subject lessons coming soon. Select HTML in the sidebar to begin.";
+        legendBar.style.display = "none";
         container.innerHTML = `
           <div class="next-tier-card">
-            <h3 style="color:#fca5a5; margin-bottom:0.4rem;">🚧 ${activeSubject.toUpperCase()} Lessons In Development</h3>
+            <h3 style="color:#fca5a5; margin-bottom:0.4rem;">🚧 ${activeSubject.toUpperCase()} Lessons Coming Soon</h3>
             <p style="font-size:0.86rem; color:#cbd5e1;">Select <strong>HTML</strong> in the left sidebar to access available lessons.</p>
           </div>
         `;
         return;
       }
 
+      legendBar.style.display = "flex";
       heading.textContent = `HTML — ${level} Pathway`;
-      subheading.textContent = `Showing Lessons 1–${final_lesson} active (up to Test 10 roadmap). Red-bordered items are coming soon.`;
+      subheading.textContent = "Complete videos, practices, and tests up to Test 10 to unlock Intermediate HTML.";
       container.innerHTML = "";
 
-      // Winding pattern: center, right, center, left
       const offsets = ["", "offset-right", "", "offset-left"];
       let addedUnbuiltHeader = false;
 
@@ -1050,14 +1354,13 @@
           addedUnbuiltHeader = true;
           const divider = document.createElement("div");
           divider.className = "unbuilt-divider";
-          divider.textContent = `Red Border Zone — Lessons past final_lesson (${final_lesson}) are not created yet`;
+          divider.textContent = "lessons below this not complected except a update every 1-3 days";
           container.appendChild(divider);
         }
 
         const row = document.createElement("div");
         row.className = `path-row ${offsetClass}`;
 
-        // Connector line from previous node
         if (idx > 0) {
           const prevOffset = offsets[(idx - 1) % offsets.length];
           const connector = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -1073,7 +1376,6 @@
           row.appendChild(connector);
         }
 
-        // Icon by node type
         const icon = node.kind === "video" ? "▶" : node.kind === "practice" ? "💻" : "🏆";
 
         const wrapper = document.createElement("div");
@@ -1089,7 +1391,7 @@
 
         wrapper.querySelector(".node-circle").addEventListener("click", () => {
           if (isUnbuilt) {
-            showToast(`🔒 ${node.code} (${node.url}) isn't created yet! Increase final_lesson in code when ready.`);
+            showToast("🔒 lessons below this not complected except a update every 1-3 days");
             return;
           }
           window.location.href = node.url;
@@ -1099,7 +1401,6 @@
         container.appendChild(row);
       });
 
-      // End of Beginner HTML -> Switch to Intermediate HTML Gate
       const test10Done = localStorage.getItem("ggl_html_test_10") === "true";
       const gateCard = document.createElement("div");
       gateCard.className = `next-tier-card ${test10Done ? "unlocked" : ""}`;
@@ -1122,6 +1423,305 @@
       }
       localStorage.setItem("ggl_user_level", "Intermediate");
       renderPathway();
+    }
+
+    // ================= SIDEBAR ACTIVITIES & CODE-FOR-FUN IDE =================
+    const SANDBOX_STORAGE_KEY = "ggl_code_for_fun_files";
+
+    const defaultTemplates = {
+      html: `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>My GrapeGreen App</title>
+  <style>
+    body {
+      background-color: #130f26;
+      color: #4ade80;
+      font-family: sans-serif;
+      text-align: center;
+      padding-top: 3rem;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello from Code-For-Fun!</h1>
+  <p>Edit this HTML and see it live in the side window.</p>
+</body>
+</html>`,
+      css: `/* GrapeGreen Custom Styles */
+body {
+  background: linear-gradient(135deg, #1e1342, #090714);
+  color: #c084fc;
+  font-family: sans-serif;
+  padding: 2rem;
+}
+
+h1 {
+  color: #4ade80;
+}`,
+      js: `// JavaScript Playground
+const greeting = "Welcome to GrapeGreen Code-For-Fun!";
+console.log(greeting);
+document.body.innerHTML = "<h2 style='font-family:sans-serif;color:#16a34a;'>" + greeting + "</h2>";`,
+      py: `# Python Sandbox Script
+name = "GrapeGreen Coder"
+for i in range(1, 4):
+    print(f"Step {i}: Hello, {name}!")`
+    };
+
+    let savedFiles = JSON.parse(localStorage.getItem(SANDBOX_STORAGE_KEY) || "null") || {
+      "index.html": { ext: "html", content: defaultTemplates.html },
+      "style.css":  { ext: "css",  content: defaultTemplates.css },
+      "app.js":     { ext: "js",   content: defaultTemplates.js },
+      "main.py":    { ext: "py",   content: defaultTemplates.py }
+    };
+
+    let currentFullFilename = "index.html";
+    let funEditor = null;
+    let monacoReady = false;
+    let sideWindowVisible = true;
+
+    function toggleActivitiesDropdown() {
+      const menu = document.getElementById("activitiesMenu");
+      const chev = document.getElementById("activitiesChevron");
+      const open = menu.classList.toggle("open");
+      chev.textContent = open ? "▾" : "▸";
+    }
+
+    function openCodeForFun() {
+      inCodeForFun = true;
+      document.getElementById("courseDashboardView").style.display = "none";
+      document.getElementById("codeForFunView").classList.add("active");
+      document.getElementById("codeForFunNavBtn").classList.add("active");
+      renderSidebar();
+      initMonacoSandbox();
+    }
+
+    function closeCodeForFun() {
+      inCodeForFun = false;
+      document.getElementById("codeForFunView").classList.remove("active");
+      document.getElementById("codeForFunNavBtn").classList.remove("active");
+      document.getElementById("courseDashboardView").style.display = "flex";
+      renderSidebar();
+    }
+
+    function getMonacoLang(ext) {
+      if (ext === "html") return "html";
+      if (ext === "css") return "css";
+      if (ext === "js") return "javascript";
+      if (ext === "py") return "python";
+      return "plaintext";
+    }
+
+    function initMonacoSandbox() {
+      if (monacoReady) {
+        if (funEditor) funEditor.layout();
+        renderSavedFileTabs();
+        runInSideWindow();
+        return;
+      }
+
+      require.config({
+        paths: {
+          vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs"
+        }
+      });
+
+      require(["vs/editor/editor.main"], function () {
+        monacoReady = true;
+        const initialFile = savedFiles[currentFullFilename] || { ext: "html", content: defaultTemplates.html };
+
+        funEditor = monaco.editor.create(document.getElementById("funMonacoContainer"), {
+          value: initialFile.content,
+          language: getMonacoLang(initialFile.ext),
+          theme: "vs-dark",
+          automaticLayout: true,
+          fontSize: 14,
+          minimap: { enabled: false },
+          wordWrap: "on"
+        });
+
+        funEditor.onDidChangeModelContent(() => {
+          if (sideWindowVisible) {
+            runInSideWindow();
+          }
+        });
+
+        renderSavedFileTabs();
+        loadFileIntoEditor(currentFullFilename);
+      });
+    }
+
+    function renderSavedFileTabs() {
+      const bar = document.getElementById("savedFilesBar");
+      bar.innerHTML = "";
+
+      Object.keys(savedFiles).forEach(fname => {
+        const tab = document.createElement("div");
+        tab.className = `file-tab ${fname === currentFullFilename ? "active" : ""}`;
+        tab.innerHTML = `<span>${fname}</span>`;
+
+        if (Object.keys(savedFiles).length > 1) {
+          const del = document.createElement("span");
+          del.className = "del-x";
+          del.textContent = "×";
+          del.title = `Delete ${fname}`;
+          del.addEventListener("click", (e) => {
+            e.stopPropagation();
+            delete savedFiles[fname];
+            localStorage.setItem(SANDBOX_STORAGE_KEY, JSON.stringify(savedFiles));
+            const remaining = Object.keys(savedFiles);
+            currentFullFilename = remaining[0];
+            renderSavedFileTabs();
+            loadFileIntoEditor(currentFullFilename);
+          });
+          tab.appendChild(del);
+        }
+
+        tab.addEventListener("click", () => {
+          loadFileIntoEditor(fname);
+        });
+
+        bar.appendChild(tab);
+      });
+    }
+
+    function loadFileIntoEditor(fname) {
+      const fileObj = savedFiles[fname];
+      if (!fileObj) return;
+      currentFullFilename = fname;
+
+      const dotIdx = fname.lastIndexOf(".");
+      const baseName = dotIdx !== -1 ? fname.slice(0, dotIdx) : fname;
+      const ext = fileObj.ext || (dotIdx !== -1 ? fname.slice(dotIdx + 1) : "html");
+
+      document.getElementById("fileNameInput").value = baseName;
+      document.getElementById("fileExtSelect").value = ext;
+      document.getElementById("sideWindowTitle").textContent = `Side Window Preview (${fname})`;
+
+      if (funEditor) {
+        const model = funEditor.getModel();
+        monaco.editor.setModelLanguage(model, getMonacoLang(ext));
+        funEditor.setValue(fileObj.content);
+      }
+
+      renderSavedFileTabs();
+      runInSideWindow();
+    }
+
+    function saveCurrentFile() {
+      const rawBase = (document.getElementById("fileNameInput").value || "untitled").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
+      const ext = document.getElementById("fileExtSelect").value;
+      const fullName = `${rawBase}.${ext}`;
+      const code = funEditor ? funEditor.getValue() : "";
+
+      savedFiles[fullName] = { ext, content: code };
+      localStorage.setItem(SANDBOX_STORAGE_KEY, JSON.stringify(savedFiles));
+      currentFullFilename = fullName;
+
+      if (funEditor) {
+        monaco.editor.setModelLanguage(funEditor.getModel(), getMonacoLang(ext));
+      }
+
+      document.getElementById("sideWindowTitle").textContent = `Side Window Preview (${fullName})`;
+      renderSavedFileTabs();
+      runInSideWindow();
+      showToast(`💾 Saved ${fullName} to your browser!`);
+    }
+
+    function newBlankFile() {
+      const ext = document.getElementById("fileExtSelect").value;
+      const name = `script_${Object.keys(savedFiles).length + 1}`;
+      document.getElementById("fileNameInput").value = name;
+      currentFullFilename = `${name}.${ext}`;
+      if (funEditor) {
+        monaco.editor.setModelLanguage(funEditor.getModel(), getMonacoLang(ext));
+        funEditor.setValue(defaultTemplates[ext] || "");
+      }
+      renderSavedFileTabs();
+      runInSideWindow();
+    }
+
+    function exportCurrentFile() {
+      const rawBase = (document.getElementById("fileNameInput").value || "code").trim();
+      const ext = document.getElementById("fileExtSelect").value;
+      const fullName = `${rawBase}.${ext}`;
+      const code = funEditor ? funEditor.getValue() : "";
+
+      const blob = new Blob([code], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = fullName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`⬇ Exported ${fullName}!`);
+    }
+
+    function toggleSideWindow() {
+      sideWindowVisible = !sideWindowVisible;
+      const ws = document.getElementById("sandboxWorkspace");
+      const btn = document.getElementById("toggleSideWindowBtn");
+      ws.classList.toggle("preview-hidden", !sideWindowVisible);
+      btn.textContent = sideWindowVisible ? "◫ Side Window: ON" : "◫ Side Window: OFF";
+      if (funEditor) funEditor.layout();
+      if (sideWindowVisible) runInSideWindow();
+    }
+
+    function runInSideWindow() {
+      const ext = document.getElementById("fileExtSelect").value;
+      const code = funEditor ? funEditor.getValue() : "";
+      const iframe = document.getElementById("funPreviewFrame");
+      const pyConsole = document.getElementById("pyConsoleOutput");
+
+      if (ext === "html") {
+        pyConsole.style.display = "none";
+        iframe.style.display = "block";
+        iframe.srcdoc = code;
+      } else if (ext === "css") {
+        pyConsole.style.display = "none";
+        iframe.style.display = "block";
+        iframe.srcdoc = `<!DOCTYPE html><html><head><style>${code}</style></head><body><h1>CSS Live Preview</h1><p>This sample page uses your saved CSS styles.</p><button>Sample Button</button></body></html>`;
+      } else if (ext === "js") {
+        pyConsole.style.display = "none";
+        iframe.style.display = "block";
+        iframe.srcdoc = `<!DOCTYPE html><html><body style="font-family:monospace;padding:12px;background:#0b0918;color:#4ade80;"><div id="logs"></div><script>
+          const logBox = document.getElementById("logs");
+          const origLog = console.log;
+          console.log = (...args) => {
+            logBox.innerHTML += "<div>&gt; " + args.join(" ") + "</div>";
+            origLog(...args);
+          };
+          try { ${code} } catch (err) { logBox.innerHTML += "<div style='color:#f87171;'>Error: " + err.message + "</div>"; }
+        <\/script></body></html>`;
+      } else if (ext === "py") {
+        iframe.style.display = "none";
+        pyConsole.style.display = "block";
+        const lines = code.split("\n");
+        const outputs = ["Python Side-Window Console (.py):", "-----------------------------------"];
+        const vars = {};
+        lines.forEach(line => {
+          const trimmed = line.trim();
+          const assignMatch = trimmed.match(/^([a-zA-Z_]\w*)\s*=\s*["'](.*)["']$/);
+          if (assignMatch) vars[assignMatch[1]] = assignMatch[2];
+          const printMatch = trimmed.match(/^print\((.*)\)$/);
+          if (printMatch) {
+            let expr = printMatch[1].trim();
+            expr = expr.replace(/^f?["'](.*)["']$/, "$1");
+            Object.keys(vars).forEach(k => {
+              expr = expr.replace(new RegExp(`\\{${k}\\}`, "g"), vars[k]);
+            });
+            outputs.push("> " + expr);
+          }
+        });
+        if (outputs.length === 2) {
+          outputs.push("(No print() output detected yet — export .py to run locally!)");
+        }
+        pyConsole.textContent = outputs.join("\n");
+      }
     }
 
     // ================= ONBOARDING & PLACEMENT QUIZ LOGIC =================
@@ -1242,7 +1842,7 @@
           <div>
             <strong>${subj.name}</strong>
             <div style="font-size:0.78rem; color:#94a3b8;">
-              Progress: ${stats.pct}% ${stats.total > 0 ? `(${stats.completed}/${stats.total} active items)` : ""}
+              Progress: ${stats.pct}% ${stats.total > 0 ? `(${stats.completed}/${stats.total} lessons)` : ""}
             </div>
           </div>
           <span class="grade-badge">${stats.grade}</span>
@@ -1255,19 +1855,6 @@
 
     function closeGradesModal() {
       document.getElementById("gradesModal").style.display = "none";
-    }
-
-    // Demo helper so you can preview Lesson 1 turning golden right away
-    function demoToggleLesson1() {
-      const current = localStorage.getItem("html_course_lesson1_completed") === "true";
-      if (current) {
-        localStorage.removeItem("html_course_lesson1_completed");
-        localStorage.removeItem("ggl_html_video_1");
-      } else {
-        localStorage.setItem("html_course_lesson1_completed", "true");
-      }
-      renderSidebar();
-      renderPathway();
     }
 
     let toastTimer = null;
