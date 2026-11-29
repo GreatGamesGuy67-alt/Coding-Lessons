@@ -1119,32 +1119,26 @@
   <script>
     let final_lesson = 2;
 
-    const htmlSubtitles = {
-      1: "Diving <head> first into HTML structure & background colors",
-      2: "HTML color palettes: Hexadecimal & RGBA transparency",
-      3: "Links, anchor tags, and navigating pages",
-      4: "Adding images, alt text, and media",
-      5: "Checkpoint: HTML Basics & Structure",
-      6: "Ordered, unordered, and nested lists",
-      7: "Building data tables with rows and headers",
-      8: "HTML forms, inputs, and buttons",
-      9: "Semantic tags: header, nav, main, footer",
-      10: "Checkpoint: Lists, Forms & Semantics"
+    // Only Lesson 1, Lesson 2, and Practice 2 have subtitles
+    const explicitSubtitles = {
+      "html_video_1": "Diving <head> first into HTML structure & background colors",
+      "html_video_2": "HTML color palettes: Hexadecimal & RGBA transparency",
+      "html_practice_2": "Build 'My App' with an aqua background and <title> tag"
     };
 
     function buildHtmlRoadmap() {
       const nodes = [];
       for (let lessonNum = 1; lessonNum <= 50; lessonNum++) {
-        const sub = htmlSubtitles[lessonNum] || `HTML Lesson ${lessonNum} concepts & tags`;
+        const videoId = `html_video_${lessonNum}`;
 
         nodes.push({
-          id: `html_video_${lessonNum}`,
+          id: videoId,
           lessonNum: lessonNum,
           kind: "video",
           code: `Video ${lessonNum}`,
           title: lessonNum === 1 ? "Lesson 1: Intro" : `Lesson ${lessonNum}`,
-          subtitle: sub,
-          url: `lesson${lessonNum}.html`,
+          subtitle: explicitSubtitles[videoId] || "",
+          url: `lessons/html/lesson${lessonNum}.html`,
           storageKeys: lessonNum === 1
             ? ["html_course_lesson1_completed", "ggl_html_video_1"]
             : [`ggl_html_video_${lessonNum}`]
@@ -1153,25 +1147,27 @@
         if (lessonNum >= 2) {
           if (lessonNum % 5 === 0) {
             const testNumber = lessonNum / 5;
+            const testId = `html_test_${testNumber}`;
             nodes.push({
-              id: `html_test_${testNumber}`,
+              id: testId,
               lessonNum: lessonNum,
               kind: "test",
               code: `Test ${testNumber}`,
               title: `Milestone Test ${testNumber}`,
-              subtitle: `Covers Lessons ${lessonNum - 4}–${lessonNum}`,
-              url: `test${testNumber}.html`,
+              subtitle: explicitSubtitles[testId] || "",
+              url: `lessons/html/tests/test${testNumber}.html`,
               storageKeys: [`ggl_html_test_${testNumber}`]
             });
           } else {
+            const practiceId = `html_practice_${lessonNum}`;
             nodes.push({
-              id: `html_practice_${lessonNum}`,
+              id: practiceId,
               lessonNum: lessonNum,
               kind: "practice",
               code: `Practice ${lessonNum}`,
               title: `Practice ${lessonNum}`,
-              subtitle: `Hands-on coding drill for Lesson ${lessonNum}`,
-              url: `practice${lessonNum}.html`,
+              subtitle: explicitSubtitles[practiceId] || "",
+              url: `lessons/html/practice${lessonNum}.html`,
               storageKeys: [`ggl_html_practice_${lessonNum}`]
             });
           }
@@ -1377,6 +1373,9 @@
         }
 
         const icon = node.kind === "video" ? "▶" : node.kind === "practice" ? "💻" : "🏆";
+        const subtitleHtml = node.subtitle
+          ? `<div class="node-subtitle">${node.subtitle}</div>`
+          : "";
 
         const wrapper = document.createElement("div");
         wrapper.className = "node-wrapper";
@@ -1386,7 +1385,7 @@
             <span class="node-code">${node.code}</span>
           </div>
           <div class="node-title">${node.title}</div>
-          <div class="node-subtitle">${node.subtitle}</div>
+          ${subtitleHtml}
         `;
 
         wrapper.querySelector(".node-circle").addEventListener("click", () => {
