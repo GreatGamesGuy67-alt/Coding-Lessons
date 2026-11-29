@@ -499,7 +499,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs/loader.js"></script>
   <script>
     const STORAGE_KEY = "ggl_html_practice_2";
-    const MAX_SECONDS = 180; // 3 minutes max
+    const MAX_SECONDS = 180;
 
     const starterCode = `<!DOCTYPE html>
 <html lang="en">
@@ -537,7 +537,6 @@
       return `${m}:${s < 10 ? "0" : ""}${s}`;
     }
 
-    // Configure Monaco 0.33.0 from cdnjs
     require.config({
       paths: {
         vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs"
@@ -563,22 +562,18 @@
       evaluateAndRenderPreview();
     });
 
-    // Live render inside iframe & validate both goals
     function evaluateAndRenderPreview() {
       const code = editorInstance ? editorInstance.getValue() : starterCode;
       livePreviewFrame.srcdoc = code;
 
-      // Parse the student's HTML safely with DOMParser
       const parser = new DOMParser();
       const doc = parser.parseFromString(code, "text/html");
       const titleText = (doc.title || "").trim();
 
       browserTabTitle.textContent = titleText || "Untitled Page";
 
-      // Check 1: <title>My App</title> (case-insensitive match)
       const hasMyAppTitle = titleText.toLowerCase() === "my app";
 
-      // Check 2: Aqua background (#00ffff, #0ff, aqua, cyan, rgb(0, 255, 255))
       const normalized = code.toLowerCase().replace(/\s+/g, "");
       const hasAquaCss =
         /background(-color)?:(aqua|cyan|#00ffff|#0ff|rgb\(0,255,255\)|rgba\(0,255,255,1(\.0)?\))/.test(normalized) ||
@@ -634,7 +629,7 @@
         document.getElementById("resultTitle").textContent = "Almost There!";
         document.getElementById("resultDesc").textContent =
           `You still have ${formatClock(remainingSeconds)} left! Make sure to ${missing.join(" and ")}.`;
-        document.getElementById("returnHubBtn").style.display = "none";
+        document.getElementById("returnHubBtn").style.display = "inline-flex";
         document.getElementById("retryBtn").textContent = "← Back to Editor";
         document.getElementById("retryBtn").onclick = () => {
           resultModal.classList.add("hidden");
@@ -644,7 +639,6 @@
         return;
       }
 
-      // Stop timer for final completion or timeout
       practiceActive = false;
       clearInterval(timerInterval);
 
@@ -673,7 +667,6 @@
       resultModal.classList.remove("hidden");
     }
 
-    // Event Listeners
     document.getElementById("startPracticeBtn").addEventListener("click", startTimedPractice);
 
     document.getElementById("submitCodeBtn").addEventListener("click", () => {
