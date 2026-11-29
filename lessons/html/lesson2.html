@@ -3,24 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GrapeGreen Lessons — Lesson 2: HTML Color Palettes</title>
+  <title>Lesson 2: HTML Color Palettes — GrapeGreen Lessons</title>
   <style>
-    :root {
-      --bg-deep: #090714;
-      --bg-panel: #130f26;
-      --bg-card: #1b1536;
-      --grape: #9333ea;
-      --grape-light: #c084fc;
-      --grape-glow: rgba(192, 132, 252, 0.35);
-      --green: #22c55e;
-      --green-light: #4ade80;
-      --green-glow: rgba(74, 222, 128, 0.35);
-      --gold: #facc15;
-      --text-main: #f8fafc;
-      --text-muted: #a5b4fc;
-      --border: #2e2554;
-    }
-
     * {
       box-sizing: border-box;
       margin: 0;
@@ -29,74 +13,61 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: radial-gradient(circle at top right, #1e1342 0%, var(--bg-deep) 65%);
-      color: var(--text-main);
+      background: #090714;
+      color: #f8fafc;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      min-height: 100vh;
-      padding: 1.5rem 1rem;
+      justify-content: center;
+      padding: 1.5rem;
     }
 
-    .container {
+    .player-shell {
       width: 100%;
-      max-width: 920px;
-      background: var(--bg-panel);
+      max-width: 900px;
+      background: #130f26;
+      border: 1px solid #2e2554;
       border-radius: 18px;
-      border: 1px solid var(--border);
       overflow: hidden;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65), 0 0 35px var(--grape-glow);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
     }
 
-    header {
-      padding: 1.15rem 1.5rem;
-      border-bottom: 1px solid var(--border);
+    .top-bar {
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 0.85rem;
+      padding: 0.9rem 1.25rem;
+      background: #0e0b1f;
+      border-bottom: 1px solid #2e2554;
     }
 
-    header h1 {
-      font-size: 1.2rem;
+    .top-bar a {
+      color: #c084fc;
+      text-decoration: none;
       font-weight: 700;
-      color: var(--text-main);
+      font-size: 0.9rem;
     }
 
-    .header-badges {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+    .top-bar a:hover {
+      color: #4ade80;
     }
 
-    .badge {
-      background: rgba(192, 132, 252, 0.16);
-      color: var(--grape-light);
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      padding: 0.25rem 0.75rem;
-      border-radius: 9999px;
-      font-size: 0.78rem;
-      font-weight: 700;
+    .lesson-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #f8fafc;
     }
 
-    .badge.completed {
-      background: rgba(74, 222, 128, 0.18);
-      color: var(--green-light);
-      border-color: rgba(74, 222, 128, 0.45);
-    }
-
-    /* ================= 16:9 STAGE (VIDEO + INTERACTIVE SLIDES) ================= */
-    .stage-wrapper {
+    .video-stage {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      background: #06040e;
-      overflow: hidden;
+      background: radial-gradient(circle at top right, #1e1640, #090714 75%);
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
     }
 
     video {
@@ -105,1139 +76,602 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      z-index: 1;
-    }
-
-    /* Animated Visual Slides Layer */
-    .slides-stage {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background: radial-gradient(circle at center, #1b1338 0%, #090714 85%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 1.25rem 1.75rem 4.5rem;
-      transition: opacity 0.3s ease;
-    }
-
-    .slides-stage.hidden-for-mp4 {
       display: none;
+      background: #000;
     }
 
-    .slide {
-      display: none;
+    .slide-container {
       width: 100%;
       height: 100%;
+      padding: 1.5rem 2rem 4.2rem;
+      display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      animation: fadeSlideIn 0.35s ease;
+      text-align: center;
+      gap: 0.9rem;
     }
 
-    .slide.active {
-      display: flex;
-    }
-
-    @keyframes fadeSlideIn {
-      from { opacity: 0; transform: translateY(8px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .slide-tag {
-      font-size: 0.72rem;
+    .slide-badge {
+      font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.08em;
       font-weight: 800;
-      color: var(--green-light);
-      background: rgba(74, 222, 128, 0.14);
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.12);
       border: 1px solid rgba(74, 222, 128, 0.35);
-      padding: 0.2rem 0.7rem;
+      padding: 0.25rem 0.75rem;
       border-radius: 999px;
-      margin-bottom: 0.55rem;
     }
 
     .slide-heading {
-      font-size: clamp(1.05rem, 2.2vw, 1.45rem);
-      font-weight: 800;
-      margin-bottom: 0.65rem;
-      text-align: center;
-      background: linear-gradient(135deg, #ffffff, var(--grape-light));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 900;
+      color: #f8fafc;
     }
 
-    /* SLIDE 0: Intro Title Card (0:00 - 0:04) */
-    .intro-hero {
-      text-align: center;
+    /* Slide 0: Intro Swatches */
+    .intro-swatches {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .intro-swatch-strip {
-      display: flex;
-      gap: 0.5rem;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      justify-content: center;
       margin-top: 0.4rem;
     }
 
-    .intro-swatch {
-      width: 44px;
-      height: 44px;
+    .intro-chip {
+      padding: 0.75rem 1.1rem;
       border-radius: 12px;
-      border: 2px solid rgba(255, 255, 255, 0.25);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800;
+      font-size: 0.9rem;
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
     }
 
-    /* SLIDE 1: 32x32 Hex Color Palette (0:04 - 0:11) */
-    .hex-grid-layout {
+    /* Slide 1: 32x32 Hex Grid */
+    .hex-grid-wrap {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 1.25rem;
-      width: 100%;
-      max-width: 760px;
-      flex: 1;
-      min-height: 0;
+      gap: 0.45rem;
     }
 
-    .grid-32x32 {
+    .hex-32-grid {
       display: grid;
       grid-template-columns: repeat(32, 1fr);
-      grid-template-rows: repeat(32, 1fr);
-      width: min(36vh, 255px);
-      height: min(36vh, 255px);
-      border-radius: 10px;
+      width: min(440px, 68vw);
+      aspect-ratio: 16 / 9;
+      border: 2px solid #2e2554;
+      border-radius: 8px;
       overflow: hidden;
-      border: 2px solid var(--grape-light);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 20px var(--grape-glow);
-      flex-shrink: 0;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6);
     }
 
     .hex-cell {
       width: 100%;
       height: 100%;
       cursor: crosshair;
-      transition: transform 0.08s ease;
     }
 
     .hex-cell:hover {
-      transform: scale(1.6);
-      outline: 1px solid #fff;
-      z-index: 5;
+      outline: 2px solid #fff;
+      z-index: 2;
     }
 
-    .hex-inspector {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.85rem 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-      min-width: 185px;
-      font-size: 0.82rem;
-    }
-
-    .inspector-preview {
-      width: 100%;
-      height: 36px;
-      border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: #9333ea;
-    }
-
-    .mono {
+    .hex-readout {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      color: var(--green-light);
-      font-weight: 700;
+      font-size: 0.82rem;
+      color: #c084fc;
+      background: #0e0b1f;
+      border: 1px solid #2e2554;
+      padding: 0.25rem 0.75rem;
+      border-radius: 6px;
     }
 
-    /* SLIDE 2: Common RGBA Color Palette (0:11 - 0:18) */
+    /* Slide 2: Common RGBA Grid */
     .rgba-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      grid-template-columns: repeat(4, minmax(110px, 1fr));
       gap: 0.65rem;
       width: 100%;
-      max-width: 760px;
+      max-width: 680px;
     }
 
     .rgba-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 0.55rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
-    /* Checkerboard background behind RGBA swatches so alpha transparency is obvious */
-    .checkerboard {
-      height: 38px;
-      border-radius: 7px;
       overflow: hidden;
+      border: 1px solid #2e2554;
       background-image:
-        linear-gradient(45deg, #334155 25%, transparent 25%),
-        linear-gradient(-45deg, #334155 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #334155 75%),
-        linear-gradient(-45deg, transparent 75%, #334155 75%);
-      background-size: 12px 12px;
-      background-position: 0 0, 0 6px, 6px -6px, -6px 0;
-      border: 1px solid rgba(255, 255, 255, 0.18);
+        linear-gradient(45deg, #1e1b33 25%, transparent 25%),
+        linear-gradient(-45deg, #1e1b33 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1e1b33 75%),
+        linear-gradient(-45deg, transparent 75%, #1e1b33 75%);
+      background-size: 14px 14px;
+      background-position: 0 0, 0 7px, 7px -7px, -7px 0;
     }
 
     .rgba-fill {
-      width: 100%;
-      height: 100%;
-    }
-
-    .rgba-name {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #f8fafc;
-    }
-
-    .rgba-code {
+      padding: 0.65rem 0.4rem;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.68rem;
-      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
     }
 
-    /* SLIDE 3: #RRGGBBAA Pattern vs RGB 0–255 Breakdown (0:18 - 0:30) */
-    .pattern-layout {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-      width: 100%;
-      max-width: 780px;
-    }
-
+    /* Slide 3: #RRGGBBAA & RGB 0-255 Breakdown */
     .channel-boxes {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.6rem;
-    }
-
-    .channel-card {
-      background: var(--bg-card);
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 0.6rem 0.5rem;
-      text-align: center;
       display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      justify-content: center;
     }
 
-    .channel-card.red { border-color: #f87171; }
-    .channel-card.green { border-color: #4ade80; }
-    .channel-card.blue { border-color: #60a5fa; }
-    .channel-card.alpha { border-color: var(--grape-light); }
+    .channel-pill {
+      padding: 0.65rem 0.9rem;
+      border-radius: 12px;
+      background: #0e0b1f;
+      border: 2px solid #2e2554;
+      min-width: 112px;
+    }
 
-    .channel-hex {
+    .channel-pill strong {
+      display: block;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
-      font-weight: 900;
+      font-size: 1.15rem;
+      margin-bottom: 0.2rem;
     }
 
-    .channel-label {
-      font-size: 0.74rem;
-      font-weight: 700;
+    .channel-pill span {
+      font-size: 0.78rem;
+      color: #cbd5e1;
+    }
+
+    .scale-compare {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 0.2rem;
+    }
+
+    .scale-card {
+      background: #1b1536;
+      border: 1px solid #2e2554;
+      border-radius: 10px;
+      padding: 0.5rem 0.9rem;
+      font-size: 0.85rem;
       color: #e2e8f0;
     }
 
-    .channel-rgb {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.72rem;
-      color: var(--text-muted);
+    .onscreen-caption {
+      position: absolute;
+      bottom: 5%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 780px;
+      background: rgba(9, 7, 20, 0.9);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #ffffff;
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-size: clamp(0.88rem, 1.8vw, 1.12rem);
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.4;
+      pointer-events: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
     }
 
-    .comparison-strip {
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.65rem 1rem;
+    .controls-bar {
+      padding: 1rem 1.25rem;
+      background: #130f26;
+      border-top: 1px solid #2e2554;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: space-around;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .slider-row {
+      display: none;
       align-items: center;
       gap: 0.75rem;
-      font-size: 0.82rem;
     }
 
-    /* Live Caption Overlay inside Stage Bottom */
-    .caption-overlay {
-      position: absolute;
-      bottom: 14px;
-      left: 4%;
-      right: 4%;
-      text-align: center;
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    .caption-box {
-      display: inline-block;
-      background: rgba(5, 4, 15, 0.88);
-      color: #ffffff;
-      padding: 0.55rem 1.15rem;
-      border-radius: 10px;
-      font-size: clamp(0.88rem, 1.9vw, 1.1rem);
-      line-height: 1.4;
-      max-width: 92%;
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      backdrop-filter: blur(4px);
-      transition: opacity 0.2s ease;
-    }
-
-    .caption-box.empty {
-      opacity: 0;
-    }
-
-    /* ================= CONTROLS PANEL ================= */
-    .controls-panel {
-      padding: 1.2rem 1.5rem;
+    .slider-row.unlocked {
       display: flex;
-      flex-direction: column;
-      gap: 0.95rem;
-      background: var(--bg-panel);
     }
 
-    .scrubber-container {
-      display: flex;
-      flex-direction: column;
-      gap: 0.35rem;
-    }
-
-    .scrubber-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .progress-bar-bg {
-      width: 100%;
-      height: 8px;
-      background: #090714;
-      border-radius: 9999px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-    }
-
-    .progress-bar-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--grape-light), var(--green-light));
-      transition: width 0.15s linear;
-    }
-
-    input[type="range"]#rewatchSlider {
-      width: 100%;
-      accent-color: var(--green-light);
+    #seekSlider {
+      flex: 1;
+      accent-color: #4ade80;
       cursor: pointer;
-      height: 8px;
-      display: none;
+      height: 6px;
     }
 
-    .control-row {
+    .buttons-row {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.85rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
     }
 
     .btn-group {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 0.6rem;
     }
 
     button {
-      background: linear-gradient(135deg, var(--green), #16a34a);
+      background: #1b1536;
+      color: #f8fafc;
+      border: 1px solid #2e2554;
+      padding: 0.6rem 1.1rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      border-color: #c084fc;
+      background: #251d47;
+    }
+
+    button.primary {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #052e16;
       border: none;
-      padding: 0.6rem 1rem;
-      border-radius: 9px;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      transition: transform 0.1s ease, filter 0.15s ease;
     }
 
-    button:hover:not(:disabled) {
-      filter: brightness(1.1);
+    button.primary:hover {
+      filter: brightness(1.08);
     }
 
-    button:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    button.secondary {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-
-    .voice-selector {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
-      flex: 1;
-      min-width: 230px;
-      justify-content: flex-end;
-    }
-
-    label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    select {
-      background: #090714;
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 0.5rem 0.7rem;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      max-width: 100%;
-      cursor: pointer;
-    }
-
-    .status-bar {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      padding-top: 0.7rem;
-      border-top: 1px solid var(--border);
-    }
-
-    /* ================= TRANSCRIPT SECTION ================= */
-    .transcript-section {
-      padding: 1.2rem 1.5rem;
-      border-top: 1px solid var(--border);
-      background: rgba(9, 7, 20, 0.55);
-    }
-
-    .transcript-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.75rem;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .transcript-section h2 {
-      font-size: 0.9rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-    }
-
-    .transcript-hint {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-    }
-
-    .cue-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .cue-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.8rem;
-      padding: 0.65rem 0.85rem;
-      border-radius: 9px;
-      background: var(--bg-card);
-      border: 1px solid transparent;
-      transition: all 0.15s ease;
-    }
-
-    .cue-item.clickable { cursor: pointer; }
-    .cue-item.clickable:hover { border-color: var(--grape-light); }
-    .cue-item.locked { cursor: not-allowed; opacity: 0.72; }
-
-    .cue-item.active {
-      background: rgba(147, 51, 234, 0.2);
-      border-color: var(--green-light);
-      opacity: 1;
-    }
-
-    .cue-time {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.78rem;
-      color: var(--green-light);
-      white-space: nowrap;
-      padding-top: 0.12rem;
-    }
-
-    .cue-text {
-      font-size: 0.9rem;
-      line-height: 1.45;
-      color: var(--text-main);
-    }
-
-    /* ================= END MODAL ================= */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(5, 4, 14, 0.85);
-      backdrop-filter: blur(5px);
+    #forward5Btn {
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
-      z-index: 100;
     }
 
-    .modal-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 2rem 1.75rem;
-      max-width: 440px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75);
-      display: flex;
-      flex-direction: column;
-      gap: 1.1rem;
+    #forward5Btn.unlocked {
+      display: inline-block;
     }
 
-    .modal-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
-      margin-top: 0.4rem;
-    }
-
-    .modal-actions button {
-      justify-content: center;
-      padding: 0.75rem 1.2rem;
-      width: 100%;
-    }
-
-    @media (max-width: 640px) {
-      .rgba-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .channel-boxes {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .hex-inspector {
-        display: none;
-      }
+    .time-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9rem;
+      color: #a5b4fc;
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <header>
-      <h1>Lesson 2: HTML Color Palettes (Hex &amp; RGBA)</h1>
-      <div class="header-badges">
-        <span id="completionBadge" class="badge">In Progress</span>
-        <span class="badge">0:30 Quick Lesson</span>
-      </div>
-    </header>
-
-    <div class="stage-wrapper">
-      <!-- Optional MP4 if you record one later; otherwise interactive slides run automatically -->
-      <video id="lessonVideo" src="lesson2.mp4" playsinline></video>
-
-      <!-- Interactive Visual Slides Stage -->
-      <div id="slidesStage" class="slides-stage">
-
-        <!-- Intro Slide (0:00 - 0:04) -->
-        <div id="slide-0" class="slide active">
-          <div class="intro-hero">
-            <span class="slide-tag">GrapeGreen Lessons • HTML Colors</span>
-            <h2 class="slide-heading" style="font-size: clamp(1.4rem, 3vw, 2rem);">The HTML Color Palette</h2>
-            <p style="color:#cbd5e1; font-size:0.9rem;">Hexadecimal (#RRGGBBAA) &amp; RGB / RGBA Color Systems</p>
-            <div class="intro-swatch-strip">
-              <div class="intro-swatch" style="background:#ef4444;"></div>
-              <div class="intro-swatch" style="background:#22c55e;"></div>
-              <div class="intro-swatch" style="background:#3b82f6;"></div>
-              <div class="intro-swatch" style="background:#9333ea;"></div>
-              <div class="intro-swatch" style="background:#facc15;"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slide 1 (0:04 - 0:11): 32x32 Hex Color Palette -->
-        <div id="slide-1" class="slide">
-          <span class="slide-tag">Slide 1 of 3 • Hexadecimal Colors</span>
-          <h2 class="slide-heading">32×32 Hex Color Palette (1,024 Swatches)</h2>
-          <div class="hex-grid-layout">
-            <div id="hexGrid32" class="grid-32x32" aria-label="32 by 32 Hex color palette"></div>
-            <div class="hex-inspector">
-              <span style="color:var(--text-muted); font-size:0.75rem;">Hover any swatch to inspect:</span>
-              <div id="inspectorPreview" class="inspector-preview"></div>
-              <div>Hex Code: <span id="inspectorHex" class="mono">#9333EA</span></div>
-              <div>RGB Value: <span id="inspectorRgb" class="mono">rgb(147, 51, 234)</span></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Slide 2 (0:11 - 0:18): Common RGBA Color Palette -->
-        <div id="slide-2" class="slide">
-          <span class="slide-tag">Slide 2 of 3 • RGB &amp; Alpha Transparency</span>
-          <h2 class="slide-heading">Common RGBA Color Palette</h2>
-          <div id="rgbaGrid" class="rgba-grid"></div>
-        </div>
-
-        <!-- Slide 3 (0:18 - 0:30): RRGGBBAA Pattern & 0–255 vs 0–F -->
-        <div id="slide-3" class="slide">
-          <span class="slide-tag">Slide 3 of 3 • How Hex &amp; RGB Patterns Work</span>
-          <h2 class="slide-heading">#RRGGBBAA Pattern vs. RGB (0 to 255)</h2>
-          <div class="pattern-layout">
-            <div class="channel-boxes">
-              <div class="channel-card red">
-                <span class="channel-hex" style="color:#f87171;">RR</span>
-                <span class="channel-label">Red Red</span>
-                <span class="channel-rgb">Hex: 00–FF | RGB: 0–255</span>
-              </div>
-              <div class="channel-card green">
-                <span class="channel-hex" style="color:#4ade80;">GG</span>
-                <span class="channel-label">Green Green</span>
-                <span class="channel-rgb">Hex: 00–FF | RGB: 0–255</span>
-              </div>
-              <div class="channel-card blue">
-                <span class="channel-hex" style="color:#60a5fa;">BB</span>
-                <span class="channel-label">Blue Blue</span>
-                <span class="channel-rgb">Hex: 00–FF | RGB: 0–255</span>
-              </div>
-              <div class="channel-card alpha">
-                <span class="channel-hex" style="color:#c084fc;">AA</span>
-                <span class="channel-label">Alpha Alpha (Transparency)</span>
-                <span class="channel-rgb">Hex: 00–FF | RGBA: 0–1</span>
-              </div>
-            </div>
-
-            <div class="comparison-strip">
-              <div><strong>Minimum (Off):</strong> <span class="mono">0</span> in Hex &amp; <span class="mono">0</span> in RGB</div>
-              <div><strong>Maximum (Full):</strong> <span class="mono">FF</span> (15) in Hex &amp; <span class="mono">255</span> in RGB</div>
-              <div><strong>Example:</strong> <span class="mono">#FF0080CC</span> = <span class="mono">rgba(255, 0, 128, 0.8)</span></div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- On-screen Captions -->
-      <div class="caption-overlay">
-        <div id="captionBox" class="caption-box">Press ▶ Play to start Lesson 2</div>
-      </div>
+  <div class="player-shell">
+    <div class="top-bar">
+      <a href="../../index.html">← Back to Courses</a>
+      <span class="lesson-title">Lesson 2: HTML Color Palettes</span>
+      <span id="statusBadge" style="font-size:0.8rem; color:#94a3b8;">In Progress</span>
     </div>
 
-    <div class="controls-panel">
-      <div class="scrubber-container">
-        <div class="scrubber-header">
-          <span id="modeLabel">First Watch Mode (Only pause &amp; -5s rewind allowed)</span>
-          <span id="timeDisplay">0:00 / 0:30</span>
-        </div>
-        <div id="progressBarBg" class="progress-bar-bg">
-          <div id="progressBarFill" class="progress-bar-fill"></div>
-        </div>
-        <input type="range" id="rewatchSlider" min="0" max="30" step="0.1" value="0" aria-label="Rewatch seek slider">
+    <div class="video-stage">
+      <!-- Optional local MP4 if present -->
+      <video id="lessonVideo" src="lesson2.mp4" playsinline preload="metadata"></video>
+
+      <!-- Interactive 3-Slide Visual Stage -->
+      <div id="slideStage" class="slide-container"></div>
+
+      <div id="captionBox" class="onscreen-caption">This is the HTML color palette.</div>
+    </div>
+
+    <div class="controls-bar">
+      <!-- Unlocked after completion -->
+      <div id="sliderRow" class="slider-row">
+        <input id="seekSlider" type="range" min="0" max="30" step="0.1" value="0" aria-label="Video timeline">
       </div>
 
-      <div class="control-row">
+      <div class="buttons-row">
         <div class="btn-group">
-          <button id="playPauseBtn" type="button">▶ Play</button>
-          <button id="rewind5Btn" class="secondary" type="button">↺ -5s</button>
-          <button id="toggleTtsBtn" class="secondary" type="button">🔊 TTS: ON</button>
+          <button type="button" id="playPauseBtn" class="primary">▶ Start</button>
+          <button type="button" id="back5Btn">↺ -5s</button>
+          <button type="button" id="forward5Btn">↻ +5s</button>
         </div>
-
-        <div class="voice-selector">
-          <label for="voiceSelect">Google Voice:</label>
-          <select id="voiceSelect">
-            <option value="">Loading Google voices...</option>
-          </select>
+        <div class="time-readout">
+          <span id="currentTimeLabel">0:00</span> / <span id="durationLabel">0:30</span>
         </div>
-      </div>
-
-      <div class="status-bar">
-        <span id="voiceStatus">Initializing speech synthesis...</span>
-        <span id="storageStatus">Not completed yet</span>
-      </div>
-    </div>
-
-    <div class="transcript-section">
-      <div class="transcript-header">
-        <h2>Lesson 2 Captions &amp; Slide Cues</h2>
-        <span id="transcriptHint" class="transcript-hint">Finish the 30s lesson to unlock full scrubbing</span>
-      </div>
-      <div id="cueList" class="cue-list"></div>
-    </div>
-  </div>
-
-  <!-- End-of-Lesson Pop-Up Modal -->
-  <div id="endModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="endModalTitle">
-    <div class="modal-card">
-      <h2 id="endModalTitle">🎉 Lesson 2 Complete!</h2>
-      <p style="color:#cbd5e1; font-size:0.94rem;">Video 2 is now golden on your GrapeGreen dashboard!</p>
-      <div class="modal-actions">
-        <button id="practiceBtn" type="button">💻 Go to Practice 2 →</button>
-        <button id="hubBtn" class="secondary" type="button">🏠 Back to Course Hub (index.html)</button>
-        <button id="rewatchBtn" class="secondary" type="button">↻ Rewatch Lesson (Full Slider Unlocked)</button>
       </div>
     </div>
   </div>
 
   <script>
     const TOTAL_DURATION = 30;
-    const STORAGE_KEY = "ggl_html_video_2";
+    const video = document.getElementById("lessonVideo");
+    const slideStage = document.getElementById("slideStage");
+    const captionBox = document.getElementById("captionBox");
+    const playPauseBtn = document.getElementById("playPauseBtn");
+    const back5Btn = document.getElementById("back5Btn");
+    const forward5Btn = document.getElementById("forward5Btn");
+    const sliderRow = document.getElementById("sliderRow");
+    const seekSlider = document.getElementById("seekSlider");
+    const currentTimeLabel = document.getElementById("currentTimeLabel");
+    const durationLabel = document.getElementById("durationLabel");
+    const statusBadge = document.getElementById("statusBadge");
 
-    // 30-second timeline with polished subtitles, Google TTS narration, and slide triggers
-    const lessonTimeline = [
+    const timeline = [
       {
         start: 0,
-        end: 3.9,
+        end: 4,
         slide: 0,
-        display: "This is the HTML color palette.",
-        speak: "This is the HTML color palette."
+        caption: "This is the HTML color palette."
       },
       {
         start: 4,
-        end: 10.9,
+        end: 11,
         slide: 1,
-        display: "Slide 1: Take a look at this 32×32 Hex color palette.",
-        speak: "Read this — this is the hex color palette."
+        caption: "Slide 1: Take a look at this—this is the Hex color palette."
       },
       {
         start: 11,
-        end: 17.9,
+        end: 18,
         slide: 2,
-        display: "Slide 2: Here is the common RGBA color palette with transparency.",
-        speak: "This is the RGB common color palette."
+        caption: "Slide 2: This is the common RGBA color palette."
       },
       {
         start: 18,
         end: 30,
         slide: 3,
-        display: "Slide 3: Hex follows the pattern #RRGGBBAA (Red, Green, Blue, Alpha transparency) from 0 to F. RGB uses the exact same channels, ranging from 0 to 255 instead of F!",
-        speak: "The hex color palette follows a pattern: Red Red, Green Green, Blue Blue, Alpha Alpha — where Alpha means transparency. For RGB, it works just the same, except the maximum is 255 instead of F, and the minimum is 0, just like hex starts at 0."
+        caption: "Slide 3: Hex follows a pattern: Red Red, Green Green, Blue Blue, Alpha Alpha—where Alpha is transparency. RGB works the same way, except its maximum is 255 instead of F, and both start at a minimum of 0."
       }
     ];
 
-    // Build the 32x32 (1,024 color) Hex Palette for Slide 1
-    function buildHexGrid32() {
-      const grid = document.getElementById("hexGrid32");
-      const preview = document.getElementById("inspectorPreview");
-      const hexOut = document.getElementById("inspectorHex");
-      const rgbOut = document.getElementById("inspectorRgb");
+    let isCompleted = localStorage.getItem("ggl_html_video_2") === "true";
+    let useVideoFile = false;
+    let isPlaying = false;
+    let simTime = 0;
+    let maxReachedTime = 0;
+    let lastTick = null;
+    let rafId = null;
+    let renderedSlide = -1;
 
-      for (let row = 0; row < 32; row++) {
-        for (let col = 0; col < 32; col++) {
-          const cell = document.createElement("div");
-          cell.className = "hex-cell";
-
-          let r, g, b;
-          if (row === 31) {
-            // Bottom row: smooth grayscale ramp from #000000 to #FFFFFF
-            const gray = Math.round((col / 31) * 255);
-            r = g = b = gray;
-          } else {
-            // 32 hues across columns, lightness/saturation ramp down rows
-            const hue = (col / 32) * 360;
-            const lightness = 18 + (row / 30) * 68;
-            const rgb = hslToRgb(hue, 88, lightness);
-            r = rgb[0];
-            g = rgb[1];
-            b = rgb[2];
-          }
-
-          const hex = rgbToHex(r, g, b);
-          cell.style.backgroundColor = hex;
-          cell.title = hex;
-
-          cell.addEventListener("mouseenter", () => {
-            preview.style.backgroundColor = hex;
-            hexOut.textContent = hex;
-            rgbOut.textContent = `rgb(${r}, ${g}, ${b})`;
-          });
-
-          grid.appendChild(cell);
-        }
+    // Detect if lesson2.mp4 exists
+    video.addEventListener("loadedmetadata", () => {
+      if (isFinite(video.duration) && video.duration > 0) {
+        useVideoFile = true;
+        video.style.display = "block";
+        slideStage.style.display = "none";
+        seekSlider.max = video.duration;
+        durationLabel.textContent = formatTime(video.duration);
       }
+    });
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mins = Math.floor(s / 60);
+      const secs = s % 60;
+      return `${mins}:${secs < 10 ? "0" : ""}${secs}`;
     }
 
-    function hslToRgb(h, s, l) {
+    function build32x32HexGrid() {
+      let cells = "";
+      for (let row = 0; row < 32; row++) {
+        for (let col = 0; col < 32; col++) {
+          const hue = Math.round((col / 32) * 360);
+          const light = Math.round(18 + (row / 31) * 68);
+          const hex = hslToHex(hue, 88, light);
+          cells += `<div class="hex-cell" style="background:${hex}" data-hex="${hex}"></div>`;
+        }
+      }
+      return cells;
+    }
+
+    function hslToHex(h, s, l) {
       s /= 100;
       l /= 100;
       const k = n => (n + h / 30) % 12;
       const a = s * Math.min(l, 1 - l);
       const f = n => l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
-      return [Math.round(255 * f(0)), Math.round(255 * f(8)), Math.round(255 * f(4))];
+      const toHex = x => Math.round(x * 255).toString(16).padStart(2, "0").toUpperCase();
+      return `#${toHex(f(0))}${toHex(f(8))}${toHex(f(4))}`;
     }
 
-    function rgbToHex(r, g, b) {
-      const toHex = n => n.toString(16).padStart(2, "0").toUpperCase();
-      return `#${toHex(r)}${toHex(g)}${toHex(b)}`;
-    }
+    const cachedHexGridHTML = build32x32HexGrid();
 
-    // Build Common RGBA Swatches for Slide 2
-    function buildCommonRgbaGrid() {
-      const commonRgbaColors = [
-        { name: "Pure Red", rgba: "rgba(255, 0, 0, 1.0)" },
-        { name: "Pure Green", rgba: "rgba(0, 255, 0, 1.0)" },
-        { name: "Pure Blue", rgba: "rgba(0, 0, 255, 1.0)" },
-        { name: "Grape Purple", rgba: "rgba(147, 51, 234, 1.0)" },
-        { name: "50% Red", rgba: "rgba(255, 0, 0, 0.5)" },
-        { name: "50% Green", rgba: "rgba(34, 197, 94, 0.5)" },
-        { name: "50% Blue", rgba: "rgba(59, 130, 246, 0.5)" },
-        { name: "25% White Glass", rgba: "rgba(255, 255, 255, 0.25)" }
-      ];
+    function renderSlide(slideIndex) {
+      if (renderedSlide === slideIndex) return;
+      renderedSlide = slideIndex;
 
-      const container = document.getElementById("rgbaGrid");
-      commonRgbaColors.forEach(item => {
-        const card = document.createElement("div");
-        card.className = "rgba-card";
-        card.innerHTML = `
-          <div class="checkerboard">
-            <div class="rgba-fill" style="background:${item.rgba};"></div>
+      if (slideIndex === 0) {
+        slideStage.innerHTML = `
+          <span class="slide-badge">Intro</span>
+          <div class="slide-heading">The HTML Color Palette</div>
+          <div class="intro-swatches">
+            <div class="intro-chip" style="background:#ef4444; color:#fff;">#EF4444</div>
+            <div class="intro-chip" style="background:#22c55e; color:#052e16;">#22C55E</div>
+            <div class="intro-chip" style="background:#3b82f6; color:#fff;">#3B82F6</div>
+            <div class="intro-chip" style="background:#a855f7; color:#fff;">#A855F7</div>
+            <div class="intro-chip" style="background:#00ffff; color:#042f2e;">aqua</div>
           </div>
-          <div class="rgba-name">${item.name}</div>
-          <div class="rgba-code">${item.rgba}</div>
         `;
-        container.appendChild(card);
-      });
-    }
-
-    // DOM Elements
-    const video = document.getElementById("lessonVideo");
-    const slidesStage = document.getElementById("slidesStage");
-    const captionBox = document.getElementById("captionBox");
-    const cueList = document.getElementById("cueList");
-    const voiceSelect = document.getElementById("voiceSelect");
-    const voiceStatus = document.getElementById("voiceStatus");
-    const storageStatus = document.getElementById("storageStatus");
-    const timeDisplay = document.getElementById("timeDisplay");
-    const modeLabel = document.getElementById("modeLabel");
-    const completionBadge = document.getElementById("completionBadge");
-    const transcriptHint = document.getElementById("transcriptHint");
-
-    const progressBarBg = document.getElementById("progressBarBg");
-    const progressBarFill = document.getElementById("progressBarFill");
-    const rewatchSlider = document.getElementById("rewatchSlider");
-
-    const playPauseBtn = document.getElementById("playPauseBtn");
-    const rewind5Btn = document.getElementById("rewind5Btn");
-    const toggleTtsBtn = document.getElementById("toggleTtsBtn");
-
-    const endModal = document.getElementById("endModal");
-    const practiceBtn = document.getElementById("practiceBtn");
-    const hubBtn = document.getElementById("hubBtn");
-    const rewatchBtn = document.getElementById("rewatchBtn");
-
-    // Playback State
-    let ttsEnabled = true;
-    let activeCueIndex = -1;
-    let availableVoices = [];
-    let selectedVoice = null;
-
-    let isCompleted = localStorage.getItem(STORAGE_KEY) === "true";
-    let isRewatchMode = isCompleted;
-    let maxWatchedTime = 0;
-
-    let useSlidesTimer = false;
-    let isPlaying = false;
-    let timerInterval = null;
-    let currentTime = 0;
-
-    function formatTime(sec) {
-      const clamped = Math.max(0, Math.min(TOTAL_DURATION, sec));
-      const m = Math.floor(clamped / 60);
-      const s = Math.floor(clamped % 60);
-      return `${m}:${s < 10 ? "0" : ""}${s}`;
-    }
-
-    function setActiveSlide(slideIndex) {
-      for (let i = 0; i <= 3; i++) {
-        const el = document.getElementById(`slide-${i}`);
-        if (el) el.classList.toggle("active", i === slideIndex);
-      }
-    }
-
-    function updateModeUI() {
-      if (isCompleted) {
-        completionBadge.textContent = "✓ Completed";
-        completionBadge.classList.add("completed");
-        storageStatus.textContent = "Lesson 2 completed (saved in localStorage)";
-      } else {
-        completionBadge.textContent = "In Progress";
-        completionBadge.classList.remove("completed");
-        storageStatus.textContent = "Not completed yet";
-      }
-
-      if (isRewatchMode) {
-        modeLabel.textContent = "Rewatch Mode (Full forward/backward slider unlocked)";
-        progressBarBg.style.display = "none";
-        rewatchSlider.style.display = "block";
-        transcriptHint.textContent = "Click any line to jump forward or backward";
-      } else {
-        modeLabel.textContent = "First Watch Mode (Only pause & -5s rewind allowed)";
-        progressBarBg.style.display = "block";
-        rewatchSlider.style.display = "none";
-        transcriptHint.textContent = "Click earlier lines to rewind, or finish lesson to unlock slider";
-      }
-
-      renderTranscript();
-    }
-
-    function renderTranscript() {
-      cueList.innerHTML = "";
-      lessonTimeline.forEach((cue, idx) => {
-        const canJump = isRewatchMode || cue.start <= maxWatchedTime;
-        const item = document.createElement("div");
-        item.className = `cue-item ${canJump ? "clickable" : "locked"}`;
-        if (idx === activeCueIndex) item.classList.add("active");
-
-        item.innerHTML = `
-          <span class="cue-time">${formatTime(cue.start)} - ${formatTime(Math.ceil(cue.end))}</span>
-          <span class="cue-text">${cue.display}</span>
+      } else if (slideIndex === 1) {
+        slideStage.innerHTML = `
+          <span class="slide-badge">Slide 1 of 3</span>
+          <div class="slide-heading">32×32 Hex Color Palette</div>
+          <div class="hex-grid-wrap">
+            <div id="hexGrid" class="hex-32-grid">${cachedHexGridHTML}</div>
+            <div id="hexReadout" class="hex-readout">Hover any swatch: #4ADE80</div>
+          </div>
         `;
-
-        item.addEventListener("click", () => {
-          if (!isRewatchMode && cue.start > maxWatchedTime) return;
-          seekTo(cue.start);
-          startPlayback();
-        });
-
-        cueList.appendChild(item);
-      });
-    }
-
-    // Prioritize Google TTS Voices
-    function populateVoices() {
-      const voices = window.speechSynthesis.getVoices();
-      if (!voices.length) return;
-
-      availableVoices = voices;
-      voiceSelect.innerHTML = "";
-
-      const sorted = [...voices].sort((a, b) => {
-        const aGoogle = a.name.toLowerCase().includes("google") ? 0 : 1;
-        const bGoogle = b.name.toLowerCase().includes("google") ? 0 : 1;
-        return aGoogle - bGoogle;
-      });
-
-      let preferredIndex = 0;
-      sorted.forEach((voice, i) => {
-        const option = document.createElement("option");
-        option.value = voice.name;
-        option.textContent = `${voice.name} (${voice.lang})`;
-        voiceSelect.appendChild(option);
-
-        if (
-          preferredIndex === 0 &&
-          voice.name.toLowerCase().includes("google") &&
-          voice.lang.startsWith("en")
-        ) {
-          preferredIndex = i;
-        }
-      });
-
-      voiceSelect.selectedIndex = preferredIndex;
-      selectedVoice = sorted[preferredIndex];
-      voiceStatus.textContent = `Active Voice: ${selectedVoice.name}`;
-    }
-
-    populateVoices();
-    if (typeof speechSynthesis !== "undefined" && speechSynthesis.onvoiceschanged !== undefined) {
-      speechSynthesis.onvoiceschanged = populateVoices;
-    }
-
-    voiceSelect.addEventListener("change", () => {
-      selectedVoice = availableVoices.find(v => v.name === voiceSelect.value) || null;
-      if (selectedVoice) {
-        voiceStatus.textContent = `Active Voice: ${selectedVoice.name}`;
-      }
-    });
-
-    function speakCaption(text) {
-      if (!ttsEnabled || !text || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(text);
-      if (selectedVoice) utterance.voice = selectedVoice;
-      utterance.rate = 1.03;
-      utterance.pitch = 1.0;
-      window.speechSynthesis.speak(utterance);
-    }
-
-    function seekTo(targetTime) {
-      let clamped = Math.max(0, Math.min(TOTAL_DURATION, targetTime));
-      if (!isRewatchMode && clamped > maxWatchedTime) {
-        clamped = maxWatchedTime;
-      }
-      activeCueIndex = -1;
-      currentTime = clamped;
-      if (!useSlidesTimer) {
-        video.currentTime = clamped;
-      }
-      handleTimeUpdate(clamped);
-    }
-
-    function startPlayback() {
-      endModal.style.display = "none";
-      isPlaying = true;
-      playPauseBtn.textContent = "⏸ Pause";
-
-      if (useSlidesTimer) {
-        if (!timerInterval) {
-          handleTimeUpdate(currentTime);
-          timerInterval = setInterval(() => {
-            if (!isPlaying) return;
-            currentTime += 0.2;
-            if (currentTime >= TOTAL_DURATION) {
-              currentTime = TOTAL_DURATION;
-              handleTimeUpdate(currentTime);
-              onLessonComplete();
-              return;
-            }
-            handleTimeUpdate(currentTime);
-          }, 200);
-        } else if (activeCueIndex !== -1) {
-          speakCaption(lessonTimeline[activeCueIndex].speak);
-        }
-      } else {
-        video.play().catch(() => {
-          useSlidesTimer = true;
-          startPlayback();
-        });
-      }
-    }
-
-    function pausePlayback() {
-      isPlaying = false;
-      playPauseBtn.textContent = "▶ Play";
-      window.speechSynthesis.cancel();
-      if (!useSlidesTimer) {
-        video.pause();
-      }
-    }
-
-    function onLessonComplete() {
-      pausePlayback();
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-
-      isCompleted = true;
-      localStorage.setItem(STORAGE_KEY, "true");
-      updateModeUI();
-
-      endModal.style.display = "flex";
-    }
-
-    function handleTimeUpdate(t) {
-      currentTime = t;
-      if (t > maxWatchedTime) maxWatchedTime = t;
-
-      timeDisplay.textContent = `${formatTime(t)} / ${formatTime(TOTAL_DURATION)}`;
-      progressBarFill.style.width = `${Math.min(100, (t / TOTAL_DURATION) * 100)}%`;
-      rewatchSlider.value = t;
-
-      const foundIndex = lessonTimeline.findIndex(c => t >= c.start && t <= c.end);
-      if (foundIndex !== activeCueIndex) {
-        activeCueIndex = foundIndex;
-        renderTranscript();
-
-        if (activeCueIndex !== -1) {
-          const cue = lessonTimeline[activeCueIndex];
-          setActiveSlide(cue.slide);
-          captionBox.textContent = cue.display;
-          captionBox.classList.remove("empty");
-          if (isPlaying) {
-            speakCaption(cue.speak);
+        const hexGrid = document.getElementById("hexGrid");
+        const hexReadout = document.getElementById("hexReadout");
+        hexGrid.addEventListener("mouseover", (e) => {
+          if (e.target.dataset.hex) {
+            hexReadout.textContent = `Selected Hex: ${e.target.dataset.hex}`;
           }
-        }
+        });
+      } else if (slideIndex === 2) {
+        const rgbaColors = [
+          { label: "rgba(255, 0, 0, 1)", bg: "rgba(255, 0, 0, 1)" },
+          { label: "rgba(0, 255, 0, 1)", bg: "rgba(0, 255, 0, 1)" },
+          { label: "rgba(0, 136, 255, 1)", bg: "rgba(0, 136, 255, 1)" },
+          { label: "rgba(255, 215, 0, 1)", bg: "rgba(255, 215, 0, 1)" },
+          { label: "rgba(192, 132, 252, 0.75)", bg: "rgba(192, 132, 252, 0.75)" },
+          { label: "rgba(0, 255, 255, 0.65)", bg: "rgba(0, 255, 255, 0.65)" },
+          { label: "rgba(255, 105, 180, 0.5)", bg: "rgba(255, 105, 180, 0.5)" },
+          { label: "rgba(255, 255, 255, 0.25)", bg: "rgba(255, 255, 255, 0.25)" }
+        ];
+        slideStage.innerHTML = `
+          <span class="slide-badge">Slide 2 of 3</span>
+          <div class="slide-heading">Common RGBA Color Palette</div>
+          <div class="rgba-grid">
+            ${rgbaColors.map(c => `
+              <div class="rgba-card">
+                <div class="rgba-fill" style="background:${c.bg};">${c.label}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        slideStage.innerHTML = `
+          <span class="slide-badge">Slide 3 of 3</span>
+          <div class="slide-heading">#RRGGBBAA vs. RGB (0–255)</div>
+          <div class="channel-boxes">
+            <div class="channel-pill" style="border-color:#ef4444;">
+              <strong style="color:#f87171;">RR</strong>
+              <span>Red Red</span>
+            </div>
+            <div class="channel-pill" style="border-color:#22c55e;">
+              <strong style="color:#4ade80;">GG</strong>
+              <span>Green Green</span>
+            </div>
+            <div class="channel-pill" style="border-color:#3b82f6;">
+              <strong style="color:#60a5fa;">BB</strong>
+              <span>Blue Blue</span>
+            </div>
+            <div class="channel-pill" style="border-color:#c084fc;">
+              <strong style="color:#d8b4fe;">AA</strong>
+              <span>Alpha (Transparency)</span>
+            </div>
+          </div>
+          <div class="scale-compare">
+            <div class="scale-card"><strong>Hex Scale:</strong> Min <span style="color:#4ade80;">0</span> → Max <span style="color:#c084fc;">F</span></div>
+            <div class="scale-card"><strong>RGB Scale:</strong> Min <span style="color:#4ade80;">0</span> → Max <span style="color:#c084fc;">255</span></div>
+          </div>
+        `;
       }
     }
 
-    // Detect if lesson2.mp4 exists; if not, run the built-in interactive 3-slide presentation
-    video.addEventListener("error", () => {
-      useSlidesTimer = true;
-      slidesStage.classList.remove("hidden-for-mp4");
-    });
+    function updateStageForTime(t) {
+      if (t > maxReachedTime) {
+        maxReachedTime = t;
+      }
+      currentTimeLabel.textContent = formatTime(t);
+      seekSlider.value = t;
 
-    video.addEventListener("loadeddata", () => {
-      useSlidesTimer = false;
-      slidesStage.classList.add("hidden-for-mp4");
-    });
+      const segment = timeline.find(item => t >= item.start && t < item.end) || timeline[timeline.length - 1];
+      captionBox.textContent = segment.caption;
+      if (!useVideoFile) {
+        renderSlide(segment.slide);
+      }
+    }
 
-    video.addEventListener("timeupdate", () => {
-      if (!useSlidesTimer) handleTimeUpdate(video.currentTime);
-    });
+    function unlockRewatchControls() {
+      isCompleted = true;
+      localStorage.setItem("ggl_html_video_2", "true");
+      sliderRow.classList.add("unlocked");
+      forward5Btn.classList.add("unlocked");
+      statusBadge.textContent = "✓ Completed";
+      statusBadge.style.color = "#4ade80";
+    }
 
-    video.addEventListener("ended", onLessonComplete);
+    function simLoop(now) {
+      if (!isPlaying) return;
+      if (lastTick !== null) {
+        const dt = (now - lastTick) / 1000;
+        simTime += dt;
+        if (simTime >= TOTAL_DURATION) {
+          simTime = TOTAL_DURATION;
+          updateStageForTime(simTime);
+          isPlaying = false;
+          playPauseBtn.textContent = "▶ Start";
+          unlockRewatchControls();
+          return;
+        }
+        updateStageForTime(simTime);
+      }
+      lastTick = now;
+      rafId = requestAnimationFrame(simLoop);
+    }
 
-    // Button Listeners
+    function getCurrentTime() {
+      return useVideoFile ? video.currentTime : simTime;
+    }
+
+    function setCurrentTime(newTime) {
+      const limit = useVideoFile && isFinite(video.duration) ? video.duration : TOTAL_DURATION;
+      const clamped = Math.max(0, Math.min(limit, newTime));
+      if (useVideoFile) {
+        video.currentTime = clamped;
+      } else {
+        simTime = clamped;
+        updateStageForTime(simTime);
+      }
+    }
+
     playPauseBtn.addEventListener("click", () => {
-      if (isPlaying) pausePlayback();
-      else startPlayback();
-    });
-
-    rewind5Btn.addEventListener("click", () => {
-      seekTo(currentTime - 5);
-      if (isPlaying && activeCueIndex !== -1) {
-        speakCaption(lessonTimeline[activeCueIndex].speak);
+      if (useVideoFile) {
+        if (video.paused) {
+          video.play();
+        } else {
+          video.pause();
+        }
+      } else {
+        if (isPlaying) {
+          isPlaying = false;
+          playPauseBtn.textContent = "▶ Start";
+          if (rafId) cancelAnimationFrame(rafId);
+        } else {
+          if (simTime >= TOTAL_DURATION) {
+            simTime = 0;
+          }
+          isPlaying = true;
+          lastTick = performance.now();
+          playPauseBtn.textContent = "❚❚ Pause";
+          rafId = requestAnimationFrame(simLoop);
+        }
       }
     });
 
-    rewatchSlider.addEventListener("input", () => {
-      if (!isRewatchMode) return;
-      seekTo(parseFloat(rewatchSlider.value));
+    back5Btn.addEventListener("click", () => {
+      setCurrentTime(getCurrentTime() - 5);
     });
 
-    toggleTtsBtn.addEventListener("click", () => {
-      ttsEnabled = !ttsEnabled;
-      toggleTtsBtn.textContent = ttsEnabled ? "🔊 TTS: ON" : "🔇 TTS: OFF";
-      if (!ttsEnabled) window.speechSynthesis.cancel();
-      else if (activeCueIndex !== -1 && isPlaying) speakCaption(lessonTimeline[activeCueIndex].speak);
+    forward5Btn.addEventListener("click", () => {
+      if (!isCompleted) return;
+      setCurrentTime(getCurrentTime() + 5);
     });
 
-    practiceBtn.addEventListener("click", () => {
-      window.location.href = "practice2.html";
+    seekSlider.addEventListener("input", () => {
+      if (!isCompleted) return;
+      setCurrentTime(parseFloat(seekSlider.value));
     });
 
-    hubBtn.addEventListener("click", () => {
-      window.location.href = "index.html";
+    video.addEventListener("play", () => { playPauseBtn.textContent = "❚❚ Pause"; });
+    video.addEventListener("pause", () => { playPauseBtn.textContent = "▶ Start"; });
+    video.addEventListener("timeupdate", () => updateStageForTime(video.currentTime));
+    video.addEventListener("seeking", () => {
+      if (!isCompleted && video.currentTime > maxReachedTime + 0.5) {
+        video.currentTime = maxReachedTime;
+      }
+    });
+    video.addEventListener("ended", () => {
+      playPauseBtn.textContent = "▶ Start";
+      unlockRewatchControls();
     });
 
-    rewatchBtn.addEventListener("click", () => {
-      endModal.style.display = "none";
-      isRewatchMode = true;
-      updateModeUI();
-      seekTo(0);
-      startPlayback();
-    });
-
-    // Initialize visual grids & UI
-    buildHexGrid32();
-    buildCommonRgbaGrid();
-    updateModeUI();
+    if (isCompleted) {
+      unlockRewatchControls();
+    }
+    updateStageForTime(0);
   </script>
 </body>
 </html>
