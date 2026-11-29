@@ -1008,6 +1008,16 @@
       });
     }
 
+    // Helper to safely escape HTML characters (<, >, &) in subtitles
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
     // Subtitles for released lessons
     const videoSubtitles = {
       1: "Diving first into HTML structure & background colors",
@@ -1187,13 +1197,13 @@
         }
 
         unit.innerHTML = `
-          <button class="node-btn ${node.kind} ${stateClass}" aria-label="${node.title}">
+          <button class="node-btn ${node.kind} ${stateClass}" aria-label="${escapeHtml(node.title)}">
             <span class="node-icon">${icon}</span>
-            <span class="node-pill-label">${node.pill}</span>
+            <span class="node-pill-label">${escapeHtml(node.pill)}</span>
           </button>
           <div class="node-caption">
-            <div class="node-title">${node.title}</div>
-            ${node.subtitle ? `<div class="node-sub">${node.subtitle}</div>` : ""}
+            <div class="node-title">${escapeHtml(node.title)}</div>
+            ${node.subtitle ? `<div class="node-sub">${escapeHtml(node.subtitle)}</div>` : ""}
           </div>
         `;
 
@@ -1294,12 +1304,12 @@
         .map(
           (item, qIdx) => `
           <div class="quiz-q">
-            <div class="quiz-q-title">${item.q}</div>
+            <div class="quiz-q-title">${escapeHtml(item.q)}</div>
             ${item.options
               .map(
                 (opt, oIdx) => `
                 <label class="quiz-opt">
-                  <input type="radio" name="pq_${qIdx}" value="${oIdx}" /> ${opt.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+                  <input type="radio" name="pq_${qIdx}" value="${oIdx}" /> ${escapeHtml(opt)}
                 </label>
               `
               )
@@ -1412,7 +1422,7 @@
         .map(
           (f, idx) => `
           <div class="ide-tab ${idx === activeFileIndex ? "active" : ""}" onclick="selectCffFile(${idx})">
-            <span>${f.name}</span>
+            <span>${escapeHtml(f.name)}</span>
           </div>
         `
         )
@@ -1449,14 +1459,14 @@
         frame.srcdoc = file.content;
       } else if (file.lang === "css") {
         label.textContent = "CSS Style Preview";
-        frame.srcdoc = `<!DOCTYPE html><html><head><style>${file.content}</style></head><body><h1>CSS Preview Heading</h1><p>Paragraph styled by ${file.name}</p></body></html>`;
+        frame.srcdoc = `<!DOCTYPE html><html><head><style>${file.content}</style></head><body><h1>CSS Preview Heading</h1><p>Paragraph styled by ${escapeHtml(file.name)}</p></body></html>`;
       } else if (file.lang === "javascript") {
         label.textContent = "JavaScript Runner";
         frame.srcdoc = `<!DOCTYPE html><html><body style="background:#0f172a;color:#e2e8f0;font-family:monospace;padding:16px;"><div id="out"></div><script>const origLog=console.log;console.log=(...a)=>{document.getElementById('out').innerHTML+='<div>&gt; '+a.join(' ')+'</div>';origLog(...a);};try{${file.content}}catch(e){document.getElementById('out').innerHTML+='<div style="color:#f87171;">Error: '+e.message+'</div>';}<\/script></body></html>`;
       } else {
         label.textContent = "Python File Viewer";
-        const escaped = file.content.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-        frame.srcdoc = `<!DOCTYPE html><html><body style="background:#0f172a;color:#4ade80;font-family:monospace;padding:16px;"><strong>${file.name} (Saved Python Source)</strong><pre style="color:#e2e8f0;margin-top:10px;">${escaped}</pre></body></html>`;
+        const escaped = escapeHtml(file.content);
+        frame.srcdoc = `<!DOCTYPE html><html><body style="background:#0f172a;color:#4ade80;font-family:monospace;padding:16px;"><strong>${escapeHtml(file.name)} (Saved Python Source)</strong><pre style="color:#e2e8f0;margin-top:10px;">${escaped}</pre></body></html>`;
       }
     }
 
