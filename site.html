@@ -3,28 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GrapeGreen Lessons — Interactive Coding Hub</title>
-  <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#130f26" />
+  <title>GrapeGreen Lessons — Coding Course Hub</title>
+  <link rel="manifest" href="./manifest.json" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs/loader.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
     :root {
-      --bg-dark: #090714;
-      --bg-panel: #130f26;
-      --bg-elevated: #1d163b;
-      --bg-hover: #271e4f;
-      --purple-main: #9333ea;
-      --purple-light: #c084fc;
-      --purple-glow: rgba(147, 51, 234, 0.35);
-      --green-main: #22c55e;
-      --green-light: #4ade80;
-      --green-glow: rgba(74, 222, 128, 0.3);
-      --gold-main: #facc15;
+      --bg-deep: #0b0818;
+      --bg-sidebar: #110d24;
+      --bg-card: #171230;
+      --bg-card-hover: #1f1840;
+      --purple-primary: #8b5cf6;
+      --purple-glow: rgba(139, 92, 246, 0.35);
+      --green-primary: #22c55e;
+      --green-bright: #4ade80;
+      --green-glow: rgba(34, 197, 94, 0.3);
+      --gold-primary: #facc15;
       --gold-dark: #ca8a04;
       --gold-glow: rgba(250, 204, 21, 0.45);
-      --danger: #ef4444;
+      --red-border: #ef4444;
+      --red-glow: rgba(239, 68, 68, 0.32);
       --text-main: #f8fafc;
-      --text-muted: #a1a1aa;
-      --border: #2e2459;
+      --text-muted: #94a3b8;
+      --border-subtle: rgba(255, 255, 255, 0.08);
     }
 
     * {
@@ -34,258 +36,104 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg-dark);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 65% 15%, #1c133b 0%, var(--bg-deep) 68%);
       color: var(--text-main);
       min-height: 100vh;
       display: flex;
-      flex-direction: column;
+      overflow-x: hidden;
     }
 
-    /* Top Header */
-    .topbar {
-      background: var(--bg-panel);
-      border-bottom: 1px solid var(--border);
-      padding: 0.85rem 1.5rem;
+    /* ================= LEFT SIDEBAR (Original Layout) ================= */
+    .sidebar {
+      width: 270px;
+      min-width: 270px;
+      background: var(--bg-sidebar);
+      border-right: 1px solid var(--border-subtle);
+      padding: 20px 16px;
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
+      flex-direction: column;
+      gap: 18px;
+      height: 100vh;
       position: sticky;
       top: 0;
-      z-index: 40;
+      overflow-y: auto;
+      z-index: 20;
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
+      padding: 2px 4px;
     }
 
-    .brand-logo {
+    .brand-title {
       font-size: 1.55rem;
-      font-weight: 900;
-      letter-spacing: 0.08em;
-      background: linear-gradient(135deg, var(--purple-light), var(--green-light));
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      background: linear-gradient(90deg, var(--purple-primary), var(--green-bright));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 10px var(--green-glow));
+      line-height: 1.1;
     }
 
     .brand-sub {
-      font-size: 0.85rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      letter-spacing: 0.06em;
-    }
-
-    .top-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.65rem;
-    }
-
-    .level-pill {
-      background: rgba(147, 51, 234, 0.2);
-      border: 1px solid var(--purple-light);
-      color: var(--purple-light);
-      padding: 0.35rem 0.85rem;
-      border-radius: 9999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-    }
-
-    button {
-      border: none;
-      border-radius: 10px;
-      padding: 0.55rem 1rem;
-      font-weight: 600;
-      font-size: 0.86rem;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    button:hover {
-      transform: translateY(-1px);
-    }
-
-    button:active {
-      transform: translateY(0);
-    }
-
-    .btn-grape {
-      background: linear-gradient(135deg, var(--purple-main), #7e22ce);
-      color: #fff;
-      box-shadow: 0 4px 14px var(--purple-glow);
-    }
-
-    .btn-green {
-      background: linear-gradient(135deg, var(--green-main), #16a34a);
-      color: #052e16;
-      font-weight: 700;
-      box-shadow: 0 4px 14px var(--green-glow);
-    }
-
-    .btn-gold {
-      background: linear-gradient(135deg, #fde047, #eab308);
-      color: #422006;
-      font-weight: 800;
-      box-shadow: 0 4px 16px var(--gold-glow);
-    }
-
-    .btn-outline {
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover {
-      background: var(--bg-hover);
-    }
-
-    /* Main Layout */
-    .app-layout {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      flex: 1;
-      min-height: calc(100vh - 64px);
-    }
-
-    @media (max-width: 880px) {
-      .app-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* Sidebar */
-    .sidebar {
-      background: var(--bg-panel);
-      border-right: 1px solid var(--border);
-      padding: 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-
-    .sidebar-section-title {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 0.6rem;
-      font-weight: 700;
+      letter-spacing: 1.2px;
+      margin-top: 2px;
     }
 
     .grades-btn {
       width: 100%;
-      justify-content: center;
-      padding: 0.75rem 1rem;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(168, 85, 247, 0.55);
+      background: linear-gradient(135deg, #7c3aed 0%, #9333ea 100%);
+      color: #ffffff;
+      font-weight: 700;
       font-size: 0.9rem;
-    }
-
-    .subject-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
-    .subject-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.85rem 1rem;
       cursor: pointer;
-      transition: all 0.15s ease;
-      text-align: left;
-      width: 100%;
-      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .grades-btn:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    /* Activities Dropdown */
+    .activities-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .subject-card:hover {
-      background: var(--bg-hover);
-      border-color: var(--purple-light);
-    }
-
-    .subject-card.active {
-      border-color: var(--green-light);
-      box-shadow: 0 0 0 1px var(--green-light), 0 6px 18px var(--green-glow);
-    }
-
-    .subject-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      width: 100%;
-    }
-
-    .subject-name {
-      font-weight: 700;
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
-    .subject-pct {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--green-light);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 7px;
-      background: #0d0a1c;
-      border-radius: 9999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, var(--purple-main), var(--green-light));
-      border-radius: 9999px;
-      transition: width 0.3s ease;
-    }
-
-    /* Activities Dropdown in Sidebar */
-    .activities-box {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
+      gap: 8px;
     }
 
     .activities-toggle {
       width: 100%;
       background: transparent;
+      border: none;
       color: var(--text-main);
-      padding: 0.8rem 1rem;
-      justify-content: space-between;
-      border-radius: 0;
       font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    .activities-toggle:hover {
-      background: var(--bg-hover);
-      transform: none;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 6px;
+      cursor: pointer;
     }
 
     .activities-menu {
-      border-top: 1px solid var(--border);
-      padding: 0.5rem;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      background: #100c22;
+      gap: 6px;
     }
 
     .activities-menu.collapsed {
@@ -294,1924 +142,1515 @@
 
     .activity-item {
       width: 100%;
-      justify-content: flex-start;
-      background: transparent;
+      background: #100c22;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 9px 11px;
       color: var(--text-main);
-      padding: 0.6rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.86rem;
-    }
-
-    .activity-item:hover {
-      background: rgba(74, 222, 128, 0.14);
-      color: var(--green-light);
-    }
-
-    .activity-item.active {
-      background: rgba(74, 222, 128, 0.2);
-      border: 1px solid var(--green-light);
-      color: var(--green-light);
-    }
-
-    /* Main Content Area */
-    .main-area {
-      padding: 1.75rem 1.5rem 4rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      overflow-y: auto;
-    }
-
-    .course-header {
-      width: 100%;
-      max-width: 820px;
-      background: linear-gradient(135deg, rgba(147, 51, 234, 0.22), rgba(34, 197, 94, 0.14));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 1.35rem 1.6rem;
-      margin-bottom: 1.5rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .course-header h2 {
-      font-size: 1.35rem;
-      margin-bottom: 0.3rem;
-    }
-
-    .course-header p {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-    }
-
-    /* Beginner Certificate Banner */
-    .cert-banner {
-      width: 100%;
-      max-width: 820px;
-      background: linear-gradient(135deg, rgba(250, 204, 21, 0.16), rgba(147, 51, 234, 0.24));
-      border: 2px solid var(--gold-main);
-      border-radius: 18px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      box-shadow: 0 0 28px var(--gold-glow);
-    }
-
-    .cert-banner-info {
-      display: flex;
-      align-items: center;
-      gap: 0.9rem;
-    }
-
-    .cert-banner-icon {
-      font-size: 2.25rem;
-      line-height: 1;
-    }
-
-    .cert-banner h3 {
-      color: #fef08a;
-      font-size: 1.1rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .cert-banner p {
-      color: var(--text-main);
-      font-size: 0.86rem;
-      opacity: 0.9;
-    }
-
-    /* Branching Winding Lesson Path */
-    .pathway-wrapper {
-      width: 100%;
-      max-width: 720px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .node-step {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      width: 100%;
-      position: relative;
-    }
-
-    .node-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 1.1rem;
-      width: 100%;
-      transition: transform 0.2s ease;
-    }
-
-    .node-row.left-branch {
-      transform: translateX(-68px);
-    }
-
-    .node-row.right-branch {
-      transform: translateX(68px);
-    }
-
-    @media (max-width: 600px) {
-      .node-row.left-branch {
-        transform: translateX(-32px);
-      }
-      .node-row.right-branch {
-        transform: translateX(32px);
-      }
-    }
-
-    .node-circle {
-      width: 78px;
-      height: 78px;
-      border-radius: 50%;
-      background: #27272a;
-      border: 4px solid #52525b;
-      color: #e4e4e7;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
       font-size: 0.85rem;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
-      transition: all 0.2s ease;
-      flex-shrink: 0;
-      position: relative;
-      text-align: center;
-      padding: 0.25rem;
-    }
-
-    .node-circle:hover {
-      transform: scale(1.07);
-      border-color: var(--purple-light);
-      box-shadow: 0 0 22px var(--purple-glow);
-    }
-
-    .node-circle.practice-shape {
-      border-radius: 22px;
-      background: #1e1b4b;
-      border-color: #6366f1;
-    }
-
-    .node-circle.test-shape {
-      width: 90px;
-      height: 90px;
-      border-radius: 24px;
-      background: #2e1065;
-      border-color: var(--purple-light);
-    }
-
-    .node-circle.golden {
-      background: radial-gradient(circle at 30% 30%, #fef08a, #eab308 65%, #a16207 100%);
-      border-color: #fef9c3;
-      color: #422006;
-      box-shadow: 0 0 26px var(--gold-glow);
-    }
-
-    .node-circle.unreleased {
-      opacity: 0.65;
-      border-style: dashed;
-      border-color: var(--danger);
-    }
-
-    .node-icon {
-      font-size: 1.25rem;
-      line-height: 1;
-      margin-bottom: 0.15rem;
-    }
-
-    .node-info {
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.65rem 0.95rem;
-      max-width: 245px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
       cursor: pointer;
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .node-info:hover {
-      background: var(--bg-elevated);
-      border-color: var(--green-light);
+    .activity-item:hover,
+    .activity-item.active {
+      border-color: var(--green-primary);
+      background: #161130;
     }
 
-    .node-info.golden-card {
-      border-color: rgba(250, 204, 21, 0.55);
+    .ide-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--green-bright);
+      letter-spacing: 0.6px;
     }
 
-    .node-title {
-      font-weight: 700;
-      font-size: 0.94rem;
-      color: var(--text-main);
-    }
-
-    .node-subtitle {
-      font-size: 0.78rem;
+    /* Subjects List */
+    .sidebar-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 1px;
       color: var(--text-muted);
-      margin-top: 0.2rem;
-      line-height: 1.35;
+      padding: 0 4px;
+      margin-bottom: -6px;
     }
 
-    .branch-svg {
-      width: 180px;
-      height: 44px;
-      overflow: visible;
-      pointer-events: none;
+    .subject-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .branch-line {
-      fill: none;
-      stroke: #3f3f46;
-      stroke-width: 4;
-      stroke-linecap: round;
+    .subject-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
 
-    .branch-line.golden {
-      stroke: var(--gold-main);
-      filter: drop-shadow(0 0 6px var(--gold-glow));
+    .subject-card:hover {
+      background: var(--bg-card-hover);
     }
 
-    /* Big Red Border Unfinished Zone */
-    .unfinished-zone {
+    .subject-card.active {
+      border: 1.5px solid var(--green-bright);
+      box-shadow: 0 0 16px rgba(74, 222, 128, 0.16);
+    }
+
+    .subject-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .subject-pct {
+      color: var(--green-bright);
+      font-size: 0.82rem;
+    }
+
+    .progress-track {
       width: 100%;
-      border: 4px solid var(--danger);
-      border-radius: 22px;
-      padding: 1.65rem 1rem 2rem;
-      margin-top: 1.25rem;
-      background: rgba(239, 68, 68, 0.06);
-      position: relative;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--purple-primary), var(--green-bright));
+      transition: width 0.3s ease;
+    }
+
+    /* ================= MAIN CONTENT AREA ================= */
+    .main-area {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
-      box-shadow: 0 0 28px rgba(239, 68, 68, 0.18);
+      padding: 26px 28px 80px;
+      min-width: 0;
     }
 
-    .unfinished-banner {
-      background: #450a0a;
-      border: 2px solid var(--danger);
-      color: #fecaca;
-      padding: 0.6rem 1.2rem;
-      border-radius: 12px;
-      font-size: 0.92rem;
+    /* Header Card (Matches Screenshot 1) */
+    .pathway-header {
+      width: 100%;
+      max-width: 820px;
+      background: rgba(23, 18, 48, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      margin-bottom: 22px;
+    }
+
+    .pathway-header-text h1 {
+      font-size: 1.38rem;
       font-weight: 800;
-      margin-bottom: 1.5rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .pathway-header-text p {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .level-badge {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 222, 128, 0.45);
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--green-bright);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .cert-header-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(250, 204, 21, 0.65);
+      background: rgba(250, 204, 21, 0.16);
+      color: var(--gold-primary);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      display: none;
+    }
+
+    .cert-header-btn.unlocked {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Legend Row */
+    .legend-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .dot.completed {
+      background: var(--gold-primary);
+      box-shadow: 0 0 8px var(--gold-primary);
+    }
+
+    .dot.available {
+      background: #475569;
+      border: 1.5px solid #94a3b8;
+    }
+
+    .dot.upcoming {
+      background: transparent;
+      border: 1.5px dashed var(--red-border);
+    }
+
+    /* ================= BRANCHING S-CURVE PATHWAY ================= */
+    .pathway-canvas {
+      width: 100%;
+      max-width: 820px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .node-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       text-align: center;
-      letter-spacing: 0.02em;
+      position: relative;
+      z-index: 2;
+      width: 240px;
+      transition: transform 0.25s ease;
+    }
+
+    .node-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: #334155;
+      border: 3px solid #64748b;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+    }
+
+    .node-btn:hover {
+      transform: scale(1.06);
+      border-color: var(--purple-primary);
+      box-shadow: 0 0 22px var(--purple-glow);
+    }
+
+    /* Practice Node Shape (Rounded Square with Purple Border like Screenshot 1) */
+    .node-btn.practice {
+      border-radius: 20px;
+      background: #171230;
+      border: 3px solid #a855f7;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+    }
+
+    /* Test Node Shape (Hex/Shield Badge) */
+    .node-btn.test {
+      border-radius: 18px;
+      background: #1e163b;
+      border: 3px solid #38bdf8;
+    }
+
+    /* Golden Completed State */
+    .node-btn.golden {
+      background: radial-gradient(circle at 30% 30%, #fef08a 0%, #eab308 65%, #ca8a04 100%);
+      border: 3px solid #fef9c3;
+      color: #1e1b08;
+      box-shadow: 0 0 26px var(--gold-glow);
+    }
+
+    /* Unfinished / Upcoming Red Dashed State (Matches Screenshot 2) */
+    .node-btn.upcoming-red {
+      background: rgba(127, 29, 29, 0.35);
+      border: 2.5px dashed var(--red-border);
+      color: #fecaca;
+      box-shadow: 0 0 18px rgba(239, 68, 68, 0.22);
+    }
+
+    .node-btn.upcoming-red:hover {
+      border-color: #f87171;
+      box-shadow: 0 0 24px rgba(239, 68, 68, 0.45);
+    }
+
+    .node-icon {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .node-pill-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .node-caption {
+      margin-top: 10px;
+      max-width: 215px;
+    }
+
+    .node-title {
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .node-sub {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+      margin-top: 3px;
+    }
+
+    /* Curved Branch SVG Connector */
+    .branch-svg {
+      width: 220px;
+      height: 54px;
+      overflow: visible;
+      display: block;
+      margin: -2px 0;
+      z-index: 1;
+    }
+
+    .branch-path {
+      fill: none;
+      stroke: #475569;
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+
+    .branch-path.golden {
+      stroke: var(--gold-primary);
+      filter: drop-shadow(0 0 6px var(--gold-glow));
+    }
+
+    .branch-path.upcoming-red {
+      stroke: var(--red-border);
+      stroke-dasharray: 6 6;
+    }
+
+    /* Big Red Divider Banner (Exact Match to Screenshot 2) */
+    .red-cutoff-banner {
+      width: 100%;
+      max-width: 580px;
+      margin: 24px auto 14px;
+      padding: 18px 26px;
+      border: 3px solid var(--red-border);
+      border-radius: 16px;
+      background: rgba(127, 29, 29, 0.16);
+      box-shadow: 0 0 28px var(--red-glow), inset 0 0 18px rgba(239, 68, 68, 0.14);
+      text-align: center;
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: 0.2px;
     }
 
     /* WIP Card for Intermediate / Advanced / Other Subjects */
     .wip-card {
       width: 100%;
       max-width: 620px;
-      background: var(--bg-panel);
-      border: 2px dashed var(--purple-light);
+      background: var(--bg-card);
+      border: 1px solid rgba(139, 92, 246, 0.4);
       border-radius: 20px;
-      padding: 2.5rem 2rem;
+      padding: 36px 28px;
       text-align: center;
-      margin-top: 1rem;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+      margin-top: 12px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
     }
 
-    .wip-badge {
-      display: inline-block;
-      background: rgba(250, 204, 21, 0.16);
-      color: var(--gold-main);
-      border: 1px solid rgba(250, 204, 21, 0.4);
-      padding: 0.3rem 0.85rem;
-      border-radius: 9999px;
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.85rem;
-    }
-
-    .wip-card h3 {
-      font-size: 1.5rem;
-      margin-bottom: 0.6rem;
+    .wip-card h2 {
+      font-size: 1.45rem;
+      margin-bottom: 10px;
+      color: var(--green-bright);
     }
 
     .wip-card p {
       color: var(--text-muted);
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       line-height: 1.55;
-      margin-bottom: 1.5rem;
+      margin-bottom: 22px;
     }
 
-    /* Code-For-Fun Studio View */
-    .cff-container {
+    .primary-btn {
+      padding: 11px 20px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--purple-primary), var(--green-primary));
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    /* ================= CODE-FOR-FUN IDE WORKSPACE ================= */
+    .ide-workspace {
       width: 100%;
-      max-width: 1180px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: 16px;
+      max-width: 1160px;
+      background: var(--bg-card);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      border-radius: 18px;
       overflow: hidden;
-      display: flex;
+      display: none;
       flex-direction: column;
-      height: calc(100vh - 115px);
-      min-height: 540px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
     }
 
-    .cff-toolbar {
-      background: #17122e;
-      border-bottom: 1px solid var(--border);
-      padding: 0.65rem 1rem;
+    .ide-workspace.active {
       display: flex;
-      flex-wrap: wrap;
+    }
+
+    .ide-toolbar {
+      background: #120e26;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 12px 16px;
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.65rem;
-    }
-
-    .cff-file-controls {
-      display: flex;
       flex-wrap: wrap;
-      align-items: center;
-      gap: 0.5rem;
+      gap: 10px;
     }
 
-    .cff-input {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 0.45rem 0.7rem;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      width: 165px;
-    }
-
-    .cff-select {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 0.45rem 0.6rem;
-      border-radius: 8px;
-      font-size: 0.84rem;
-      font-weight: 600;
-    }
-
-    .cff-tabs {
+    .ide-toolbar-left,
+    .ide-toolbar-right {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
-      padding: 0.45rem 0.85rem;
-      background: #0e0b1d;
-      border-bottom: 1px solid var(--border);
-      overflow-x: auto;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .cff-tab {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.35rem 0.75rem;
+    .ide-input,
+    .ide-select {
+      background: #0b0818;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      padding: 7px 11px;
       border-radius: 8px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.8rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+    }
+
+    .ide-btn {
+      padding: 7px 13px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #1e183d;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .cff-tab.active {
-      background: rgba(147, 51, 234, 0.25);
-      border-color: var(--purple-light);
-      color: #fff;
+    .ide-btn.green {
+      background: #15803d;
+      border-color: #22c55e;
+    }
+
+    .ide-btn.purple {
+      background: #6d28d9;
+      border-color: #8b5cf6;
+    }
+
+    .ide-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: #0e0a1f;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow-x: auto;
+    }
+
+    .ide-tab {
+      padding: 6px 12px;
+      border-radius: 8px;
+      background: #171230;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      font-size: 0.8rem;
       font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .cff-tab-close {
-      color: #f87171;
-      font-weight: 800;
-      padding: 0 0.2rem;
+    .ide-tab.active {
+      color: #ffffff;
+      border-color: var(--green-bright);
+      background: #1e1740;
     }
 
-    .cff-workspace {
-      flex: 1;
+    .ide-panes {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      min-height: 0;
+      grid-template-columns: 1fr 1fr;
+      height: 540px;
     }
 
-    .cff-workspace.no-side {
+    .ide-panes.preview-hidden {
       grid-template-columns: 1fr;
     }
 
-    @media (max-width: 820px) {
-      .cff-workspace {
-        grid-template-columns: 1fr;
-        grid-template-rows: 1fr 1fr;
-      }
-    }
-
-    #cffMonaco {
-      width: 100%;
-      height: 100%;
-      min-height: 300px;
-      border-right: 1px solid var(--border);
-    }
-
-    .cff-side-window {
-      display: flex;
-      flex-direction: column;
-      background: #0c0918;
-      min-height: 0;
-    }
-
-    .cff-side-window.hidden {
+    .ide-panes.preview-hidden .ide-preview-wrap {
       display: none;
     }
 
-    .cff-side-header {
-      padding: 0.45rem 0.85rem;
-      background: #16112b;
-      border-bottom: 1px solid var(--border);
+    #cffMonacoContainer {
+      width: 100%;
+      height: 100%;
+    }
+
+    .ide-preview-wrap {
+      border-left: 1px solid var(--border-subtle);
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .ide-preview-bar {
+      background: #1e1b2e;
+      color: #cbd5e1;
+      padding: 6px 12px;
       font-size: 0.78rem;
-      color: var(--green-light);
       font-weight: 700;
       display: flex;
       justify-content: space-between;
-      align-items: center;
     }
 
     #cffPreviewFrame {
-      flex: 1;
       width: 100%;
+      flex: 1;
       border: none;
       background: #ffffff;
     }
 
-    /* Modals */
+    /* ================= MODALS (Placement Quiz, Grades, Certificate) ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(5, 4, 12, 0.85);
-      backdrop-filter: blur(8px);
-      display: flex;
+      background: rgba(5, 4, 14, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
       align-items: center;
       justify-content: center;
-      padding: 1rem;
+      padding: 20px;
       z-index: 100;
     }
 
-    .modal-backdrop.hidden {
-      display: none;
+    .modal-backdrop.open {
+      display: flex;
     }
 
     .modal-card {
-      background: var(--bg-panel);
-      border: 1px solid var(--purple-light);
-      border-radius: 20px;
       width: 100%;
       max-width: 560px;
-      padding: 1.75rem;
-      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.65), 0 0 30px var(--purple-glow);
-      max-height: 92vh;
+      background: #15102b;
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 20px;
+      padding: 26px;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.65);
+      max-height: 90vh;
       overflow-y: auto;
     }
 
-    .modal-card.cert-modal-card {
-      border: 2px solid var(--gold-main);
-      box-shadow: 0 25px 55px rgba(0, 0, 0, 0.75), 0 0 35px var(--gold-glow);
-    }
-
     .modal-card h2 {
-      font-size: 1.4rem;
-      margin-bottom: 0.4rem;
-    }
-
-    .modal-card p.desc {
-      color: var(--text-muted);
-      font-size: 0.92rem;
-      margin-bottom: 1.15rem;
-      line-height: 1.45;
-    }
-
-    .cert-preview-box {
-      background: #fdfbf7;
-      color: #130f26;
-      border: 4px double #ca8a04;
-      border-radius: 12px;
-      padding: 1.25rem 1rem;
-      text-align: center;
-      margin-bottom: 1rem;
-    }
-
-    .cert-preview-box .cert-org {
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: #7e22ce;
-      text-transform: uppercase;
-    }
-
-    .cert-preview-box h3 {
-      font-size: 1.2rem;
-      margin: 0.3rem 0;
-      color: #090714;
-    }
-
-    .cert-preview-box .cert-recipient {
       font-size: 1.35rem;
-      font-weight: 800;
-      color: #15803d;
-      border-bottom: 2px solid #ca8a04;
-      display: inline-block;
-      padding: 0.1rem 1.25rem;
-      margin: 0.35rem 0 0.5rem;
+      margin-bottom: 8px;
+      color: #ffffff;
     }
 
-    .cert-preview-box .cert-sig {
-      margin-top: 0.6rem;
-      font-family: "Georgia", serif;
-      font-style: italic;
-      font-weight: 700;
-      color: #4c1d95;
-      font-size: 0.95rem;
+    .modal-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
     }
 
-    .cert-hash-badge {
-      margin-top: 0.6rem;
-      background: #f3f0ff;
-      border: 1px solid #d8b4fe;
-      border-radius: 6px;
-      padding: 0.35rem 0.6rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.72rem;
-      color: #4c1d95;
-      word-break: break-all;
+    .level-choice-grid {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
     }
 
-    .cert-name-input {
+    .level-choice-btn {
       width: 100%;
-      background: var(--bg-dark);
-      border: 1px solid var(--gold-main);
-      color: var(--text-main);
-      padding: 0.65rem 0.9rem;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      margin-bottom: 0.95rem;
-    }
-
-    .verify-box {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.95rem;
-      margin-top: 1.15rem;
-    }
-
-    .verify-box h4 {
-      font-size: 0.85rem;
-      color: var(--green-light);
-      margin-bottom: 0.45rem;
-    }
-
-    .verify-row {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .verify-input {
-      flex: 1;
-      min-width: 180px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      color: var(--text-main);
-      padding: 0.5rem 0.7rem;
-      border-radius: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 0.82rem;
-    }
-
-    .level-options {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .level-choice {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1rem 1.15rem;
       text-align: left;
-      color: var(--text-main);
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: #1d163b;
+      color: #ffffff;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .level-choice-btn:hover {
+      border-color: var(--green-bright);
+      transform: translateY(-1px);
+    }
+
+    .quiz-q {
+      background: #100c22;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-q-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 8px;
+    }
+
+    .quiz-opt {
+      display: block;
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-top: 5px;
+      background: #181333;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .grade-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      width: 100%;
-    }
-
-    .level-choice:hover {
-      border-color: var(--green-light);
-      background: var(--bg-hover);
-    }
-
-    .level-choice strong {
-      display: block;
-      font-size: 1.05rem;
-      margin-bottom: 0.2rem;
-    }
-
-    .level-choice span {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-    }
-
-    /* Quiz Styling */
-    .quiz-question {
-      background: var(--bg-dark);
-      border: 1px solid var(--border);
+      padding: 12px 14px;
       border-radius: 12px;
-      padding: 1rem;
-      margin-bottom: 0.9rem;
-    }
-
-    .quiz-question h4 {
-      font-size: 0.95rem;
-      margin-bottom: 0.65rem;
-      color: var(--green-light);
-    }
-
-    .quiz-options {
-      display: flex;
-      flex-direction: column;
-      gap: 0.45rem;
-    }
-
-    .quiz-option {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      font-size: 0.86rem;
-      cursor: pointer;
-      padding: 0.4rem 0.6rem;
-      border-radius: 8px;
-      background: var(--bg-elevated);
-    }
-
-    .quiz-option:hover {
-      background: var(--bg-hover);
-    }
-
-    /* Grades Table */
-    .grades-table {
-      width: 100%;
-      border-collapse: collapse;
-      margin: 1rem 0 1.25rem;
-      font-size: 0.9rem;
-    }
-
-    .grades-table th,
-    .grades-table td {
-      padding: 0.7rem 0.75rem;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .grades-table th {
-      color: var(--text-muted);
-      font-size: 0.78rem;
-      text-transform: uppercase;
-    }
-
-    .grade-badge {
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
+      background: #100c22;
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
       font-weight: 700;
-      font-size: 0.8rem;
-      background: rgba(74, 222, 128, 0.16);
-      color: var(--green-light);
     }
 
-    .hidden {
-      display: none !important;
+    @media (max-width: 820px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: static;
+      }
+      .ide-panes {
+        grid-template-columns: 1fr;
+        height: 680px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- Top Bar -->
-  <header class="topbar">
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar">
     <div class="brand">
-      <span class="brand-logo">GGL</span>
-      <span class="brand-sub">grapegreen lessons</span>
+      <div class="brand-title">GGL</div>
+      <div class="brand-sub">grapegreen lessons</div>
     </div>
 
-    <div class="top-controls">
-      <button type="button" class="btn-outline" id="verifyCertNavBtn">🛡️ Verify Credential</button>
-      <button type="button" class="btn-gold hidden" id="topCertBtn">🎓 Beginner Certificate (PDF)</button>
-      <span id="currentLevelBadge" class="level-pill">Level: Beginner</span>
-      <button type="button" class="btn-outline" id="changeLevelBtn">🎯 Change Level / Quiz</button>
-    </div>
-  </header>
+    <button class="grades-btn" id="openGradesBtn">
+      <span>📊</span> Check Grades in Courses
+    </button>
 
-  <!-- Main Workspace -->
-  <div class="app-layout">
-    <!-- Left Sidebar -->
-    <aside class="sidebar">
-      <div>
-        <div class="sidebar-section-title">Report Card</div>
-        <button type="button" class="btn-grape grades-btn" id="openGradesBtn">
-          📊 Check Grades in Courses
+    <div class="activities-box">
+      <button class="activities-toggle" id="activitiesToggleBtn">
+        <span>🎮 Activities</span>
+        <span id="activitiesArrow">▾</span>
+      </button>
+      <div class="activities-menu" id="activitiesMenu">
+        <button class="activity-item" id="openCodeForFunBtn">
+          <span>💻 Code-For-Fun</span>
+          <span class="ide-pill">IDE</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sidebar-label">SUBJECTS &amp; PROGRESS</div>
+    <div class="subject-list" id="subjectList">
+      <div class="subject-card active" data-subject="HTML">
+        <div class="subject-top">
+          <span>HTML</span>
+          <span class="subject-pct" id="pct-HTML">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="bar-HTML" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="subject-card" data-subject="CSS">
+        <div class="subject-top">
+          <span>CSS</span>
+          <span class="subject-pct" id="pct-CSS">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="bar-CSS" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="subject-card" data-subject="JS">
+        <div class="subject-top">
+          <span>JS</span>
+          <span class="subject-pct" id="pct-JS">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="bar-JS" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <div class="subject-card" data-subject="PY">
+        <div class="subject-top">
+          <span>PY</span>
+          <span class="subject-pct" id="pct-PY">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="bar-PY" style="width: 0%;"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN AREA ================= -->
+  <main class="main-area">
+    <!-- Pathway Header Card -->
+    <header class="pathway-header" id="pathwayHeaderCard">
+      <div class="pathway-header-text">
+        <h1 id="pathwayHeading">HTML — Beginner Pathway</h1>
+        <p id="pathwaySubheading">Complete videos, practices, and tests up to Test 10 to unlock Intermediate HTML.</p>
+      </div>
+      <div class="header-actions">
+        <button class="cert-header-btn" id="openCertBtn">🎓 Beginner Certificate (PDF)</button>
+        <button class="level-badge" id="changeLevelBtn">Level: Beginner</button>
+      </div>
+    </header>
+
+    <!-- Legend -->
+    <div class="legend-row" id="legendRow">
+      <div class="legend-item"><span class="dot completed"></span> Completed</div>
+      <div class="legend-item"><span class="dot available"></span> Available</div>
+      <div class="legend-item"><span class="dot upcoming"></span> Upcoming</div>
+    </div>
+
+    <!-- Branching Pathway Container -->
+    <section class="pathway-canvas" id="pathwayContainer"></section>
+
+    <!-- Code-For-Fun IDE Section -->
+    <section class="ide-workspace" id="codeForFunSection">
+      <div class="ide-toolbar">
+        <div class="ide-toolbar-left">
+          <strong style="color:#4ade80;">💻 Code-For-Fun Sandbox</strong>
+          <input type="text" class="ide-input" id="newFileNameInput" placeholder="script.py / page.html" />
+          <select class="ide-select" id="newFileLangSelect">
+            <option value="html">.html</option>
+            <option value="css">.css</option>
+            <option value="javascript">.js</option>
+            <option value="python">.py</option>
+          </select>
+          <button class="ide-btn purple" id="createFileBtn">+ New File</button>
+        </div>
+        <div class="ide-toolbar-right">
+          <button class="ide-btn green" id="runPreviewBtn">▶ Run / Refresh Preview</button>
+          <button class="ide-btn" id="togglePreviewBtn">◫ Toggle Side Window</button>
+          <button class="ide-btn" id="exportFileBtn">⬇ Export File</button>
+          <button class="ide-btn" id="exitCodeForFunBtn">✕ Back to Lessons</button>
+        </div>
+      </div>
+
+      <div class="ide-tabs" id="ideTabs"></div>
+
+      <div class="ide-panes" id="idePanes">
+        <div id="cffMonacoContainer"></div>
+        <div class="ide-preview-wrap">
+          <div class="ide-preview-bar">
+            <span>Side Window Output</span>
+            <span id="previewTypeLabel">Live HTML Render</span>
+          </div>
+          <iframe id="cffPreviewFrame" title="Code-For-Fun Side Window"></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= START / LEVEL PLACEMENT MODAL ================= -->
+  <div class="modal-backdrop" id="levelModal">
+    <div class="modal-card">
+      <h2>Choose Your Starting Level</h2>
+      <p>Start as a Beginner right away, or take a quick placement quiz to test into Intermediate or Advanced.</p>
+
+      <div id="levelChoiceView" class="level-choice-grid">
+        <button class="level-choice-btn" id="pickBeginnerBtn">
+          <strong>🌱 Start as Beginner</strong><br />
+          <span style="font-size:0.82rem;color:#94a3b8;">Begin at Lesson 1 and learn HTML from scratch.</span>
+        </button>
+        <button class="level-choice-btn" id="pickIntermediateBtn">
+          <strong>⚡ Start as Intermediate (Placement Quiz)</strong><br />
+          <span style="font-size:0.82rem;color:#94a3b8;">Pass a 3-question HTML quiz to unlock Intermediate.</span>
+        </button>
+        <button class="level-choice-btn" id="pickAdvancedBtn">
+          <strong>🚀 Start as Advanced (Harder Placement Quiz)</strong><br />
+          <span style="font-size:0.82rem;color:#94a3b8;">Pass a harder 3-question HTML &amp; Web API quiz to unlock Advanced.</span>
         </button>
       </div>
 
-      <div>
-        <div class="sidebar-section-title">Subjects &amp; Progress</div>
-        <div class="subject-list" id="subjectList"></div>
-      </div>
-
-      <div>
-        <div class="sidebar-section-title">Sandbox</div>
-        <div class="activities-box">
-          <button type="button" class="activities-toggle" id="activitiesToggleBtn">
-            <span>🎮 Activities</span>
-            <span id="activitiesArrow">▾</span>
-          </button>
-          <div class="activities-menu" id="activitiesMenu">
-            <button type="button" class="activity-item" id="openCodeForFunBtn">
-              💻 Code-For-Fun
-            </button>
-          </div>
-        </div>
-      </div>
-    </aside>
-
-    <!-- Right Main Panel -->
-    <main class="main-area">
-      <!-- Pathway View -->
-      <div id="pathwaySection" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
-        <div class="course-header">
-          <div>
-            <h2 id="activeSubjectTitle">HTML — Beginner Pathway</h2>
-            <p id="activeSubjectSubtitle">Complete videos, hands-on practices, and milestone tests to turn every node golden.</p>
-          </div>
-          <span id="headerProgressBadge" class="level-pill" style="border-color: var(--green-light); color: var(--green-light);">
-            0% Complete
-          </span>
-        </div>
-
-        <!-- Beginner Certificate Earned Banner (Unlocks upon completing Test 10) -->
-        <div id="beginnerCertBanner" class="cert-banner hidden">
-          <div class="cert-banner-info">
-            <div class="cert-banner-icon">🎓</div>
-            <div>
-              <h3>Test 10 Passed — HTML Beginner Certificate Unlocked!</h3>
-              <p>You completed the full Beginner HTML track through Test 10! Download your cryptographically signed PDF certificate from <strong>GrapeGreen-Inc</strong>.</p>
-            </div>
-          </div>
-          <button type="button" class="btn-gold" id="bannerCertBtn">⬇ Download PDF Certificate</button>
-        </div>
-
-        <div id="pathwayContainer" class="pathway-wrapper"></div>
-      </div>
-
-      <!-- Code-For-Fun IDE View -->
-      <div id="codeForFunSection" class="cff-container hidden">
-        <div class="cff-toolbar">
-          <div class="cff-file-controls">
-            <input type="text" id="newFileName" class="cff-input" placeholder="my_script" value="index" />
-            <select id="newFileExt" class="cff-select" aria-label="File extension">
-              <option value="html">.html</option>
-              <option value="css">.css</option>
-              <option value="js">.js</option>
-              <option value="py">.py</option>
-            </select>
-            <button type="button" class="btn-grape" id="createFileBtn">+ New / Save As</button>
-            <button type="button" class="btn-green" id="saveCurrentFileBtn">💾 Save</button>
-            <button type="button" class="btn-outline" id="exportFileBtn">⬇ Export File</button>
-          </div>
-
-          <div class="cff-file-controls">
-            <button type="button" class="btn-outline" id="runSidePreviewBtn">▶ Run in Side Window</button>
-            <button type="button" class="btn-outline" id="toggleSideWindowBtn">◫ Toggle Side Window</button>
-            <button type="button" class="btn-outline" id="exitCodeForFunBtn">✕ Back to Lessons</button>
-          </div>
-        </div>
-
-        <div class="cff-tabs" id="cffTabsBar"></div>
-
-        <div class="cff-workspace" id="cffWorkspace">
-          <div id="cffMonaco"></div>
-          <div class="cff-side-window" id="cffSideWindow">
-            <div class="cff-side-header">
-              <span id="sideWindowLabel">Live Side Window Output</span>
-              <span style="color: var(--text-muted); font-weight: 500;">Auto-updates on Run / Save</span>
-            </div>
-            <iframe id="cffPreviewFrame" title="Code-For-Fun Live Output"></iframe>
-          </div>
-        </div>
-      </div>
-    </main>
-  </div>
-
-  <!-- Beginner PDF Certificate & Credential Verifier Modal -->
-  <div id="certificateModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card cert-modal-card">
-      <div id="certClaimSection">
-        <h2 style="color: var(--gold-main);">🎓 Beginner Certificate of Completion</h2>
-        <p class="desc">Awarded upon passing <strong>Test 10</strong>. Includes a SHA-256 cryptographic signature issued by <strong>GrapeGreen-Inc</strong>.</p>
-
-        <input
-          type="text"
-          id="certStudentNameInput"
-          class="cert-name-input"
-          placeholder="Enter your full name for the certificate..."
-          maxlength="48"
-        />
-
-        <div class="cert-preview-box">
-          <div class="cert-org">GrapeGreen-Inc • Official Certification</div>
-          <h3>Certificate of Beginner HTML Completion</h3>
-          <div style="font-size: 0.8rem; color: #52525b;">This certifies that</div>
-          <div class="cert-recipient" id="certPreviewRecipient">GrapeGreen Student</div>
-          <div style="font-size: 0.8rem; color: #3f3f46;">has passed Test 10 and completed the Beginner HTML Curriculum</div>
-          <div class="cert-sig">Digitally Signed: GrapeGreen-Inc</div>
-          <div class="cert-hash-badge" id="certPreviewSignature">SHA-256 Signature: generating...</div>
-        </div>
-
-        <div style="display: flex; gap: 0.75rem; justify-content: flex-end; flex-wrap: wrap;">
-          <button type="button" class="btn-gold" id="downloadCertPdfBtn">⬇ Download Signed Certificate (.pdf)</button>
-        </div>
-      </div>
-
-      <!-- Public Credential Verifier for Employers / Colleges -->
-      <div class="verify-box">
-        <h4>🛡️ Verify a GrapeGreen-Inc Certificate Signature</h4>
-        <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.55rem;">
-          Employers or admissions teams can verify a certificate's authenticity by entering the Student Name, Issue Date (YYYY-MM-DD), and Signature Hash printed on the PDF.
-        </p>
-        <div class="verify-row" style="margin-bottom: 0.5rem;">
-          <input type="text" id="verifyNameInput" class="verify-input" placeholder="Student Full Name" />
-          <input type="text" id="verifyDateInput" class="verify-input" placeholder="YYYY-MM-DD" style="max-width: 130px;" />
-        </div>
-        <div class="verify-row">
-          <input type="text" id="verifySigInput" class="verify-input" placeholder="Paste GGL-SHA256-... signature" />
-          <button type="button" class="btn-green" id="runVerifyBtn">Verify</button>
-        </div>
-        <div id="verifyResultMsg" style="margin-top: 0.55rem; font-size: 0.82rem; font-weight: 700;"></div>
-      </div>
-
-      <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
-        <button type="button" class="btn-outline" id="closeCertModalBtn">Close</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Start Level Selection & Placement Quiz Modal -->
-  <div id="levelModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-    <div class="modal-card">
-      <div id="levelSelectStep">
-        <h2>Choose Your Starting Level</h2>
-        <p class="desc">Start from the beginning, or test your skills with a quick quiz to jump ahead.</p>
-        <div class="level-options">
-          <button type="button" class="level-choice" id="pickBeginnerBtn">
-            <div>
-              <strong>🌱 Start as Beginner</strong>
-              <span>No quiz needed — jump straight into Video 1.</span>
-            </div>
-            <span>→</span>
-          </button>
-          <button type="button" class="level-choice" id="pickIntermediateBtn">
-            <div>
-              <strong>🚀 Start as Intermediate</strong>
-              <span>Take a 3-question HTML quiz to unlock Intermediate.</span>
-            </div>
-            <span>Quiz →</span>
-          </button>
-          <button type="button" class="level-choice" id="pickAdvancedBtn">
-            <div>
-              <strong>⚡ Start as Advanced</strong>
-              <span>Take a harder 3-question quiz to unlock Advanced.</span>
-            </div>
-            <span>Hard Quiz →</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="quizStep" class="hidden">
-        <h2 id="quizTitle">Placement Quiz</h2>
-        <p id="quizDesc" class="desc">Answer all questions to verify your level.</p>
+      <div id="quizView" style="display:none;">
         <div id="quizQuestionsContainer"></div>
-        <div id="quizFeedback" style="margin-bottom: 0.9rem; font-size: 0.9rem; font-weight: 600;"></div>
-        <div style="display: flex; gap: 0.65rem; justify-content: flex-end;">
-          <button type="button" class="btn-outline" id="backToLevelsBtn">← Back</button>
-          <button type="button" class="btn-green" id="submitQuizBtn">Submit Quiz</button>
-        </div>
+        <button class="primary-btn" id="submitQuizBtn">Submit Placement Quiz</button>
+        <button class="ide-btn" id="cancelQuizBtn">← Back</button>
       </div>
     </div>
   </div>
 
-  <!-- Grades Modal -->
-  <div id="gradesModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+  <!-- ================= GRADES MODAL ================= -->
+  <div class="modal-backdrop" id="gradesModal">
     <div class="modal-card">
       <h2>📊 Course Grades &amp; Completion</h2>
-      <p class="desc">Your live completion progress across HTML, CSS, JavaScript, and Python.</p>
-      <table class="grades-table">
-        <thead>
-          <tr>
-            <th>Course</th>
-            <th>Completed</th>
-            <th>Progress</th>
-            <th>Grade</th>
-          </tr>
-        </thead>
-        <tbody id="gradesTableBody"></tbody>
-      </table>
-      <div style="display: flex; justify-content: flex-end;">
-        <button type="button" class="btn-grape" id="closeGradesBtn">Done</button>
+      <p>Your progress across GrapeGreen Lessons subjects:</p>
+      <div id="gradesListContainer"></div>
+      <div style="margin-top:16px;text-align:right;">
+        <button class="primary-btn" id="closeGradesBtn">Close</button>
       </div>
     </div>
   </div>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs/loader.js"></script>
+  <!-- ================= CERTIFICATE & VERIFIER MODAL ================= -->
+  <div class="modal-backdrop" id="certModal">
+    <div class="modal-card">
+      <h2>🎓 Beginner HTML Certificate — GrapeGreen-Inc</h2>
+      <p>Congratulations on passing Test 10! Enter your full name to generate your tamper-evident PDF certificate signed by <strong>GrapeGreen-Inc</strong>.</p>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:16px;">
+        <input type="text" class="ide-input" id="certStudentNameInput" placeholder="Enter your full legal name..." style="width:100%;padding:10px;" />
+        <button class="primary-btn" id="downloadCertPdfBtn">⬇ Download Signed PDF Certificate</button>
+      </div>
+
+      <hr style="border:none;border-top:1px solid rgba(255,255,255,0.1);margin:14px 0;" />
+
+      <h3 style="font-size:1rem;margin-bottom:6px;color:#4ade80;">🛡️ Verify Certificate Signature</h3>
+      <p style="font-size:0.8rem;margin-bottom:8px;">Check whether a certificate name, issue date, and SHA-256 signature ID match.</p>
+      <div style="display:grid;gap:8px;">
+        <input type="text" class="ide-input" id="verifyNameInput" placeholder="Student Name on Certificate" />
+        <input type="text" class="ide-input" id="verifyDateInput" placeholder="Issue Date (YYYY-MM-DD)" />
+        <input type="text" class="ide-input" id="verifyHashInput" placeholder="Signature ID (GGL-SHA256-...)" />
+        <button class="ide-btn green" id="runVerifyBtn">Verify Signature</button>
+        <div id="verifyResultMsg" style="font-size:0.84rem;font-weight:700;"></div>
+      </div>
+
+      <div style="margin-top:16px;text-align:right;">
+        <button class="ide-btn" id="closeCertBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
   <script>
+    // Number of released HTML lessons (Video 1, Video 2, Practice 2, Video 3, Practice 3)
     let final_lesson = 3;
 
-    const SUBJECTS = [
-      { id: "html", name: "HTML", icon: "🌐" },
-      { id: "css",  name: "CSS",  icon: "🎨" },
-      { id: "js",   name: "JS",   icon: "⚡" },
-      { id: "py",   name: "PY",   icon: "🐍" }
-    ];
+    // Register Service Worker for PWA
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
 
-    const LESSON_SUBTITLES = {
-      "video_1": "HTML Boilerplate, <head>, <style> & <body>",
-      "video_2": "Hex & RGBA Color Palettes",
-      "practice_2": "Build an Aqua App with <title> & <html lang>",
-      "video_3": "Headings <h1>–<h6>, <p>, <br>, <u>, <a> & <footer>",
-      "practice_3": "Build a Personal Page with Links & Footer"
+    // Subtitles for released lessons
+    const videoSubtitles = {
+      1: "Diving first into HTML structure & background colors",
+      2: "HTML color palettes: Hexadecimal & RGBA transparency",
+      3: "Headings <h1>–<h6>, <p>, <br>, <u>, <a> & <footer>"
     };
 
-    const QUIZZES = {
+    const practiceSubtitles = {
+      2: "Build 'My App' with an aqua background and <title>",
+      3: "Build a Personal Page with <br>, link & GrapeGreen footer"
+    };
+
+    // State
+    let currentSubject = "HTML";
+    let userLevel = localStorage.getItem("ggl_user_level") || "";
+
+    // Build full Beginner HTML roadmap (Lessons 1..50, Practices 2..49, Tests 1..10 every 5 lessons)
+    function getHtmlRoadmapNodes() {
+      const nodes = [];
+      for (let lesson = 1; lesson <= 50; lesson++) {
+        nodes.push({
+          id: `video_${lesson}`,
+          kind: "video",
+          lessonNum: lesson,
+          pill: `Video ${lesson}`,
+          title: lesson === 1 ? "Lesson 1: Intro" : `Lesson ${lesson}`,
+          subtitle: videoSubtitles[lesson] || "",
+          href: `lessons/html/lesson${lesson}.html`
+        });
+
+        if (lesson >= 2) {
+          if (lesson % 5 === 0) {
+            const testNum = lesson / 5;
+            nodes.push({
+              id: `test_${testNum}`,
+              kind: "test",
+              lessonNum: lesson,
+              pill: `Test ${testNum}`,
+              title: `Milestone Test ${testNum}`,
+              subtitle: "",
+              href: `lessons/html/tests/test${testNum}.html`
+            });
+          } else {
+            nodes.push({
+              id: `practice_${lesson}`,
+              kind: "practice",
+              lessonNum: lesson,
+              pill: `Practice ${lesson}`,
+              title: `Practice ${lesson}`,
+              subtitle: practiceSubtitles[lesson] || "",
+              href: `lessons/html/practice${lesson}.html`
+            });
+          }
+        }
+      }
+      return nodes;
+    }
+
+    function isNodeCompleted(nodeId) {
+      if (nodeId === "video_1") {
+        return (
+          localStorage.getItem("ggl_html_video_1") === "true" ||
+          localStorage.getItem("html_course_lesson1_completed") === "true"
+        );
+      }
+      return localStorage.getItem(`ggl_html_${nodeId}`) === "true";
+    }
+
+    function isBeginnerCompleted() {
+      return isNodeCompleted("test_10");
+    }
+
+    // Update Sidebar Subject Percentages
+    function updateSubjectProgress() {
+      const allNodes = getHtmlRoadmapNodes();
+      const completedCount = allNodes.filter((n) => isNodeCompleted(n.id)).length;
+      const htmlPct = Math.round((completedCount / allNodes.length) * 100);
+
+      document.getElementById("pct-HTML").textContent = `${htmlPct}%`;
+      document.getElementById("bar-HTML").style.width = `${htmlPct}%`;
+
+      ["CSS", "JS", "PY"].forEach((subj) => {
+        const pct = Number(localStorage.getItem(`ggl_progress_${subj}`) || 0);
+        document.getElementById(`pct-${subj}`).textContent = `${pct}%`;
+        document.getElementById(`bar-${subj}`).style.width = `${pct}%`;
+      });
+
+      const certBtn = document.getElementById("openCertBtn");
+      if (isBeginnerCompleted()) {
+        certBtn.classList.add("unlocked");
+      } else {
+        certBtn.classList.remove("unlocked");
+      }
+    }
+
+    // Render Main Pathway View
+    function renderPathway() {
+      const container = document.getElementById("pathwayContainer");
+      const heading = document.getElementById("pathwayHeading");
+      const subheading = document.getElementById("pathwaySubheading");
+      const legendRow = document.getElementById("legendRow");
+      const levelBadge = document.getElementById("changeLevelBtn");
+
+      const displayLevel = userLevel || "Beginner";
+      levelBadge.textContent = `Level: ${displayLevel}`;
+
+      // Non-HTML Subjects -> WIP
+      if (currentSubject !== "HTML") {
+        heading.textContent = `${currentSubject} — Course Pathway`;
+        subheading.textContent = `${currentSubject} lessons are currently in development.`;
+        legendRow.style.display = "none";
+        container.innerHTML = `
+          <div class="wip-card">
+            <h2>🚧 ${currentSubject} Track — Work In Progress</h2>
+            <p>We are currently building interactive videos, timed coding drills, and tests for <strong>${currentSubject}</strong>. While you wait, jump back into HTML or build projects in <strong>Code-For-Fun</strong>!</p>
+            <button class="primary-btn" onclick="switchSubject('HTML')">← Back to HTML Pathway</button>
+            <button class="primary-btn" onclick="openCodeForFun()">💻 Open Code-For-Fun</button>
+          </div>
+        `;
+        return;
+      }
+
+      // Intermediate or Advanced HTML -> WIP
+      if (displayLevel === "Intermediate" || displayLevel === "Advanced") {
+        heading.textContent = `HTML — ${displayLevel} Pathway`;
+        subheading.textContent = `${displayLevel} HTML modules are coming soon.`;
+        legendRow.style.display = "none";
+        container.innerHTML = `
+          <div class="wip-card">
+            <h2>🚧 ${displayLevel} HTML — Work In Progress</h2>
+            <p>You placed into <strong>${displayLevel} HTML</strong>! These advanced video lessons and coding challenges are still being crafted. You can explore the Beginner HTML pathway anytime or practice in <strong>Code-For-Fun</strong>.</p>
+            <button class="primary-btn" onclick="setUserLevel('Beginner')">View Beginner HTML Pathway</button>
+            <button class="primary-btn" onclick="openCodeForFun()">💻 Open Code-For-Fun</button>
+          </div>
+        `;
+        return;
+      }
+
+      // Beginner HTML Branching S-Curve Pathway (Original Layout)
+      heading.textContent = "HTML — Beginner Pathway";
+      subheading.textContent = "Complete videos, practices, and tests up to Test 10 to unlock Intermediate HTML.";
+      legendRow.style.display = "flex";
+      container.innerHTML = "";
+
+      const nodes = getHtmlRoadmapNodes();
+      // S-curve horizontal offsets matching Screenshot 1 & 2
+      const offsets = [0, 58, 0, -58];
+      let cutoffInserted = false;
+
+      nodes.forEach((node, idx) => {
+        const isReleased = node.lessonNum <= final_lesson;
+        const completed = isNodeCompleted(node.id);
+
+        // Insert big red divider banner right before the first unreleased lesson
+        if (!isReleased && !cutoffInserted) {
+          cutoffInserted = true;
+          const banner = document.createElement("div");
+          banner.className = "red-cutoff-banner";
+          banner.textContent = "lessons below this not complected except a update every 1-3 days";
+          container.appendChild(banner);
+        }
+
+        const currentOffset = offsets[idx % offsets.length];
+        const unit = document.createElement("div");
+        unit.className = "node-unit";
+        unit.style.transform = `translateX(${currentOffset}px)`;
+
+        let icon = "▶";
+        if (node.kind === "practice") icon = "💻";
+        if (node.kind === "test") icon = "🏆";
+
+        let stateClass = "";
+        if (completed) {
+          stateClass = "golden";
+        } else if (!isReleased) {
+          stateClass = "upcoming-red";
+        }
+
+        unit.innerHTML = `
+          <button class="node-btn ${node.kind} ${stateClass}" aria-label="${node.title}">
+            <span class="node-icon">${icon}</span>
+            <span class="node-pill-label">${node.pill}</span>
+          </button>
+          <div class="node-caption">
+            <div class="node-title">${node.title}</div>
+            ${node.subtitle ? `<div class="node-sub">${node.subtitle}</div>` : ""}
+          </div>
+        `;
+
+        unit.querySelector(".node-btn").addEventListener("click", () => {
+          window.location.href = node.href;
+        });
+
+        container.appendChild(unit);
+
+        // Add curved SVG connector to the next node (unless right at the red banner cutoff)
+        if (idx < nodes.length - 1) {
+          const nextNode = nodes[idx + 1];
+          const nextIsReleased = nextNode.lessonNum <= final_lesson;
+
+          if (!(isReleased && !nextIsReleased)) {
+            const nextOffset = offsets[(idx + 1) % offsets.length];
+            const x1 = 110 + currentOffset;
+            const x2 = 110 + nextOffset;
+            const lineClass = completed ? "golden" : !nextIsReleased ? "upcoming-red" : "";
+
+            const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            svg.setAttribute("class", "branch-svg");
+            svg.setAttribute("viewBox", "0 0 220 54");
+            svg.innerHTML = `
+              <path class="branch-path ${lineClass}" d="M ${x1} 0 C ${x1} 28, ${x2} 26, ${x2} 54" />
+            `;
+            container.appendChild(svg);
+          }
+        }
+      });
+    }
+
+    function switchSubject(subj) {
+      currentSubject = subj;
+      document.querySelectorAll(".subject-card").forEach((card) => {
+        card.classList.toggle("active", card.dataset.subject === subj);
+      });
+      closeCodeForFun();
+      renderPathway();
+    }
+
+    function setUserLevel(lvl) {
+      userLevel = lvl;
+      localStorage.setItem("ggl_user_level", lvl);
+      document.getElementById("levelModal").classList.remove("open");
+      renderPathway();
+    }
+
+    // ================= PLACEMENT QUIZ LOGIC =================
+    const placementQuizzes = {
       Intermediate: [
         {
-          q: "1. Which tag defines the document's metadata and links stylesheets?",
-          options: ["<body>", "<head>", "<footer>"],
+          q: "1. Which tag is placed inside <head> to set the browser tab name?",
+          options: ["<header>", "<title>", "<meta name='tab'>"],
           answer: 1
         },
         {
-          q: "2. What does #ff0000 represent in HTML/CSS hex colors?",
-          options: ["Pure Blue", "Pure Green", "Pure Red"],
+          q: "2. What do the last two characters in an 8-digit Hex color (#FF000080) control?",
+          options: ["Border width", "Alpha transparency", "Font weight"],
+          answer: 1
+        },
+        {
+          q: "3. Which HTML tag creates a single line break without needing a closing tag?",
+          options: ["<break>", "<lb>", "<br>"],
           answer: 2
-        },
-        {
-          q: "3. Which HTML element sets the browser tab title?",
-          options: ["<meta>", "<title>", "<header>"],
-          answer: 1
         }
       ],
       Advanced: [
         {
-          q: "1. In an 8-digit hex color (#RRGGBBAA), what does the AA pair control?",
-          options: ["Animation speed", "Alpha transparency", "Anti-aliasing"],
-          answer: 1
-        },
-        {
-          q: "2. Which attribute on <script> prevents blocking HTML parsing until the document is parsed?",
-          options: ["defer", "async-lock", "preload"],
+          q: "1. Which HTML5 element is specifically intended for self-contained syndicated content?",
+          options: ["<article>", "<section>", "<aside>"],
           answer: 0
         },
         {
-          q: "3. Which semantic HTML5 element represents self-contained syndicate-ready content?",
-          options: ["<section>", "<article>", "<aside>"],
+          q: "2. Which attribute on <script> executes the script after HTML parsing completes while preserving execution order?",
+          options: ["async", "defer", "lazy"],
+          answer: 1
+        },
+        {
+          q: "3. Which ARIA attribute announces dynamic status updates to screen readers without moving focus?",
+          options: ["aria-hidden='true'", "aria-live='polite'", "aria-modal='true'"],
           answer: 1
         }
       ]
     };
 
-    let activeSubject = "html";
-    let userLevel = localStorage.getItem("ggl_user_level") || "";
-    let pendingQuizLevel = null;
-
-    function buildHtmlNodes() {
-      const nodes = [];
-
-      nodes.push({
-        id: "video_1",
-        lessonNum: 1,
-        type: "video",
-        title: "Video 1",
-        subtitle: LESSON_SUBTITLES["video_1"] || "",
-        url: "lessons/html/lesson1.html"
-      });
-
-      for (let i = 2; i <= 50; i++) {
-        nodes.push({
-          id: `video_${i}`,
-          lessonNum: i,
-          type: "video",
-          title: `Video ${i}`,
-          subtitle: LESSON_SUBTITLES[`video_${i}`] || "",
-          url: `lessons/html/lesson${i}.html`
-        });
-
-        if (i % 5 === 0) {
-          const testNum = i / 5;
-          nodes.push({
-            id: `test_${testNum}`,
-            lessonNum: i,
-            type: "test",
-            title: `Test ${testNum}`,
-            subtitle: "",
-            url: `lessons/html/tests/test${testNum}.html`
-          });
-        } else {
-          nodes.push({
-            id: `practice_${i}`,
-            lessonNum: i,
-            type: "practice",
-            title: `Practice ${i}`,
-            subtitle: LESSON_SUBTITLES[`practice_${i}`] || "",
-            url: `lessons/html/practice${i}.html`
-          });
-        }
-      }
-
-      return nodes;
-    }
-
-    const htmlNodes = buildHtmlNodes();
-
-    function isNodeCompleted(nodeId) {
-      if (nodeId === "video_1" && localStorage.getItem("html_course_lesson1_completed") === "true") {
-        return true;
-      }
-      return localStorage.getItem(`ggl_html_${nodeId}`) === "true";
-    }
-
-    // Beginner certificate unlocks only after passing Test 10
-    function isBeginnerCompleted() {
-      return isNodeCompleted("test_10");
-    }
-
-    function getSubjectStats(subjectId) {
-      if (subjectId !== "html") {
-        return { completed: 0, total: 100, pct: 0 };
-      }
-      const total = htmlNodes.length;
-      const completed = htmlNodes.filter(n => isNodeCompleted(n.id)).length;
-      const pct = Math.round((completed / total) * 100);
-      return { completed, total, pct };
-    }
-
-    function getLetterGrade(pct) {
-      if (pct >= 90) return "A";
-      if (pct >= 80) return "B";
-      if (pct >= 70) return "C";
-      if (pct >= 60) return "D";
-      if (pct > 0) return "In Progress";
-      return "Not Started";
-    }
-
-    function updateCertificateUI() {
-      const earned = isBeginnerCompleted();
-      const topCertBtn = document.getElementById("topCertBtn");
-      const certBanner = document.getElementById("beginnerCertBanner");
-
-      if (earned) {
-        topCertBtn.classList.remove("hidden");
-        if (activeSubject === "html" && (userLevel || "Beginner") === "Beginner") {
-          certBanner.classList.remove("hidden");
-        } else {
-          certBanner.classList.add("hidden");
-        }
-
-        if (!localStorage.getItem("ggl_beginner_cert_prompted")) {
-          localStorage.setItem("ggl_beginner_cert_prompted", "true");
-          openCertificateModal(true);
-        }
-      } else {
-        topCertBtn.classList.add("hidden");
-        certBanner.classList.add("hidden");
-      }
-    }
-
-    function renderSidebar() {
-      const subjectList = document.getElementById("subjectList");
-      subjectList.innerHTML = "";
-
-      SUBJECTS.forEach(subj => {
-        const stats = getSubjectStats(subj.id);
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "subject-card" + (activeSubject === subj.id && !isCodeForFunOpen() ? " active" : "");
-        btn.innerHTML = `
-          <div class="subject-header">
-            <span class="subject-name">${subj.icon} ${subj.name}</span>
-            <span class="subject-pct">${stats.pct}%</span>
-          </div>
-          <div class="progress-track">
-            <div class="progress-fill" style="width: ${stats.pct}%;"></div>
-          </div>
-        `;
-        btn.addEventListener("click", () => {
-          closeCodeForFun();
-          activeSubject = subj.id;
-          renderSidebar();
-          renderPathway();
-        });
-        subjectList.appendChild(btn);
-      });
-    }
-
-    function createBranchConnector(isGolden) {
-      const svgNS = "http://www.w3.org/2000/svg";
-      const svg = document.createElementNS(svgNS, "svg");
-      svg.setAttribute("class", "branch-svg");
-      svg.setAttribute("viewBox", "0 0 180 44");
-
-      const path = document.createElementNS(svgNS, "path");
-      path.setAttribute("d", "M 90 0 C 90 22, 90 22, 90 44");
-      path.setAttribute("class", "branch-line" + (isGolden ? " golden" : ""));
-      svg.appendChild(path);
-      return svg;
-    }
-
-    function createNodeElement(node, idx, isUnreleased) {
-      const done = isNodeCompleted(node.id);
-      const stepDiv = document.createElement("div");
-      stepDiv.className = "node-step";
-
-      if (idx > 0) {
-        stepDiv.appendChild(createBranchConnector(done));
-      }
-
-      const branchClass = idx % 3 === 1 ? "left-branch" : idx % 3 === 2 ? "right-branch" : "";
-      const row = document.createElement("div");
-      row.className = `node-row ${branchClass}`;
-
-      const circle = document.createElement("div");
-      let shapeClass = "";
-      let icon = "🎬";
-      if (node.type === "practice") {
-        shapeClass = "practice-shape";
-        icon = "💻";
-      } else if (node.type === "test") {
-        shapeClass = "test-shape";
-        icon = "🏆";
-      }
-
-      circle.className = `node-circle ${shapeClass} ${done ? "golden" : ""} ${isUnreleased ? "unreleased" : ""}`;
-      circle.innerHTML = `
-        <span class="node-icon">${done ? "⭐" : icon}</span>
-        <span>${node.title}</span>
-      `;
-
-      const info = document.createElement("div");
-      info.className = "node-info" + (done ? " golden-card" : "");
-      info.innerHTML = `
-        <div class="node-title">${node.title} ${done ? "• Golden" : ""}</div>
-        ${node.subtitle ? `<div class="node-subtitle">${node.subtitle}</div>` : ""}
-      `;
-
-      const handleNavigate = () => {
-        window.location.href = node.url;
-      };
-
-      circle.addEventListener("click", handleNavigate);
-      info.addEventListener("click", handleNavigate);
-
-      row.appendChild(circle);
-      row.appendChild(info);
-      stepDiv.appendChild(row);
-      return stepDiv;
-    }
-
-    function renderPathway() {
-      const container = document.getElementById("pathwayContainer");
-      const titleEl = document.getElementById("activeSubjectTitle");
-      const subEl = document.getElementById("activeSubjectSubtitle");
-      const badgeEl = document.getElementById("headerProgressBadge");
-
-      const subjObj = SUBJECTS.find(s => s.id === activeSubject);
-      const stats = getSubjectStats(activeSubject);
-      const displayLevel = userLevel || "Beginner";
-
-      titleEl.textContent = `${subjObj.name} — ${displayLevel} Pathway`;
-      badgeEl.textContent = `${stats.pct}% Complete`;
-      container.innerHTML = "";
-      updateCertificateUI();
-
-      if (activeSubject === "html" && (displayLevel === "Intermediate" || displayLevel === "Advanced")) {
-        subEl.textContent = `${displayLevel} HTML track status`;
-        const wip = document.createElement("div");
-        wip.className = "wip-card";
-        wip.innerHTML = `
-          <div class="wip-badge">🚧 WORK IN PROGRESS</div>
-          <h3>${displayLevel} HTML Lessons Coming Soon</h3>
-          <p>
-            You placed into <strong>${displayLevel} HTML</strong>! We don't have any ${displayLevel.toLowerCase()} videos or lessons built yet—check back soon or practice in the sandbox while we build them.
-          </p>
-          <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
-            <button type="button" class="btn-green" id="wipSwitchBeginnerBtn">🌱 View Beginner Pathway</button>
-            <button type="button" class="btn-grape" id="wipOpenSandboxBtn">💻 Open Code-For-Fun</button>
-          </div>
-        `;
-        container.appendChild(wip);
-
-        document.getElementById("wipSwitchBeginnerBtn").addEventListener("click", () => {
-          setUserLevel("Beginner");
-        });
-        document.getElementById("wipOpenSandboxBtn").addEventListener("click", () => {
-          openCodeForFun();
-        });
-        return;
-      }
-
-      if (activeSubject !== "html") {
-        subEl.textContent = `${subjObj.name} curriculum status`;
-        const wip = document.createElement("div");
-        wip.className = "wip-card";
-        wip.innerHTML = `
-          <div class="wip-badge">🚧 WORK IN PROGRESS</div>
-          <h3>${subjObj.name} Course Coming Soon</h3>
-          <p>
-            We don't have any ${subjObj.name} lessons or videos yet! Switch back to HTML or try writing ${subjObj.name} code right now in Code-For-Fun.
-          </p>
-          <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
-            <button type="button" class="btn-green" id="wipBackHtmlBtn">🌐 Back to HTML</button>
-            <button type="button" class="btn-grape" id="wipSubjectSandboxBtn">💻 Open Code-For-Fun</button>
-          </div>
-        `;
-        container.appendChild(wip);
-
-        document.getElementById("wipBackHtmlBtn").addEventListener("click", () => {
-          activeSubject = "html";
-          renderSidebar();
-          renderPathway();
-        });
-        document.getElementById("wipSubjectSandboxBtn").addEventListener("click", () => {
-          openCodeForFun();
-        });
-        return;
-      }
-
-      subEl.textContent = "Click any circle to open the video, practice, or test. Pass Test 10 to earn your signed PDF certificate!";
-
-      const releasedNodes = htmlNodes.filter(n => n.lessonNum <= final_lesson);
-      const unreleasedNodes = htmlNodes.filter(n => n.lessonNum > final_lesson);
-
-      releasedNodes.forEach((node, idx) => {
-        container.appendChild(createNodeElement(node, idx, false));
-      });
-
-      if (unreleasedNodes.length > 0) {
-        const redZone = document.createElement("div");
-        redZone.className = "unfinished-zone";
-
-        const banner = document.createElement("div");
-        banner.className = "unfinished-banner";
-        banner.textContent = "lessons below this not complected except a update every 1-3 days";
-        redZone.appendChild(banner);
-
-        unreleasedNodes.forEach((node, idx) => {
-          redZone.appendChild(createNodeElement(node, releasedNodes.length + idx, true));
-        });
-
-        container.appendChild(redZone);
-      }
-    }
-
-    // Cryptographic SHA-256 Signature Generator & Verifier
-    const ISSUER_SIGNING_KEY = "GrapeGreen-Inc::HTML-Beginner-Test10::Official-Seal-v1";
-
-    async function computeCertificateSignature(studentName, isoDate) {
-      const normalizedName = studentName.trim().toLowerCase();
-      const payload = `${ISSUER_SIGNING_KEY}|${normalizedName}|${isoDate.trim()}`;
-      const encoder = new TextEncoder();
-      const data = encoder.encode(payload);
-      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
-      const hashArray = Array.from(new Uint8Array(hashBuffer));
-      const hex = hashArray.map(b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
-      return `GGL-SHA256-${hex.slice(0, 12)}-${hex.slice(12, 24)}`;
-    }
-
-    function getIssueIsoDate() {
-      let stored = localStorage.getItem("ggl_cert_issue_date");
-      if (!stored) {
-        const now = new Date();
-        stored = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
-        localStorage.setItem("ggl_cert_issue_date", stored);
-      }
-      return stored;
-    }
-
-    const certificateModal = document.getElementById("certificateModal");
-    const certClaimSection = document.getElementById("certClaimSection");
-    const certStudentNameInput = document.getElementById("certStudentNameInput");
-    const certPreviewRecipient = document.getElementById("certPreviewRecipient");
-    const certPreviewSignature = document.getElementById("certPreviewSignature");
-
-    async function refreshCertificatePreview() {
-      const nameVal = certStudentNameInput.value.trim() || "GrapeGreen Student";
-      certPreviewRecipient.textContent = nameVal;
-      const issueDate = getIssueIsoDate();
-      const sig = await computeCertificateSignature(nameVal, issueDate);
-      certPreviewSignature.textContent = `Signature ID (${issueDate}): ${sig}`;
-      return { nameVal, issueDate, sig };
-    }
-
-    async function openCertificateModal(showClaimBox) {
-      const earned = isBeginnerCompleted();
-      if (showClaimBox && earned) {
-        certClaimSection.classList.remove("hidden");
-        const savedName = localStorage.getItem("ggl_student_name") || "";
-        certStudentNameInput.value = savedName;
-        await refreshCertificatePreview();
-      } else {
-        certClaimSection.classList.add("hidden");
-      }
-      document.getElementById("verifyResultMsg").textContent = "";
-      certificateModal.classList.remove("hidden");
-    }
-
-    certStudentNameInput.addEventListener("input", () => {
-      localStorage.setItem("ggl_student_name", certStudentNameInput.value.trim());
-      refreshCertificatePreview();
-    });
-
-    async function generateBeginnerCertificatePDF() {
-      if (!isBeginnerCompleted()) return;
-      const { nameVal, issueDate, sig } = await refreshCertificatePreview();
-      localStorage.setItem("ggl_student_name", nameVal);
-
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        window.print();
-        return;
-      }
-
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({
-        orientation: "landscape",
-        unit: "pt",
-        format: "letter"
-      });
-
-      const w = doc.internal.pageSize.getWidth();
-      const h = doc.internal.pageSize.getHeight();
-
-      // Background
-      doc.setFillColor(253, 251, 247);
-      doc.rect(0, 0, w, h, "F");
-
-      // Outer Purple Border
-      doc.setDrawColor(147, 51, 234);
-      doc.setLineWidth(8);
-      doc.rect(24, 24, w - 48, h - 48);
-
-      // Inner Gold Border
-      doc.setDrawColor(202, 138, 4);
-      doc.setLineWidth(3);
-      doc.rect(38, 38, w - 76, h - 76);
-
-      // Header Brand
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(15);
-      doc.setTextColor(126, 34, 206);
-      doc.text("GRAPEGREEN-INC  •  GGL ACADEMY", w / 2, 88, { align: "center" });
-
-      // Title
-      doc.setFont("times", "bold");
-      doc.setFontSize(34);
-      doc.setTextColor(19, 15, 38);
-      doc.text("Certificate of Beginner Completion", w / 2, 142, { align: "center" });
-
-      // Subtitle
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(14);
-      doc.setTextColor(82, 82, 91);
-      doc.text("This official credential is proudly awarded to", w / 2, 190, { align: "center" });
-
-      // Student Name
-      doc.setFont("times", "bolditalic");
-      doc.setFontSize(36);
-      doc.setTextColor(21, 128, 61);
-      doc.text(nameVal, w / 2, 244, { align: "center" });
-
-      // Name Underline
-      doc.setDrawColor(202, 138, 4);
-      doc.setLineWidth(2);
-      doc.line(w / 2 - 190, 258, w / 2 + 190, 258);
-
-      // Course Description
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(13.5);
-      doc.setTextColor(39, 39, 42);
-      doc.text(
-        "For successfully completing the Beginner HTML Track (Lessons 1–50 & Passing Test 10)",
-        w / 2,
-        298,
-        { align: "center" }
-      );
-      doc.text(
-        "demonstrating verified proficiency in semantic HTML structure, styling, links, and layout.",
-        w / 2,
-        320,
-        { align: "center" }
-      );
-
-      // Cryptographic Signature Strip
-      doc.setFillColor(243, 240, 255);
-      doc.setDrawColor(192, 132, 252);
-      doc.setLineWidth(1);
-      doc.roundedRect(110, 342, w - 220, 38, 6, 6, "FD");
-      doc.setFont("courier", "bold");
-      doc.setFontSize(10.5);
-      doc.setTextColor(76, 29, 149);
-      doc.text(`CRYPTOGRAPHIC VERIFICATION ID: ${sig}`, w / 2, 360, { align: "center" });
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(8.5);
-      doc.setTextColor(82, 82, 91);
-      doc.text(
-        "Tamper-Evident SHA-256 Hash • Verify online at GrapeGreen Lessons using Student Name + Issue Date + ID",
-        w / 2,
-        373,
-        { align: "center" }
-      );
-
-      // Left: Issue Date
-      doc.setDrawColor(113, 113, 122);
-      doc.setLineWidth(1.2);
-      doc.line(110, 472, 290, 472);
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(12);
-      doc.setTextColor(19, 15, 38);
-      doc.text(issueDate, 200, 462, { align: "center" });
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
-      doc.setTextColor(113, 113, 122);
-      doc.text("DATE ISSUED (YYYY-MM-DD)", 200, 489, { align: "center" });
-
-      // Center Seal
-      doc.setFillColor(147, 51, 234);
-      doc.circle(w / 2, 462, 34, "F");
-      doc.setDrawColor(250, 204, 21);
-      doc.setLineWidth(2.5);
-      doc.circle(w / 2, 462, 29, "S");
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(11);
-      doc.setTextColor(74, 222, 128);
-      doc.text("GGL", w / 2, 459, { align: "center" });
-      doc.setFontSize(7.5);
-      doc.setTextColor(254, 240, 138);
-      doc.text("VERIFIED", w / 2, 471, { align: "center" });
-
-      // Right: Signed by GrapeGreen-Inc
-      doc.setDrawColor(113, 113, 122);
-      doc.setLineWidth(1.2);
-      doc.line(w - 290, 472, w - 110, 472);
-      doc.setFont("times", "bolditalic");
-      doc.setFontSize(18);
-      doc.setTextColor(126, 34, 206);
-      doc.text("GrapeGreen-Inc", w - 200, 462, { align: "center" });
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(10);
-      doc.setTextColor(113, 113, 122);
-      doc.text("AUTHORIZED SIGNATURE", w - 200, 489, { align: "center" });
-
-      doc.save("GrapeGreen-Beginner-HTML-Certificate.pdf");
-    }
-
-    document.getElementById("topCertBtn").addEventListener("click", () => openCertificateModal(true));
-    document.getElementById("bannerCertBtn").addEventListener("click", () => openCertificateModal(true));
-    document.getElementById("verifyCertNavBtn").addEventListener("click", () => openCertificateModal(isBeginnerCompleted()));
-    document.getElementById("closeCertModalBtn").addEventListener("click", () => {
-      certificateModal.classList.add("hidden");
-    });
-    document.getElementById("downloadCertPdfBtn").addEventListener("click", generateBeginnerCertificatePDF);
-
-    document.getElementById("runVerifyBtn").addEventListener("click", async () => {
-      const vName = document.getElementById("verifyNameInput").value.trim();
-      const vDate = document.getElementById("verifyDateInput").value.trim();
-      const vSig = document.getElementById("verifySigInput").value.trim().toUpperCase();
-      const msgEl = document.getElementById("verifyResultMsg");
-
-      if (!vName || !vDate || !vSig) {
-        msgEl.style.color = "#facc15";
-        msgEl.textContent = "Please enter the Student Name, Issue Date (YYYY-MM-DD), and Signature ID.";
-        return;
-      }
-
-      const expectedSig = await computeCertificateSignature(vName, vDate);
-      if (vSig === expectedSig) {
-        msgEl.style.color = "#4ade80";
-        msgEl.textContent = `✅ VALID CREDENTIAL: Authentic GrapeGreen-Inc certificate for ${vName} (${vDate}).`;
-      } else {
-        msgEl.style.color = "#f87171";
-        msgEl.textContent = "❌ INVALID OR FORGED SIGNATURE: Hash does not match GrapeGreen-Inc records.";
-      }
-    });
-
-    // Level & Placement Quiz Logic
-    const levelModal = document.getElementById("levelModal");
-    const levelSelectStep = document.getElementById("levelSelectStep");
-    const quizStep = document.getElementById("quizStep");
-    const currentLevelBadge = document.getElementById("currentLevelBadge");
-
-    function setUserLevel(lvl) {
-      userLevel = lvl;
-      localStorage.setItem("ggl_user_level", lvl);
-      currentLevelBadge.textContent = `Level: ${lvl}`;
-      levelModal.classList.add("hidden");
-      renderPathway();
-    }
-
-    function openLevelModal() {
-      levelSelectStep.classList.remove("hidden");
-      quizStep.classList.add("hidden");
-      levelModal.classList.remove("hidden");
-    }
-
-    function startPlacementQuiz(targetLevel) {
-      pendingQuizLevel = targetLevel;
-      levelSelectStep.classList.add("hidden");
-      quizStep.classList.remove("hidden");
-
-      document.getElementById("quizTitle").textContent = `${targetLevel} Placement Quiz`;
-      document.getElementById("quizDesc").textContent =
-        targetLevel === "Advanced"
-          ? "Pass all 3 hard questions to start at Advanced, or we'll place you at your assessed level."
-          : "Pass all 3 questions to start at Intermediate, or we'll start you at Beginner.";
-
-      const feedbackEl = document.getElementById("quizFeedback");
-      feedbackEl.textContent = "";
-
+    let targetQuizLevel = "Intermediate";
+
+    function startPlacementQuiz(level) {
+      targetQuizLevel = level;
+      document.getElementById("levelChoiceView").style.display = "none";
+      const quizView = document.getElementById("quizView");
       const qContainer = document.getElementById("quizQuestionsContainer");
-      qContainer.innerHTML = "";
+      quizView.style.display = "block";
 
-      QUIZZES[targetLevel].forEach((item, qIdx) => {
-        const block = document.createElement("div");
-        block.className = "quiz-question";
-        block.innerHTML = `<h4>${item.q}</h4>`;
-
-        const optsDiv = document.createElement("div");
-        optsDiv.className = "quiz-options";
-
-        item.options.forEach((optText, oIdx) => {
-          const label = document.createElement("label");
-          label.className = "quiz-option";
-          label.innerHTML = `
-            <input type="radio" name="q_${qIdx}" value="${oIdx}" />
-            <span></span>
-          `;
-          label.querySelector("span").textContent = optText;
-          optsDiv.appendChild(label);
-        });
-
-        block.appendChild(optsDiv);
-        qContainer.appendChild(block);
-      });
+      const questions = placementQuizzes[level];
+      qContainer.innerHTML = questions
+        .map(
+          (item, qIdx) => `
+          <div class="quiz-q">
+            <div class="quiz-q-title">${item.q}</div>
+            ${item.options
+              .map(
+                (opt, oIdx) => `
+                <label class="quiz-opt">
+                  <input type="radio" name="pq_${qIdx}" value="${oIdx}" /> ${opt.replace(/</g, "&lt;").replace(/>/g, "&gt;")}
+                </label>
+              `
+              )
+              .join("")}
+          </div>
+        `
+        )
+        .join("");
     }
 
-    document.getElementById("pickBeginnerBtn").addEventListener("click", () => {
-      setUserLevel("Beginner");
-    });
+    document.getElementById("pickBeginnerBtn").addEventListener("click", () => setUserLevel("Beginner"));
+    document.getElementById("pickIntermediateBtn").addEventListener("click", () => startPlacementQuiz("Intermediate"));
+    document.getElementById("pickAdvancedBtn").addEventListener("click", () => startPlacementQuiz("Advanced"));
 
-    document.getElementById("pickIntermediateBtn").addEventListener("click", () => {
-      startPlacementQuiz("Intermediate");
-    });
-
-    document.getElementById("pickAdvancedBtn").addEventListener("click", () => {
-      startPlacementQuiz("Advanced");
-    });
-
-    document.getElementById("backToLevelsBtn").addEventListener("click", () => {
-      quizStep.classList.add("hidden");
-      levelSelectStep.classList.remove("hidden");
+    document.getElementById("cancelQuizBtn").addEventListener("click", () => {
+      document.getElementById("quizView").style.display = "none";
+      document.getElementById("levelChoiceView").style.display = "grid";
     });
 
     document.getElementById("submitQuizBtn").addEventListener("click", () => {
-      const questions = QUIZZES[pendingQuizLevel];
+      const questions = placementQuizzes[targetQuizLevel];
       let score = 0;
-
-      for (let i = 0; i < questions.length; i++) {
-        const selected = document.querySelector(`input[name="q_${i}"]:checked`);
-        if (selected && parseInt(selected.value, 10) === questions[i].answer) {
-          score++;
-        }
-      }
-
-      const feedbackEl = document.getElementById("quizFeedback");
-      let assessedLevel = "Beginner";
-
-      if (pendingQuizLevel === "Advanced") {
-        if (score === 3) {
-          assessedLevel = "Advanced";
-        } else if (score === 2) {
-          assessedLevel = "Intermediate";
-        } else {
-          assessedLevel = "Beginner";
-        }
-      } else {
-        assessedLevel = score === 3 ? "Intermediate" : "Beginner";
-      }
-
-      feedbackEl.style.color = assessedLevel === pendingQuizLevel ? "#4ade80" : "#facc15";
-      feedbackEl.textContent = `You scored ${score}/${questions.length}. Placing you at ${assessedLevel} level...`;
-
-      setTimeout(() => {
-        setUserLevel(assessedLevel);
-      }, 950);
-    });
-
-    document.getElementById("changeLevelBtn").addEventListener("click", openLevelModal);
-
-    // Grades Modal Logic
-    const gradesModal = document.getElementById("gradesModal");
-    document.getElementById("openGradesBtn").addEventListener("click", () => {
-      const tbody = document.getElementById("gradesTableBody");
-      tbody.innerHTML = "";
-
-      SUBJECTS.forEach(subj => {
-        const stats = getSubjectStats(subj.id);
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${subj.icon} ${subj.name}</strong></td>
-          <td>${stats.completed} / ${stats.total}</td>
-          <td>${stats.pct}%</td>
-          <td><span class="grade-badge">${getLetterGrade(stats.pct)}</span></td>
-        `;
-        tbody.appendChild(tr);
+      questions.forEach((item, qIdx) => {
+        const picked = document.querySelector(`input[name="pq_${qIdx}"]:checked`);
+        if (picked && Number(picked.value) === item.answer) score++;
       });
 
-      gradesModal.classList.remove("hidden");
+      if (score === questions.length) {
+        setUserLevel(targetQuizLevel);
+      } else if (targetQuizLevel === "Advanced" && score >= 2) {
+        setUserLevel("Intermediate");
+      } else {
+        setUserLevel("Beginner");
+      }
+    });
+
+    document.getElementById("changeLevelBtn").addEventListener("click", () => {
+      document.getElementById("quizView").style.display = "none";
+      document.getElementById("levelChoiceView").style.display = "grid";
+      document.getElementById("levelModal").classList.add("open");
+    });
+
+    // ================= GRADES MODAL =================
+    document.getElementById("openGradesBtn").addEventListener("click", () => {
+      const list = document.getElementById("gradesListContainer");
+      const subjects = ["HTML", "CSS", "JS", "PY"];
+      list.innerHTML = subjects
+        .map((s) => {
+          const pct = document.getElementById(`pct-${s}`).textContent;
+          return `
+            <div class="grade-row">
+              <span>${s} Course</span>
+              <span style="color:#4ade80;">${pct} Complete</span>
+            </div>
+          `;
+        })
+        .join("");
+      document.getElementById("gradesModal").classList.add("open");
     });
 
     document.getElementById("closeGradesBtn").addEventListener("click", () => {
-      gradesModal.classList.add("hidden");
+      document.getElementById("gradesModal").classList.remove("open");
     });
 
-    // Sidebar Activities Dropdown & Code-For-Fun Monaco Studio
-    const activitiesToggleBtn = document.getElementById("activitiesToggleBtn");
-    const activitiesMenu = document.getElementById("activitiesMenu");
-    const activitiesArrow = document.getElementById("activitiesArrow");
-    const openCodeForFunBtn = document.getElementById("openCodeForFunBtn");
-    const pathwaySection = document.getElementById("pathwaySection");
-    const codeForFunSection = document.getElementById("codeForFunSection");
-
-    activitiesToggleBtn.addEventListener("click", () => {
-      const collapsed = activitiesMenu.classList.toggle("collapsed");
-      activitiesArrow.textContent = collapsed ? "▸" : "▾";
+    // ================= SIDEBAR NAVIGATION & ACTIVITIES =================
+    document.querySelectorAll(".subject-card").forEach((card) => {
+      card.addEventListener("click", () => switchSubject(card.dataset.subject));
     });
 
-    const CFF_STORAGE_KEY = "ggl_code_for_fun_files";
-    const DEFAULT_CFF_FILES = {
-      "index.html": `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>My GrapeGreen App</title>\n  <style>\n    body {\n      background: #130f26;\n      color: #4ade80;\n      font-family: sans-serif;\n      text-align: center;\n      padding-top: 3rem;\n    }\n  </style>\n</head>\n<body>\n  <h1>Hello from Code-For-Fun!</h1>\n  <p>Edit this HTML, CSS, JS, or Python file and view it in the side window.</p>\n</body>\n</html>`,
-      "style.css": `body {\n  background-color: #1e1b4b;\n  color: #f8fafc;\n  font-family: system-ui, sans-serif;\n}\n\nh1 {\n  color: #4ade80;\n}`,
-      "app.js": `console.log("GrapeGreen JS Sandbox Ready!");\nconst colors = ["purple", "green", "gold"];\nconsole.log("Theme colors:", colors.join(", "));`,
-      "main.py": `def greet(name):\n    return f"Hello, {name}! Welcome to GrapeGreen Python."\n\nprint(greet("Coder"))\nfor i in range(1, 4):\n    print(f"Step {i} complete!")`
-    };
+    document.getElementById("activitiesToggleBtn").addEventListener("click", () => {
+      const menu = document.getElementById("activitiesMenu");
+      const arrow = document.getElementById("activitiesArrow");
+      menu.classList.toggle("collapsed");
+      arrow.textContent = menu.classList.contains("collapsed") ? "▸" : "▾";
+    });
 
-    let cffFiles = JSON.parse(localStorage.getItem(CFF_STORAGE_KEY) || "null") || { ...DEFAULT_CFF_FILES };
-    let currentCffFile = Object.keys(cffFiles)[0] || "index.html";
+    // ================= CODE-FOR-FUN MONACO IDE =================
     let cffEditor = null;
-    let monacoReady = false;
-
-    function isCodeForFunOpen() {
-      return !codeForFunSection.classList.contains("hidden");
-    }
-
-    function getMonacoLangFromFilename(filename) {
-      if (filename.endsWith(".html")) return "html";
-      if (filename.endsWith(".css")) return "css";
-      if (filename.endsWith(".js")) return "javascript";
-      if (filename.endsWith(".py")) return "python";
-      return "plaintext";
-    }
-
-    function saveCffToStorage() {
-      if (cffEditor && currentCffFile) {
-        cffFiles[currentCffFile] = cffEditor.getValue();
+    let cffFiles = JSON.parse(localStorage.getItem("ggl_cff_files") || "null") || [
+      {
+        name: "index.html",
+        lang: "html",
+        content: `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>My GrapeGreen Project</title>\n  <style>\n    body {\n      background: #130f26;\n      color: #4ade80;\n      font-family: sans-serif;\n      text-align: center;\n      padding-top: 60px;\n    }\n  </style>\n</head>\n<body>\n  <h1>Hello from Code-For-Fun!</h1>\n  <p>Edit this HTML, CSS, JS, or Python file and preview it on the right.</p>\n</body>\n</html>`
+      },
+      {
+        name: "style.css",
+        lang: "css",
+        content: `body {\n  background-color: #0b0818;\n  color: #f8fafc;\n}`
+      },
+      {
+        name: "app.js",
+        lang: "javascript",
+        content: `console.log("GrapeGreen JS Sandbox Ready!");\ndocument.body.innerHTML += "<p style='color:#4ade80;font-family:sans-serif;'>JavaScript ran successfully!</p>";`
+      },
+      {
+        name: "main.py",
+        lang: "python",
+        content: `def greet(name):\n    return f"Hello, {name}! Welcome to GrapeGreen Python."\n\nprint(greet("Coder"))`
       }
-      localStorage.setItem(CFF_STORAGE_KEY, JSON.stringify(cffFiles));
+    ];
+    let activeFileIndex = 0;
+
+    function saveCffFiles() {
+      localStorage.setItem("ggl_cff_files", JSON.stringify(cffFiles));
     }
 
-    function renderCffTabs() {
-      const tabsBar = document.getElementById("cffTabsBar");
-      tabsBar.innerHTML = "";
-
-      Object.keys(cffFiles).forEach(filename => {
-        const tab = document.createElement("div");
-        tab.className = "cff-tab" + (filename === currentCffFile ? " active" : "");
-
-        const nameSpan = document.createElement("span");
-        nameSpan.textContent = filename;
-        tab.appendChild(nameSpan);
-
-        if (Object.keys(cffFiles).length > 1) {
-          const closeBtn = document.createElement("span");
-          closeBtn.className = "cff-tab-close";
-          closeBtn.textContent = "×";
-          closeBtn.title = "Delete file";
-          closeBtn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            delete cffFiles[filename];
-            if (currentCffFile === filename) {
-              currentCffFile = Object.keys(cffFiles)[0];
-            }
-            saveCffToStorage();
-            loadCffFileIntoEditor(currentCffFile);
-          });
-          tab.appendChild(closeBtn);
-        }
-
-        tab.addEventListener("click", () => {
-          saveCffToStorage();
-          loadCffFileIntoEditor(filename);
-        });
-
-        tabsBar.appendChild(tab);
-      });
+    function renderIdeTabs() {
+      const tabsEl = document.getElementById("ideTabs");
+      tabsEl.innerHTML = cffFiles
+        .map(
+          (f, idx) => `
+          <div class="ide-tab ${idx === activeFileIndex ? "active" : ""}" onclick="selectCffFile(${idx})">
+            <span>${f.name}</span>
+          </div>
+        `
+        )
+        .join("");
     }
 
-    function loadCffFileIntoEditor(filename) {
-      currentCffFile = filename;
-      const parts = filename.split(".");
-      const ext = parts.length > 1 ? parts.pop() : "html";
-      document.getElementById("newFileName").value = parts.join(".");
-      if (["html", "css", "js", "py"].includes(ext)) {
-        document.getElementById("newFileExt").value = ext;
+    window.selectCffFile = function (idx) {
+      if (cffEditor && cffFiles[activeFileIndex]) {
+        cffFiles[activeFileIndex].content = cffEditor.getValue();
+        saveCffFiles();
       }
-
+      activeFileIndex = idx;
+      const file = cffFiles[activeFileIndex];
       if (cffEditor && window.monaco) {
         const model = cffEditor.getModel();
-        monaco.editor.setModelLanguage(model, getMonacoLangFromFilename(filename));
-        cffEditor.setValue(cffFiles[filename] || "");
+        monaco.editor.setModelLanguage(model, file.lang);
+        cffEditor.setValue(file.content);
       }
-      renderCffTabs();
-      updateSideWindowPreview();
-    }
+      renderIdeTabs();
+      runCffPreview();
+    };
 
-    function updateSideWindowPreview() {
+    function runCffPreview() {
+      if (cffEditor && cffFiles[activeFileIndex]) {
+        cffFiles[activeFileIndex].content = cffEditor.getValue();
+        saveCffFiles();
+      }
+      const file = cffFiles[activeFileIndex];
       const frame = document.getElementById("cffPreviewFrame");
-      const label = document.getElementById("sideWindowLabel");
-      const code = cffEditor ? cffEditor.getValue() : (cffFiles[currentCffFile] || "");
+      const label = document.getElementById("previewTypeLabel");
 
-      if (currentCffFile.endsWith(".html")) {
-        label.textContent = `Live Preview — ${currentCffFile}`;
-        frame.srcdoc = code;
-      } else if (currentCffFile.endsWith(".css")) {
-        label.textContent = `CSS Style Preview — ${currentCffFile}`;
-        frame.srcdoc = `<!DOCTYPE html><html><head><style>${code}</style></head><body><h1>CSS Preview Heading</h1><p>Paragraph styled by <strong>${currentCffFile}</strong>.</p><button>Sample Button</button></body></html>`;
-      } else if (currentCffFile.endsWith(".js")) {
-        label.textContent = `JS Console Output — ${currentCffFile}`;
-        const escaped = code.replace(/<\/script>/gi, "<\\/script>");
-        frame.srcdoc = `<!DOCTYPE html><html><body style="background:#090714;color:#4ade80;font-family:monospace;padding:1rem;"><div><strong>Console Output (${currentCffFile}):</strong></div><pre id="out" style="white-space:pre-wrap;margin-top:0.5rem;color:#f8fafc;"></pre><script>
-          const out = document.getElementById("out");
-          console.log = (...args) => { out.textContent += args.join(" ") + "\\n"; };
-          console.error = (...args) => { out.textContent += "[Error] " + args.join(" ") + "\\n"; };
-          try { ${escaped} } catch (e) { console.error(e.message); }
-        <\/script></body></html>`;
-      } else if (currentCffFile.endsWith(".py")) {
-        label.textContent = `Python Output — ${currentCffFile}`;
-        const lines = code.split("\n");
-        const simulated = [];
-        lines.forEach(line => {
-          const match = line.trim().match(/^print\((['"])(.*)\1\)$/);
-          if (match) simulated.push(match[2]);
-        });
-        const outputText = simulated.length
-          ? simulated.join("\n")
-          : `Saved ${currentCffFile} (${lines.length} lines).\nClick "Export File" to run locally with Python 3!`;
-        frame.srcdoc = `<!DOCTYPE html><html><body style="background:#090714;color:#c084fc;font-family:monospace;padding:1rem;"><div><strong>Python Preview (${currentCffFile}):</strong></div><pre style="white-space:pre-wrap;margin-top:0.5rem;color:#f8fafc;">${outputText.replace(/</g, "&lt;")}</pre></body></html>`;
+      if (file.lang === "html") {
+        label.textContent = "Live HTML Render";
+        frame.srcdoc = file.content;
+      } else if (file.lang === "css") {
+        label.textContent = "CSS Style Preview";
+        frame.srcdoc = `<!DOCTYPE html><html><head><style>${file.content}</style></head><body><h1>CSS Preview Heading</h1><p>Paragraph styled by ${file.name}</p></body></html>`;
+      } else if (file.lang === "javascript") {
+        label.textContent = "JavaScript Runner";
+        frame.srcdoc = `<!DOCTYPE html><html><body style="background:#0f172a;color:#e2e8f0;font-family:monospace;padding:16px;"><div id="out"></div><script>const origLog=console.log;console.log=(...a)=>{document.getElementById('out').innerHTML+='<div>&gt; '+a.join(' ')+'</div>';origLog(...a);};try{${file.content}}catch(e){document.getElementById('out').innerHTML+='<div style="color:#f87171;">Error: '+e.message+'</div>';}<\/script></body></html>`;
+      } else {
+        label.textContent = "Python File Viewer";
+        const escaped = file.content.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        frame.srcdoc = `<!DOCTYPE html><html><body style="background:#0f172a;color:#4ade80;font-family:monospace;padding:16px;"><strong>${file.name} (Saved Python Source)</strong><pre style="color:#e2e8f0;margin-top:10px;">${escaped}</pre></body></html>`;
       }
-    }
-
-    function initMonacoIfNeeded() {
-      if (monacoReady) return;
-      monacoReady = true;
-
-      require.config({
-        paths: {
-          vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs"
-        }
-      });
-
-      require(["vs/editor/editor.main"], function () {
-        cffEditor = monaco.editor.create(document.getElementById("cffMonaco"), {
-          value: cffFiles[currentCffFile] || "",
-          language: getMonacoLangFromFilename(currentCffFile),
-          theme: "vs-dark",
-          fontSize: 15,
-          minimap: { enabled: false },
-          automaticLayout: true,
-          scrollBeyondLastLine: false,
-          padding: { top: 12 }
-        });
-
-        cffEditor.onDidChangeModelContent(() => {
-          saveCffToStorage();
-          if (currentCffFile.endsWith(".html") || currentCffFile.endsWith(".css")) {
-            updateSideWindowPreview();
-          }
-        });
-
-        loadCffFileIntoEditor(currentCffFile);
-      });
     }
 
     function openCodeForFun() {
-      pathwaySection.classList.add("hidden");
-      codeForFunSection.classList.remove("hidden");
-      openCodeForFunBtn.classList.add("active");
-      renderSidebar();
-      initMonacoIfNeeded();
-      renderCffTabs();
-      updateSideWindowPreview();
+      document.getElementById("pathwayHeaderCard").style.display = "none";
+      document.getElementById("legendRow").style.display = "none";
+      document.getElementById("pathwayContainer").style.display = "none";
+      document.getElementById("codeForFunSection").classList.add("active");
+      document.getElementById("openCodeForFunBtn").classList.add("active");
+
+      renderIdeTabs();
+
+      if (!cffEditor && window.require) {
+        require.config({ paths: { vs: "https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs" } });
+        require(["vs/editor/editor.main"], function () {
+          const initialFile = cffFiles[activeFileIndex];
+          cffEditor = monaco.editor.create(document.getElementById("cffMonacoContainer"), {
+            value: initialFile.content,
+            language: initialFile.lang,
+            theme: "vs-dark",
+            automaticLayout: true,
+            fontSize: 14,
+            minimap: { enabled: false }
+          });
+          cffEditor.onDidChangeModelContent(() => {
+            cffFiles[activeFileIndex].content = cffEditor.getValue();
+            saveCffFiles();
+          });
+          runCffPreview();
+        });
+      } else if (cffEditor) {
+        cffEditor.layout();
+        runCffPreview();
+      }
     }
 
     function closeCodeForFun() {
-      codeForFunSection.classList.add("hidden");
-      pathwaySection.classList.remove("hidden");
-      openCodeForFunBtn.classList.remove("active");
+      document.getElementById("codeForFunSection").classList.remove("active");
+      document.getElementById("openCodeForFunBtn").classList.remove("active");
+      document.getElementById("pathwayHeaderCard").style.display = "flex";
+      document.getElementById("pathwayContainer").style.display = "flex";
     }
 
-    openCodeForFunBtn.addEventListener("click", openCodeForFun);
+    document.getElementById("openCodeForFunBtn").addEventListener("click", openCodeForFun);
     document.getElementById("exitCodeForFunBtn").addEventListener("click", () => {
       closeCodeForFun();
-      renderSidebar();
       renderPathway();
     });
 
     document.getElementById("createFileBtn").addEventListener("click", () => {
-      const rawName = (document.getElementById("newFileName").value || "untitled").trim().replace(/[^a-zA-Z0-9_-]/g, "_");
-      const ext = document.getElementById("newFileExt").value;
-      const fullName = `${rawName}.${ext}`;
+      const rawName = document.getElementById("newFileNameInput").value.trim();
+      const lang = document.getElementById("newFileLangSelect").value;
+      const extMap = { html: ".html", css: ".css", javascript: ".js", python: ".py" };
+      const fileName = rawName || `untitled${cffFiles.length + 1}${extMap[lang]}`;
 
-      if (!cffFiles[fullName]) {
-        cffFiles[fullName] = cffEditor ? cffEditor.getValue() : "";
-      }
-      saveCffToStorage();
-      loadCffFileIntoEditor(fullName);
+      cffFiles.push({ name: fileName, lang, content: "" });
+      saveCffFiles();
+      document.getElementById("newFileNameInput").value = "";
+      window.selectCffFile(cffFiles.length - 1);
     });
 
-    document.getElementById("saveCurrentFileBtn").addEventListener("click", () => {
-      saveCffToStorage();
-      updateSideWindowPreview();
-      const btn = document.getElementById("saveCurrentFileBtn");
-      btn.textContent = "✓ Saved!";
-      setTimeout(() => { btn.textContent = "💾 Save"; }, 1100);
+    document.getElementById("runPreviewBtn").addEventListener("click", runCffPreview);
+
+    document.getElementById("togglePreviewBtn").addEventListener("click", () => {
+      document.getElementById("idePanes").classList.toggle("preview-hidden");
+      if (cffEditor) cffEditor.layout();
     });
 
     document.getElementById("exportFileBtn").addEventListener("click", () => {
-      saveCffToStorage();
-      const content = cffFiles[currentCffFile] || "";
-      const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
+      const file = cffFiles[activeFileIndex];
+      const blob = new Blob([file.content], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = currentCffFile;
-      document.body.appendChild(a);
+      a.download = file.name;
       a.click();
-      document.body.removeChild(a);
       URL.revokeObjectURL(url);
     });
 
-    document.getElementById("runSidePreviewBtn").addEventListener("click", () => {
-      saveCffToStorage();
-      updateSideWindowPreview();
+    // ================= TAMPER-EVIDENT SHA-256 PDF CERTIFICATE =================
+    const GGL_SIGNING_SALT = "GrapeGreen-Inc::HTML-Beginner-Official-2026::XLMNS30YU2";
+
+    async function computeCertificateSignature(studentName, issueDate) {
+      const normalized = `${studentName.trim().toUpperCase()}|${issueDate}|${GGL_SIGNING_SALT}`;
+      const data = new TextEncoder().encode(normalized);
+      const hashBuffer = await crypto.subtle.digest("SHA-256", data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      const hex = hashArray.map((b) => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+      return `GGL-SHA256-${hex.slice(0, 16)}`;
+    }
+
+    document.getElementById("openCertBtn").addEventListener("click", () => {
+      if (!isBeginnerCompleted()) return;
+      document.getElementById("certModal").classList.add("open");
     });
 
-    document.getElementById("toggleSideWindowBtn").addEventListener("click", () => {
-      const sideWin = document.getElementById("cffSideWindow");
-      const workspace = document.getElementById("cffWorkspace");
-      const isHidden = sideWin.classList.toggle("hidden");
-      workspace.classList.toggle("no-side", isHidden);
+    document.getElementById("closeCertBtn").addEventListener("click", () => {
+      document.getElementById("certModal").classList.remove("open");
     });
 
-    // Initial Load
+    document.getElementById("downloadCertPdfBtn").addEventListener("click", async () => {
+      if (!isBeginnerCompleted()) return;
+      const studentName = document.getElementById("certStudentNameInput").value.trim() || "GrapeGreen Student";
+      const issueDate = new Date().toISOString().slice(0, 10);
+      const sigId = await computeCertificateSignature(studentName, issueDate);
+
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: "landscape", unit: "pt", format: "letter" });
+
+      doc.setFillColor(11, 8, 24);
+      doc.rect(0, 0, 792, 612, "F");
+
+      doc.setDrawColor(250, 204, 21);
+      doc.setLineWidth(4);
+      doc.rect(28, 28, 736, 556);
+
+      doc.setDrawColor(139, 92, 246);
+      doc.setLineWidth(1.5);
+      doc.rect(38, 38, 716, 536);
+
+      doc.setTextColor(74, 222, 128);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(22);
+      doc.text("GRAPEGREEN LESSONS (GGL)", 396, 95, { align: "center" });
+
+      doc.setTextColor(250, 204, 21);
+      doc.setFontSize(32);
+      doc.text("CERTIFICATE OF COMPLETION", 396, 150, { align: "center" });
+
+      doc.setTextColor(203, 213, 225);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(14);
+      doc.text("This certifies that", 396, 205, { align: "center" });
+
+      doc.setTextColor(255, 255, 255);
+      doc.setFont("helvetica", "bold");
+      doc.setFontSize(30);
+      doc.text(studentName, 396, 255, { align: "center" });
+
+      doc.setTextColor(203, 213, 225);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(14);
+      doc.text("has successfully completed the Beginner HTML Curriculum and passed Test 10.", 396, 305, { align: "center" });
+
+      doc.setTextColor(74, 222, 128);
+      doc.setFont("courier", "bold");
+      doc.setFontSize(11);
+      doc.text(`Issue Date: ${issueDate}   |   Verification ID: ${sigId}`, 396, 365, { align: "center" });
+
+      doc.setDrawColor(250, 204, 21);
+      doc.setLineWidth(1);
+      doc.line(256, 465, 536, 465);
+
+      doc.setTextColor(250, 204, 21);
+      doc.setFont("times", "italic");
+      doc.setFontSize(22);
+      doc.text("GrapeGreen-Inc", 396, 455, { align: "center" });
+
+      doc.setTextColor(148, 163, 184);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(11);
+      doc.text("Authorized Issuer Signature — GrapeGreen-Inc", 396, 485, { align: "center" });
+
+      doc.save("GrapeGreen-Beginner-HTML-Certificate.pdf");
+    });
+
+    document.getElementById("runVerifyBtn").addEventListener("click", async () => {
+      const name = document.getElementById("verifyNameInput").value.trim();
+      const date = document.getElementById("verifyDateInput").value.trim();
+      const hash = document.getElementById("verifyHashInput").value.trim().toUpperCase();
+      const msgEl = document.getElementById("verifyResultMsg");
+
+      if (!name || !date || !hash) {
+        msgEl.style.color = "#facc15";
+        msgEl.textContent = "Please fill in Name, Issue Date, and Signature ID.";
+        return;
+      }
+
+      const expected = await computeCertificateSignature(name, date);
+      if (hash === expected) {
+        msgEl.style.color = "#4ade80";
+        msgEl.textContent = "✅ Authentic Certificate Verified — Signed by GrapeGreen-Inc.";
+      } else {
+        msgEl.style.color = "#ef4444";
+        msgEl.textContent = "❌ Invalid or Altered Certificate Signature.";
+      }
+    });
+
+    // ================= INITIALIZE =================
+    updateSubjectProgress();
     if (!userLevel) {
-      openLevelModal();
-    } else {
-      currentLevelBadge.textContent = `Level: ${userLevel}`;
+      document.getElementById("levelModal").classList.add("open");
     }
-
-    renderSidebar();
     renderPathway();
-
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js");
-      });
-    }
   </script>
 </body>
 </html>
