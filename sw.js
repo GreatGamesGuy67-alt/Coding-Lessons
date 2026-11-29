@@ -1,4 +1,4 @@
-const CACHE_NAME = "ggl-cache-1795913016";
+const CACHE_NAME = "ggl-cache-1795925124";
 const CORE_ASSETS = [
   "./",
   "./icons/icon-192.svg",
@@ -6,7 +6,9 @@ const CORE_ASSETS = [
   "./index.html",
   "./lessons/html/lesson1.html",
   "./lessons/html/lesson2.html",
-  "./lessons/html/pratice2.html",
+  "./lessons/html/lesson3.html",
+  "./lessons/html/practice2.html",
+  "./lessons/html/practice3.html",
   "./manifest.json",
   "./site.html",
 ];
