@@ -1,4 +1,4 @@
-const CACHE_NAME = "ggl-cache-1795925124";
+const CACHE_NAME = "ggl-cache-1795925553";
 const CORE_ASSETS = [
   "./",
   "./icons/icon-192.svg",
