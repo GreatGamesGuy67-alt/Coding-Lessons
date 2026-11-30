@@ -1,0 +1,83 @@
+name: Generate GrapeGreen Examples
+
+on:
+  workflow_dispatch: # Lets you trigger it manually from the Actions tab
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/grapegreen-examples.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  build-examples:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout main branch
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Generate 1x1 black PNG, 3-sine-wave audio, and 3s RGB video
+        run: |
+          mkdir -p examples
+
+          # 1. Generate 1x1 black PNG + 3-sine-wave WAV audio using built-in Python
+          python3 - << 'EOF'
+          import zlib, struct, wave, math
+
+          # --- 1x1 Black PNG ---
+          def make_1x1_black_png(path):
+              raw_data = b'\x00\x00\x00\x00' # filter byte 0 + RGB(0,0,0)
+              def chunk(tag, data):
+                  return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", zlib.crc32(tag + data) & 0xffffffff)
+              ihdr = struct.pack("!IIBBBBB", 1, 1, 8, 2, 0, 0, 0)
+              png = b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', ihdr) + chunk(b'IDAT', zlib.compress(raw_data)) + chunk(b'IEND', b'')
+              with open(path, 'wb') as f:
+                  f.write(png)
+
+          make_1x1_black_png('examples/black_1x1.png')
+
+          # --- 3-Sine-Wave Music Audio (C4, E4, G4 chord) ---
+          sample_rate = 44100
+          duration = 3.0
+          freqs = [261.63, 329.63, 392.00] # 3 sine waves
+          with wave.open('examples/three_sine_waves.wav', 'w') as wf:
+              wf.setnchannels(1)
+              wf.setsampwidth(2)
+              wf.setframerate(sample_rate)
+              frames = bytearray()
+              for i in range(int(sample_rate * duration)):
+                  t = i / sample_rate
+                  val = sum(math.sin(2 * math.pi * f * t) for f in freqs) / len(freqs)
+                  sample = int(val * 32767 * 0.8)
+                  frames.extend(struct.pack('<h', sample))
+              wf.writeframes(frames)
+          EOF
+
+          # Convert WAV to MP3 using pre-installed FFmpeg
+          ffmpeg -y -i examples/three_sine_waves.wav -b:a 192k examples/three_sine_waves.mp3
+          rm examples/three_sine_waves.wav
+
+          # 2. Generate 3s video transitioning Black (1s) -> Red (1s) -> Blue (1s)
+          ffmpeg -y \
+            -f lavfi -i color=c=black:s=640x360:d=1 \
+            -f lavfi -i color=c=red:s=640x360:d=1 \
+            -f lavfi -i color=c=blue:s=640x360:d=1 \
+            -filter_complex "[0:v][1:v][2:v]concat=n=3:v=1:a=0,format=yuv420p" \
+            examples/black_red_blue.mp4
+
+      - name: Commit and push as GrapeGreen[bot]
+        run: |
+          git config user.name "GrapeGreen[bot]"
+          git config user.email "grapegreen-bot@://github.com"
+          git add examples/
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "chore: add generated example media files"
+            git push origin main
+          fi
