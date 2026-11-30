@@ -999,7 +999,7 @@
 
   <script>
     // Number of released HTML lessons (Video 1, Video 2, Practice 2, Video 3, Practice 3)
-    let final_lesson = 3;
+    let final_lesson = 4;
 
     // Register Service Worker for PWA
     if ("serviceWorker" in navigator) {
@@ -1019,16 +1019,18 @@
     }
 
     // Subtitles for released lessons
-    const videoSubtitles = {
-      1: "Diving first into HTML structure & background colors",
-      2: "HTML color palettes: Hexadecimal & RGBA transparency",
-      3: "Headings <h1>–<h6>, <p>, <br>, <u>, <a> & <footer>"
-    };
+   const videoSubtitles = {
+  1: "Diving first into HTML structure & background colors",
+  2: "HTML color palettes: Hexadecimal & RGBA transparency",
+  3: "Headings <h1>–<h6>, <p>, <br>, <u>, <a> & <footer>",
+  4: "All about links"
+};
 
-    const practiceSubtitles = {
-      2: "Build 'My App' with an aqua background and <title>",
-      3: "Build a Personal Page with <br>, link & GrapeGreen footer"
-    };
+const practiceSubtitles = {
+  2: "Build 'My App' with an aqua background and <title>",
+  3: "Build a Personal Page with <br>, link & GrapeGreen footer",
+  4: "Build a Media Site"
+};
 
     // State
     let currentSubject = "HTML";
@@ -1254,41 +1256,112 @@
 
     // ================= PLACEMENT QUIZ LOGIC =================
     const placementQuizzes = {
-      Intermediate: [
-        {
-          q: "1. Which tag is placed inside <head> to set the browser tab name?",
-          options: ["<header>", "<title>", "<meta name='tab'>"],
-          answer: 1
-        },
-        {
-          q: "2. What do the last two characters in an 8-digit Hex color (#FF000080) control?",
-          options: ["Border width", "Alpha transparency", "Font weight"],
-          answer: 1
-        },
-        {
-          q: "3. Which HTML tag creates a single line break without needing a closing tag?",
-          options: ["<break>", "<lb>", "<br>"],
-          answer: 2
-        }
-      ],
-      Advanced: [
-        {
-          q: "1. Which HTML5 element is specifically intended for self-contained syndicated content?",
-          options: ["<article>", "<section>", "<aside>"],
-          answer: 0
-        },
-        {
-          q: "2. Which attribute on <script> executes the script after HTML parsing completes while preserving execution order?",
-          options: ["async", "defer", "lazy"],
-          answer: 1
-        },
-        {
-          q: "3. Which ARIA attribute announces dynamic status updates to screen readers without moving focus?",
-          options: ["aria-hidden='true'", "aria-live='polite'", "aria-modal='true'"],
-          answer: 1
-        }
-      ]
-    };
+  Intermediate: [
+    {
+      q: "1. Which tag sets the browser tab title?",
+      options: ["<header>", "<title>", "<meta>"],
+      answer: 1
+    },
+    {
+      q: "2. What do the last two characters in an 8-digit Hex color such as #FF000080 control?",
+      options: ["Border width", "Alpha transparency", "Font weight"],
+      answer: 1
+    },
+    {
+      q: "3. Which tag creates a line break?",
+      options: ["<break>", "<lb>", "<br>"],
+      answer: 2
+    },
+    {
+      q: "4. Which attribute provides alternative text for an image?",
+      options: ["title", "alt", "src"],
+      answer: 1
+    },
+    {
+      q: "5. Which tag creates a hyperlink?",
+      options: ["<a>", "<link>", "<href>"],
+      answer: 0
+    },
+    {
+      q: "6. Which element contains the page's visible content?",
+      options: ["<head>", "<body>", "<meta>"],
+      answer: 1
+    },
+    {
+      q: "7. Which heading tag is the largest by default?",
+      options: ["<h6>", "<h1>", "<head>"],
+      answer: 1
+    },
+    {
+      q: "8. Which attribute tells a link where to go?",
+      options: ["src", "href", "alt"],
+      answer: 1
+    },
+    {
+      q: "9. Which tag marks a paragraph?",
+      options: ["<p>", "<para>", "<text>"],
+      answer: 0
+    },
+    {
+      q: "10. Which declaration identifies an HTML5 document?",
+      options: ["<html5>", "<!DOCTYPE html>", "<doctype>"],
+      answer: 1
+    }
+  ],
+
+  Advanced: [
+    {
+      q: "1. Which HTML element is intended for self-contained content that could be distributed independently?",
+      options: ["<article>", "<section>", "<aside>"],
+      answer: 0
+    },
+    {
+      q: "2. Which script attribute runs a classic external script after parsing while preserving document order?",
+      options: ["async", "defer", "lazy"],
+      answer: 1
+    },
+    {
+      q: "3. Which ARIA attribute can announce dynamic status updates without moving focus?",
+      options: ["aria-hidden=\"true\"", "aria-live=\"polite\"", "aria-modal=\"true\""],
+      answer: 1
+    },
+    {
+      q: "4. Which input type asks the browser to validate an email address?",
+      options: ["type=\"text\"", "type=\"email\"", "type=\"address\""],
+      answer: 1
+    },
+    {
+      q: "5. Which attribute connects a label to a form control by its id?",
+      options: ["for", "name", "target"],
+      answer: 0
+    },
+    {
+      q: "6. Which element provides a caption for a <figure>?",
+      options: ["<caption>", "<figcaption>", "<legend>"],
+      answer: 1
+    },
+    {
+      q: "7. Which attribute opens a link in a new browsing context?",
+      options: ["target=\"_blank\"", "rel=\"external\"", "open=\"new\""],
+      answer: 0
+    },
+    {
+      q: "8. When using target=\"_blank\", which rel values are commonly used to prevent access to the opener?",
+      options: ["nofollow", "noopener noreferrer", "external"],
+      answer: 1
+    },
+    {
+      q: "9. Which element should be used for a page's primary navigation links?",
+      options: ["<nav>", "<menuitem>", "<links>"],
+      answer: 0
+    },
+    {
+      q: "10. Which attribute makes a form control mandatory before submission?",
+      options: ["validate", "required", "mandatory"],
+      answer: 1
+    }
+  ]
+};
 
     let targetQuizLevel = "Intermediate";
 
