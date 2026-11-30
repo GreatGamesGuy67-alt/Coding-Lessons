@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Practice 4: My Media Collection — GrapeGreen Lessons</title>
+  <style>
+    :root {
+      --bg-dark: #090b16;
+      --panel-bg: #101426;
+      --header-bg: #13182e;
+      --border-color: #252d4a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-purple: #8b5cf6;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Top Header matching Practice 3 */
+    .practice-header {
+      background-color: var(--header-bg);
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .ggl-badge {
+      background: linear-gradient(135deg, #8b5cf6, #10b981);
+      color: #06101c;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .practice-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .timer-pill {
+      background: #1a1736;
+      border: 1px solid #6d28d9;
+      color: #e9d5ff;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .timer-pill.warning {
+      border-color: #ef4444;
+      color: #fecaca;
+      background: #3b1219;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: #1b223c;
+      color: #e2e8f0;
+      border: 1px solid #2e385c;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: #273154;
+    }
+
+    /* Mission Goals Bar */
+    .goals-bar {
+      background: #0d1120;
+      border-bottom: 1px solid var(--border-color);
+      padding: 10px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      flex-shrink: 0;
+    }
+
+    .goal-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .goal-pill {
+      background: #161c33;
+      border: 1px solid #293252;
+      color: #cbd5e1;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .goal-pill .box {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background: #334155;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: transparent;
+    }
+
+    .goal-pill.done {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: #10b981;
+      color: #a7f3d0;
+    }
+
+    .goal-pill.done .box {
+      background: #10b981;
+      color: #052e16;
+      font-weight: 900;
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-submit {
+      background: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-submit:hover {
+      background: #15803d;
+    }
+
+    .feedback-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fbbf24;
+    }
+
+    .feedback-text.success {
+      color: #34d399;
+    }
+
+    /* Main Split Editor + Live Preview */
+    .split-workspace {
+      flex: 1;
+      display: flex;
+      min-height: 0;
+      position: relative;
+    }
+
+    .editor-pane {
+      flex: 1.1;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border-color);
+      min-width: 0;
+    }
+
+    .pane-topbar {
+      height: 34px;
+      background: #14192e;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    #monaco-editor {
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+    }
+
+    .preview-pane {
+      flex: 0.9;
+      display: flex;
+      flex-direction: column;
+      background: #ffffff;
+      min-width: 0;
+    }
+
+    .browser-bar {
+      height: 34px;
+      background: #14192e;
+      border-bottom: 1px solid var(--border-color);
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #334155;
+    }
+
+    .tab-pill {
+      background: #1e2642;
+      color: #cbd5e1;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 12px;
+      border-radius: 5px;
+      border: 1px solid #2e395e;
+    }
+
+    #previewFrame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: #ffffff;
+    }
+
+    /* Anti-Paste Popup Toast matching screenshot */
+    .no-paste-popup {
+      position: fixed;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.92);
+      background: #2b0d14;
+      border: 2px solid #ef4444;
+      color: #fecaca;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 0 30px rgba(239, 68, 68, 0.55);
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .no-paste-popup.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Starting Mission Modal matching screenshot */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 15, 0.82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.hidden {
+      display: none;
+    }
+
+    .mission-modal {
+      width: 100%;
+      max-width: 600px;
+      background: linear-gradient(180deg, #13172b 0%, #0e1222 100%);
+      border: 2px solid #7c3aed;
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 0 35px rgba(124, 58, 237, 0.25);
+      text-align: center;
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34d399;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .mission-modal h2 {
+      font-size: 24px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .mission-modal p.subtitle {
+      font-size: 13.5px;
+      color: #94a3b8;
+      margin-bottom: 16px;
+      line-height: 1.45;
+    }
+
+    /* New Terms Box: class= and id= */
+    .new-terms-box {
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      border-radius: 12px;
+      padding: 12px 15px;
+      text-align: left;
+      margin-bottom: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .new-terms-box .terms-title {
+      color: #c4b5fd;
+      font-weight: 800;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    .new-terms-box code {
+      background: #090c18;
+      color: #38bdf8;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 12px;
+    }
+
+    .goals-card {
+      background: #0b0e1c;
+      border: 1px solid #222947;
+      border-radius: 12px;
+      padding: 14px 18px;
+      text-align: left;
+      margin-bottom: 14px;
+    }
+
+    .goals-card h3 {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #34d399;
+      letter-spacing: 0.8px;
+      margin-bottom: 8px;
+    }
+
+    .goals-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .goals-card li::before {
+      content: "• ";
+      color: #8b5cf6;
+      font-weight: 900;
+    }
+
+    .goals-card code {
+      background: #161c33;
+      color: #93c5fd;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+      font-size: 12px;
+    }
+
+    .hint-box {
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px dashed #d97706;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      color: #fde68a;
+      margin-bottom: 16px;
+      text-align: left;
+      line-height: 1.45;
+    }
+
+    .hint-box code {
+      background: rgba(0, 0, 0, 0.35);
+      color: #fef08a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: 'Consolas', monospace;
+    }
+
+    .btn-start-practice {
+      width: 100%;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+      background: linear-gradient(90deg, #7c3aed 0%, #10b981 100%);
+      box-shadow: 0 8px 24px rgba(124, 58, 237, 0.35);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-start-practice:hover {
+      opacity: 0.94;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 850px) {
+      .split-workspace {
+        flex-direction: column;
+      }
+      .editor-pane {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Anti-Paste Toast Popup -->
+  <div class="no-paste-popup" id="noPastePopup">🚫 nice try pasting, don't use chatgpt</div>
+
+  <!-- Starting Task Modal -->
+  <div class="modal-backdrop" id="introModal">
+    <div class="mission-modal">
+      <div class="modal-badge">HTML Practice 4 • 4:00 Max Time</div>
+      <h2>My Media Collection</h2>
+      <p class="subtitle">
+        Use the starter HTML skeleton in the editor to build your own media collection page using everything from Lesson 4!
+      </p>
+
+      <!-- New Terms Callout: class= and id= -->
+      <div class="new-terms-box">
+        <span class="terms-title">&#10024; New HTML Terms Unlocked: class= &amp; id=</span>
+        <div>
+          • <code>class="..."</code> connects an HTML tag to CSS rules that start with a <strong>dot</strong> (like <code>.iframe { ... }</code> — we already added this one for you!).<br>
+          • <code>id="..."</code> gives a tag a unique name for CSS rules that start with a <strong>hashtag</strong> (<code>#</code>) and will also help us control elements in <strong>JavaScript</strong> later!
+        </div>
+      </div>
+
+      <!-- 7 Mission Goals -->
+      <div class="goals-card">
+        <h3>YOUR 7 MISSION GOALS:</h3>
+        <ul>
+          <li>Add a <code>&lt;title&gt;</code> saying <code>My Media Collection</code> inside <code>&lt;head&gt;</code></li>
+          <li>Set the page background color to <code>purple</code> inside the empty <code>body { }</code> rule</li>
+          <li>Add an <code>&lt;h1&gt;</code> heading saying <code>My Media Collection</code></li>
+          <li>Add a <code>&lt;p&gt;</code> description that includes <code>"audio"</code> (or <code>"music"</code>), <code>"image"</code> (or <code>"images"</code>), and <code>"video"</code> (or <code>"videos"</code>)</li>
+          <li>Add an <code>&lt;img&gt;</code> tag and a <code>&lt;video&gt;</code> tag using <code>src="..."</code></li>
+          <li>Add an <code>&lt;audio&gt;</code> tag using <code>src="..."</code></li>
+          <li>Add an <code>&lt;iframe class="iframe" src="https://grapegreen-inc.github.io/GrapeGreen"&gt;&lt;/iframe&gt;</code></li>
+        </ul>
+      </div>
+
+      <div class="hint-box">
+        &#128161; <strong>Quick Hint:</strong> We generously gave you an empty <code>body { }</code> and a styled <code>.iframe</code> (150px &times; 150px with a border)! Add <code>class="iframe"</code> on your <code>&lt;iframe&gt;</code> so it gets that 150x150 frame — <strong>no pasting allowed!</strong>
+      </div>
+
+      <button class="btn-start-practice" id="startPracticeBtn">&#10005; Close Intro &amp; Start 4:00 Practice &rarr;</button>
+    </div>
+  </div>
+
+  <!-- Top Header -->
+  <header class="practice-header">
+    <div class="header-left">
+      <span class="ggl-badge">GGL</span>
+      <span class="practice-title">Practice 4: My Media Collection</span>
+    </div>
+
+    <div class="timer-pill" id="timerPill">&#9201; <span id="timerText">04:00</span></div>
+
+    <div class="header-right">
+      <button class="nav-btn" id="openHintBtn">&#128161; Hint / Goals</button>
+      <button class="nav-btn" id="resetBtn">&#8634; Reset Skeleton</button>
+      <a href="../../index.html" class="nav-btn">&larr; Course Hub</a>
+    </div>
+  </header>
+
+  <!-- Live Checklist Pills & Submit Button -->
+  <section class="goals-bar">
+    <div class="goal-pills">
+      <div class="goal-pill" id="goal-1"><span class="box">&#10003;</span> 1. &lt;title&gt; My Media Collection</div>
+      <div class="goal-pill" id="goal-2"><span class="box">&#10003;</span> 2. purple background</div>
+      <div class="goal-pill" id="goal-3"><span class="box">&#10003;</span> 3. &lt;h1&gt; My Media Collection</div>
+      <div class="goal-pill" id="goal-4"><span class="box">&#10003;</span> 4. &lt;p&gt; with audio/music, image(s) &amp; video(s)</div>
+      <div class="goal-pill" id="goal-5"><span class="box">&#10003;</span> 5. &lt;img&gt; &amp; &lt;video&gt;</div>
+      <div class="goal-pill" id="goal-6"><span class="box">&#10003;</span> 6. &lt;audio&gt; tag</div>
+      <div class="goal-pill" id="goal-7"><span class="box">&#10003;</span> 7. &lt;iframe&gt; to GrapeGreen</div>
+    </div>
+
+    <div class="submit-row">
+      <button class="btn-submit" id="submitBtn">&#10003; Submit &amp; Check</button>
+      <span class="feedback-text" id="feedbackText">Complete all 7 goals before the 4:00 timer runs out!</span>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="split-workspace">
+    <section class="editor-pane">
+      <div class="pane-topbar">
+        <span>&#128196; index.html (Monaco Editor — Paste Disabled)</span>
+        <span id="editorStatusText">Ready — click Start 4:00 Practice</span>
+      </div>
+      <div id="monaco-editor"></div>
+    </section>
+
+    <section class="preview-pane">
+      <div class="browser-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="tab-pill" id="previewTabTitle">Untitled Tab</div>
+      </div>
+      <iframe id="previewFrame" title="Live Practice Preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+    </section>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs/loader.js"></script>
+  <script>
+    const STARTER_CODE = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- 1. Add <title>My Media Collection</title> below -->
+
+
+  <style>
+    body {
+      /* 2. Set background-color to purple */
+
+    }
+
+    /* Notice the dot (.) before iframe — that targets class="iframe"! */
+    .iframe {
+      width: 150px;
+      height: 150px;
+      border: 3px solid #38bdf8;
+    }
+  </style>
+</head>
+<body>
+  <!-- 3. Add <h1>My Media Collection</h1> -->
+
+
+  <!-- 4. Add <p> describing your audio/music, image/images, and video/videos -->
+
+
+  <!-- 5. Add an <img> tag and a <video> tag -->
+
+
+  <!-- 6. Add an <audio> tag -->
+
+
+  <!-- 7. Add <iframe class="iframe" src="https://grapegreen-inc.github.io/GrapeGreen"></iframe> -->
+
+
+</body>
+</html>`;
+
+    let editor = null;
+    let timeRemaining = 240; // 4:00 max time
+    let timerId = null;
+    let practiceStarted = false;
+    let pasteToastTimeout = null;
+    let previewBlobUrl = null;
+
+    const introModal = document.getElementById('introModal');
+    const startPracticeBtn = document.getElementById('startPracticeBtn');
+    const openHintBtn = document.getElementById('openHintBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const timerPill = document.getElementById('timerPill');
+    const timerText = document.getElementById('timerText');
+    const submitBtn = document.getElementById('submitBtn');
+    const feedbackText = document.getElementById('feedbackText');
+    const editorStatusText = document.getElementById('editorStatusText');
+    const previewTabTitle = document.getElementById('previewTabTitle');
+    const previewFrame = document.getElementById('previewFrame');
+    const noPastePopup = document.getElementById('noPastePopup');
+
+    function showNoPastePopup() {
+      noPastePopup.classList.add('show');
+      clearTimeout(pasteToastTimeout);
+      pasteToastTimeout = setTimeout(() => {
+        noPastePopup.classList.remove('show');
+      }, 2200);
+    }
+
+    // Block pasting anywhere on the page
+    window.addEventListener('paste', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      showNoPastePopup();
+    }, true);
+
+    window.addEventListener('drop', (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      showNoPastePopup();
+    }, true);
+
+    function formatClock(seconds) {
+      const m = Math.floor(seconds / 60);
+      const s = seconds % 60;
+      return `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function startCountdown() {
+      if (timerId) clearInterval(timerId);
+      practiceStarted = true;
+      editorStatusText.textContent = 'Timer running — type your HTML!';
+      timerId = setInterval(() => {
+        if (timeRemaining > 0) {
+          timeRemaining--;
+          timerText.textContent = formatClock(timeRemaining);
+          if (timeRemaining <= 30) {
+            timerPill.classList.add('warning');
+          }
+        } else {
+          clearInterval(timerId);
+          editorStatusText.textContent = 'Time is up! Click Reset Skeleton to try again.';
+          feedbackText.textContent = '⏰ Time ran out! Click "Reset Skeleton" to restart your 4:00 timer.';
+          feedbackText.classList.remove('success');
+        }
+      }, 1000);
+    }
+
+    startPracticeBtn.addEventListener('click', () => {
+      introModal.classList.add('hidden');
+      if (!practiceStarted) {
+        startCountdown();
+      }
+      if (editor) editor.focus();
+    });
+
+    openHintBtn.addEventListener('click', () => {
+      introModal.classList.remove('hidden');
+    });
+
+    resetBtn.addEventListener('click', () => {
+      if (editor) {
+        editor.setValue(STARTER_CODE);
+      }
+      timeRemaining = 240;
+      timerText.textContent = formatClock(timeRemaining);
+      timerPill.classList.remove('warning');
+      feedbackText.textContent = 'Skeleton reset! Complete all 7 goals.';
+      feedbackText.classList.remove('success');
+      if (practiceStarted) {
+        startCountdown();
+      }
+      evaluateCode();
+    });
+
+    function updateLivePreview(htmlCode) {
+      if (previewBlobUrl) {
+        URL.revokeObjectURL(previewBlobUrl);
+        previewBlobUrl = null;
+      }
+      const blob = new Blob([htmlCode], { type: 'text/html;charset=utf-8' });
+      previewBlobUrl = URL.createObjectURL(blob);
+      previewFrame.src = previewBlobUrl;
+    }
+
+    function evaluateCode() {
+      if (!editor) return false;
+      const code = editor.getValue();
+      updateLivePreview(code);
+
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(code, 'text/html');
+
+      // 1. <title> saying "My Media Collection"
+      const titleEl = doc.querySelector('head title');
+      const titleText = titleEl ? titleEl.textContent.trim() : '';
+      previewTabTitle.textContent = titleText || 'Untitled Tab';
+      const goal1 = /my\s+media\s+collection/i.test(titleText);
+
+      // 2. Purple background color
+      const styleText = Array.from(doc.querySelectorAll('style'))
+        .map(s => s.textContent)
+        .join('\n');
+      const bodyInlineStyle = (doc.body && doc.body.getAttribute('style')) || '';
+      const bodyBgAttr = (doc.body && doc.body.getAttribute('bgcolor')) || '';
+      const hasCssPurple = /body\s*\{[^}]*background(?:-color)?\s*:\s*purple/i.test(styleText);
+      const hasInlinePurple = /background(?:-color)?\s*:\s*purple/i.test(bodyInlineStyle) || /^purple$/i.test(bodyBgAttr.trim());
+      const goal2 = hasCssPurple || hasInlinePurple;
+
+      // 3. <h1> with "My Media Collection"
+      const h1s = Array.from(doc.querySelectorAll('h1'));
+      const goal3 = h1s.some(h => /my\s+media\s+collection/i.test(h.textContent.trim()));
+
+      // 4. <p> with description including ("audio" or "music"), ("image" or "images"), and ("video" or "videos")
+      const paragraphs = Array.from(doc.querySelectorAll('p'));
+      const goal4 = paragraphs.some(p => {
+        const txt = p.textContent.toLowerCase();
+        const hasAudioOrMusic = /\b(audio|music)\b/.test(txt);
+        const hasImageOrImages = /\b(image|images)\b/.test(txt);
+        const hasVideoOrVideos = /\b(video|videos)\b/.test(txt);
+        return hasAudioOrMusic && hasImageOrImages && hasVideoOrVideos;
+      });
+
+      // 5. <img> tag and <video> tag
+      const hasImg = doc.querySelector('img') !== null;
+      const hasVideo = doc.querySelector('video') !== null;
+      const goal5 = hasImg && hasVideo;
+
+      // 6. <audio> tag
+      const goal6 = doc.querySelector('audio') !== null;
+
+      // 7. <iframe> pointing to https://grapegreen-inc.github.io/GrapeGreen
+      const iframes = Array.from(doc.querySelectorAll('iframe'));
+      const goal7 = iframes.some(frame => {
+        const src = (frame.getAttribute('src') || '').trim().toLowerCase();
+        return src === 'https://grapegreen-inc.github.io/grapegreen' ||
+               src === 'https://grapegreen-inc.github.io/grapegreen/';
+      });
+
+      const results = [goal1, goal2, goal3, goal4, goal5, goal6, goal7];
+      results.forEach((passed, i) => {
+        const pill = document.getElementById(`goal-${i + 1}`);
+        if (pill) {
+          pill.classList.toggle('done', passed);
+        }
+      });
+
+      return results.every(Boolean);
+    }
+
+    submitBtn.addEventListener('click', () => {
+      if (timeRemaining <= 0) {
+        feedbackText.textContent = '⏰ Time expired! Reset the skeleton to try again.';
+        feedbackText.classList.remove('success');
+        return;
+      }
+
+      const allPassed = evaluateCode();
+      if (allPassed) {
+        clearInterval(timerId);
+        localStorage.setItem('html_course_practice4_completed', 'true');
+        localStorage.setItem('ggl_html_practice_4', 'true');
+        feedbackText.textContent = '🎉 Awesome job! Practice 4 completed & saved to your progress!';
+        feedbackText.classList.add('success');
+        editorStatusText.textContent = 'Completed!';
+      } else {
+        feedbackText.textContent = '⚠️ Almost there! Check the highlighted checklist pills above to see what is missing.';
+        feedbackText.classList.remove('success');
+      }
+    });
+
+    // Load Monaco Editor
+    require.config({
+      paths: {
+        vs: 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.33.0/min/vs'
+      }
+    });
+
+    require(['vs/editor/editor.main'], function () {
+      const container = document.getElementById('monaco-editor');
+
+      // Block paste on Monaco container directly as well
+      container.addEventListener('paste', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        showNoPastePopup();
+      }, true);
+
+      editor = monaco.editor.create(container, {
+        value: STARTER_CODE,
+        language: 'html',
+        theme: 'vs-dark',
+        fontSize: 14,
+        minimap: { enabled: false },
+        wordWrap: 'on',
+        automaticLayout: true,
+        scrollBeyondLastLine: false,
+        padding: { top: 12 }
+      });
+
+      // Intercept Ctrl+V / Cmd+V inside Monaco
+      editor.onKeyDown((e) => {
+        if ((e.ctrlKey || e.metaKey) && e.keyCode === monaco.KeyCode.KeyV) {
+          e.preventDefault();
+          e.stopPropagation();
+          showNoPastePopup();
+        }
+      });
+
+      editor.onDidChangeModelContent(() => {
+        evaluateCode();
+      });
+
+      evaluateCode();
+    });
+  </script>
+</body>
+</html>
