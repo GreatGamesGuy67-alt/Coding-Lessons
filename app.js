@@ -178,7 +178,7 @@ const practiceSubtitles = {
           cutoffInserted = true;
           const banner = document.createElement("div");
           banner.className = "red-cutoff-banner";
-          banner.textContent = "lessons below this not complected except a update every 1-3 days";
+          banner.textContent = "Lessons below are still in progress — new updates every 1–3 days!";
           container.appendChild(banner);
         }
 
