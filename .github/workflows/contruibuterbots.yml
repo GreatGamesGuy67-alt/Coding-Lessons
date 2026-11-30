@@ -1,7 +1,7 @@
 name: Generate GrapeGreen Examples
 
 on:
-  workflow_dispatch: # Lets you trigger it manually from the Actions tab
+  workflow_dispatch:
   push:
     branches:
       - main
@@ -21,17 +21,21 @@ jobs:
         with:
           ref: main
 
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+
       - name: Generate 1x1 black PNG, 3-sine-wave audio, and 3s RGB video
         run: |
           mkdir -p examples
 
-          # 1. Generate 1x1 black PNG + 3-sine-wave WAV audio using built-in Python
           python3 - << 'EOF'
           import zlib, struct, wave, math
 
           # --- 1x1 Black PNG ---
           def make_1x1_black_png(path):
-              raw_data = b'\x00\x00\x00\x00' # filter byte 0 + RGB(0,0,0)
+              raw_data = b'\x00\x00\x00\x00'
               def chunk(tag, data):
                   return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", zlib.crc32(tag + data) & 0xffffffff)
               ihdr = struct.pack("!IIBBBBB", 1, 1, 8, 2, 0, 0, 0)
@@ -44,7 +48,7 @@ jobs:
           # --- 3-Sine-Wave Music Audio (C4, E4, G4 chord) ---
           sample_rate = 44100
           duration = 3.0
-          freqs = [261.63, 329.63, 392.00] # 3 sine waves
+          freqs = [261.63, 329.63, 392.00]
           with wave.open('examples/three_sine_waves.wav', 'w') as wf:
               wf.setnchannels(1)
               wf.setsampwidth(2)
@@ -58,11 +62,11 @@ jobs:
               wf.writeframes(frames)
           EOF
 
-          # Convert WAV to MP3 using pre-installed FFmpeg
+          # Convert WAV to MP3
           ffmpeg -y -i examples/three_sine_waves.wav -b:a 192k examples/three_sine_waves.mp3
           rm examples/three_sine_waves.wav
 
-          # 2. Generate 3s video transitioning Black (1s) -> Red (1s) -> Blue (1s)
+          # Generate 3s video: Black (1s) -> Red (1s) -> Blue (1s)
           ffmpeg -y \
             -f lavfi -i color=c=black:s=640x360:d=1 \
             -f lavfi -i color=c=red:s=640x360:d=1 \
