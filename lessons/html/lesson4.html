@@ -264,6 +264,11 @@
       background-color: var(--btn-dark-hover);
     }
 
+    .btn-tts.muted {
+      color: #94a3b8;
+      opacity: 0.75;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -311,6 +316,7 @@
         <button class="btn btn-start" id="playPauseBtn">&#9654; Start</button>
         <button class="btn btn-secondary" id="rewindBtn">&#8634; -5s</button>
         <button class="btn btn-secondary hidden" id="forwardBtn">&#8635; +5s</button>
+        <button class="btn btn-secondary btn-tts" id="ttsToggleBtn">&#128266; TTS: On</button>
       </div>
     </footer>
   </div>
@@ -326,21 +332,95 @@
     const playPauseBtn = document.getElementById('playPauseBtn');
     const rewindBtn = document.getElementById('rewindBtn');
     const forwardBtn = document.getElementById('forwardBtn');
+    const ttsToggleBtn = document.getElementById('ttsToggleBtn');
 
-    // Synchronized Captions (0:00 to 2:30 / 150s) with href="links" pun
+    // Synchronized Captions (0:00 to 2:30 / 150s) with href="links" pun and clean TTS pronunciation
     const CAPTIONS = [
-      { start: 0, end: 3, text: '{intro music}' },
-      { start: 3, end: 20, text: 'Welcome to Lesson 4: All About href="links"! Today we learn the difference between href and src.' },
-      { start: 20, end: 42, text: 'Remember the anchor tag? href sets the destination, and ping notifies a tracking URL when clicked.' },
-      { start: 42, end: 68, text: 'Now let\'s use src! The img tag links an image file directly onto your webpage using src and alt.' },
-      { start: 68, end: 95, text: 'Want background music or sound effects? Use the audio tag with src and the controls attribute.' },
-      { start: 95, end: 122, text: 'Videos work the exact same way! Link your mp4 file with src, set a width, and add controls.' },
-      { start: 122, end: 142, text: 'Finally, an iframe embeds an external file or webpage inside a frame on your page using src.' },
-      { start: 142, end: 155, text: 'Great job! Remember: href navigates, src embeds. Head to Practice 4 to build your own Media Hub!' }
+      {
+        start: 0,
+        end: 3,
+        text: '{intro music}',
+        spoken: ''
+      },
+      {
+        start: 3,
+        end: 20,
+        text: 'Welcome to Lesson 4: All About href="links"! Today we learn the difference between href and src.',
+        spoken: 'Welcome to Lesson 4: All About href equals links! Today we learn the difference between href and source.'
+      },
+      {
+        start: 20,
+        end: 42,
+        text: 'Remember the anchor tag? href sets the destination, and ping notifies a tracking URL when clicked.',
+        spoken: 'Remember the anchor tag? href sets the destination, and ping notifies a tracking URL when clicked.'
+      },
+      {
+        start: 42,
+        end: 68,
+        text: 'Now let\'s use src! The img tag links an image file directly onto your webpage using src and alt.',
+        spoken: 'Now let\'s use source! The image tag links an image file directly onto your webpage using source and alt.'
+      },
+      {
+        start: 68,
+        end: 95,
+        text: 'Want background music or sound effects? Use the audio tag with src and the controls attribute.',
+        spoken: 'Want background music or sound effects? Use the audio tag with source and the controls attribute.'
+      },
+      {
+        start: 95,
+        end: 122,
+        text: 'Videos work the exact same way! Link your mp4 file with src, set a width, and add controls.',
+        spoken: 'Videos work the exact same way! Link your mp4 file with source, set a width, and add controls.'
+      },
+      {
+        start: 122,
+        end: 142,
+        text: 'Finally, an iframe embeds an external file or webpage inside a frame on your page using src.',
+        spoken: 'Finally, an iframe embeds an external file or webpage inside a frame on your page using source.'
+      },
+      {
+        start: 142,
+        end: 155,
+        text: 'Great job! Remember: href navigates, src embeds. Head to Practice 4 to build your own Media Hub!',
+        spoken: 'Great job! Remember: href navigates, source embeds. Head to Practice 4 to build your own Media Hub!'
+      }
     ];
 
     let maxWatchedTime = 0;
     let hasStartedOnce = false;
+    let ttsEnabled = true;
+    let lastSpokenIndex = -1;
+
+    function speakCaption(index) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      if (!ttsEnabled || video.paused || video.ended) return;
+
+      const cue = CAPTIONS[index];
+      if (!cue || !cue.spoken) return;
+
+      const utterance = new SpeechSynthesisUtterance(cue.spoken);
+      utterance.rate = 1.02;
+      utterance.pitch = 1.0;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    ttsToggleBtn.addEventListener('click', () => {
+      ttsEnabled = !ttsEnabled;
+      if (ttsEnabled) {
+        ttsToggleBtn.innerHTML = '&#128266; TTS: On';
+        ttsToggleBtn.classList.remove('muted');
+        if (!video.paused && !video.ended && lastSpokenIndex >= 0) {
+          speakCaption(lastSpokenIndex);
+        }
+      } else {
+        ttsToggleBtn.innerHTML = '&#128263; TTS: Off';
+        ttsToggleBtn.classList.add('muted');
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+      }
+    });
 
     function isLessonCompleted() {
       return (
@@ -370,11 +450,17 @@
     }
 
     function updateCaption(currentTime) {
-      const match = CAPTIONS.find(c => currentTime >= c.start && currentTime < c.end);
-      if (match) {
-        captionBar.textContent = match.text;
-      } else if (currentTime >= 142) {
-        captionBar.textContent = CAPTIONS[CAPTIONS.length - 1].text;
+      let idx = CAPTIONS.findIndex(c => currentTime >= c.start && currentTime < c.end);
+      if (idx === -1 && currentTime >= 142) {
+        idx = CAPTIONS.length - 1;
+      }
+
+      if (idx !== -1) {
+        captionBar.textContent = CAPTIONS[idx].text;
+        if (idx !== lastSpokenIndex) {
+          lastSpokenIndex = idx;
+          speakCaption(idx);
+        }
       }
     }
 
@@ -400,6 +486,9 @@
     playPauseBtn.addEventListener('click', () => {
       if (video.paused || video.ended) {
         hasStartedOnce = true;
+        if (video.ended) {
+          lastSpokenIndex = -1;
+        }
         video.play().catch(() => {});
       } else {
         video.pause();
@@ -410,14 +499,21 @@
       hasStartedOnce = true;
       playPauseBtn.innerHTML = '&#10074;&#10074; Pause';
       updateUI();
+      if (lastSpokenIndex >= 0 && 'speechSynthesis' in window && !window.speechSynthesis.speaking) {
+        speakCaption(lastSpokenIndex);
+      }
     });
 
     video.addEventListener('pause', () => {
       playPauseBtn.innerHTML = video.currentTime > 0 && !video.ended ? '&#9654; Resume' : '&#9654; Start';
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
     });
 
     // -5s Rewind (always allowed)
     rewindBtn.addEventListener('click', () => {
+      lastSpokenIndex = -1;
       video.currentTime = Math.max(0, (video.currentTime || 0) - 5);
       updateUI();
     });
@@ -425,6 +521,7 @@
     // +5s Forward (only active after completion)
     forwardBtn.addEventListener('click', () => {
       if (!isLessonCompleted()) return;
+      lastSpokenIndex = -1;
       const duration = isFinite(video.duration) && video.duration > 0 ? video.duration : 150;
       video.currentTime = Math.min(duration, (video.currentTime || 0) + 5);
       updateUI();
@@ -436,6 +533,7 @@
         seekSlider.value = video.currentTime;
         return;
       }
+      lastSpokenIndex = -1;
       video.currentTime = parseFloat(seekSlider.value);
       updateUI();
     });
@@ -462,9 +560,18 @@
     video.addEventListener('ended', () => {
       localStorage.setItem('html_course_lesson4_completed', 'true');
       localStorage.setItem('ggl_html_video_4', 'true');
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
       playPauseBtn.innerHTML = '&#8634; Replay';
       applyCompletionState();
       updateUI();
+    });
+
+    window.addEventListener('beforeunload', () => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
     });
 
     // Initialize state on load
