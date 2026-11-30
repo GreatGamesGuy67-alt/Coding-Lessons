@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 4: All About Links — GrapeGreen Lessons</title>
+  <style>
+    :root {
+      --bg-page: #0b1120;
+      --card-bg: #111827;
+      --header-bg: #161f33;
+      --border-color: #243049;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --btn-blue: #38bdf8;
+      --btn-blue-hover: #0ea5e9;
+      --btn-dark: #1e293b;
+      --btn-dark-hover: #334155;
+      --badge-bg: #13314a;
+      --badge-text: #38bdf8;
+      --success: #34d399;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .player-card {
+      width: 100%;
+      max-width: 960px;
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Top Bar matching Lesson 3 layout */
+    .card-header {
+      background-color: var(--header-bg);
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .lesson-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .course-pill {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .hub-link {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: color 0.15s ease;
+    }
+
+    .hub-link:hover {
+      color: #ffffff;
+    }
+
+    /* Video Viewport Stage */
+    .video-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: radial-gradient(circle at center, #181c3a 0%, #070913 78%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    video#lessonVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #070913;
+    }
+
+    /* GGL 0:00 - 0:03 Intro Visual Overlay (shown before playback or during 0:00-0:03 if video is loading) */
+    .ggl-poster {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, #1a1e3f 0%, #070913 74%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 2;
+    }
+
+    .ggl-poster.hidden {
+      opacity: 0;
+    }
+
+    .ggl-title {
+      font-size: clamp(54px, 8vw, 92px);
+      font-weight: 900;
+      letter-spacing: 5px;
+      background: linear-gradient(90deg, #93a5cf 0%, #a78bfa 45%, #34d399 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 38px rgba(139, 92, 246, 0.35);
+      line-height: 1;
+    }
+
+    .ggl-subtitle {
+      margin-top: 8px;
+      font-size: clamp(14px, 1.8vw, 18px);
+      letter-spacing: 5px;
+      color: #cbd5e1;
+      font-weight: 500;
+    }
+
+    /* On-Screen Synchronized Caption Bar */
+    .caption-bar {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 88%;
+      max-width: 780px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 10px;
+      padding: 12px 18px;
+      text-align: center;
+      font-size: clamp(14px, 1.7vw, 17px);
+      font-weight: 600;
+      color: #f8fafc;
+      backdrop-filter: blur(6px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      z-index: 5;
+      line-height: 1.4;
+    }
+
+    /* Controls Footer matching Lesson 3 layout */
+    .controls-footer {
+      background-color: #131b2e;
+      border-top: 1px solid var(--border-color);
+      padding: 16px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .status-row .completed-badge {
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    .time-readout {
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    /* Slider (Only visible once completed) */
+    .scrubber-wrap {
+      display: none;
+      width: 100%;
+    }
+
+    .scrubber-wrap.unlocked {
+      display: block;
+    }
+
+    .scrubber-wrap input[type="range"] {
+      width: 100%;
+      accent-color: var(--btn-blue);
+      cursor: pointer;
+      height: 6px;
+    }
+
+    .button-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-start {
+      background-color: var(--btn-blue);
+      color: #082f49;
+    }
+
+    .btn-start:hover {
+      background-color: var(--btn-blue-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--btn-dark);
+      color: #e2e8f0;
+      border: 1px solid #334155;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--btn-dark-hover);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="player-card">
+    <!-- Top Header -->
+    <header class="card-header">
+      <h1 class="lesson-title">Lesson 4: All About Links</h1>
+      <div class="header-nav">
+        <span class="course-pill">HTML Course</span>
+        <a href="../../index.html" class="hub-link">&larr; Course Hub</a>
+      </div>
+    </header>
+
+    <!-- Video Viewport & Captions -->
+    <div class="video-stage">
+      <video id="lessonVideo" src="lesson4.mp4" preload="metadata" playsinline></video>
+
+      <!-- GGL Intro Overlay shown at 0:00 before playback or during first 3s if video poster -->
+      <div class="ggl-poster" id="gglPoster">
+        <div class="ggl-title">GGL</div>
+        <div class="ggl-subtitle">grapegreen lessons</div>
+      </div>
+
+      <!-- Synchronized On-Screen Captions -->
+      <div class="caption-bar" id="captionBar">{intro music}</div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <footer class="controls-footer">
+      <div class="status-row">
+        <span id="watchModeLabel">First Watch (Start/Pause &amp; -5s rewind only)</span>
+        <span class="time-readout" id="timeDisplay">0:00 / 2:30</span>
+      </div>
+
+      <!-- Scrubber Slider (Unlocked after lesson completion) -->
+      <div class="scrubber-wrap" id="scrubberWrap">
+        <input type="range" id="seekSlider" min="0" max="150" value="0" step="0.1" />
+      </div>
+
+      <div class="button-row">
+        <button class="btn btn-start" id="playPauseBtn">&#9654; Start</button>
+        <button class="btn btn-secondary" id="rewindBtn">&#8634; -5s</button>
+        <button class="btn btn-secondary hidden" id="forwardBtn">&#8635; +5s</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const video = document.getElementById('lessonVideo');
+    const gglPoster = document.getElementById('gglPoster');
+    const captionBar = document.getElementById('captionBar');
+    const watchModeLabel = document.getElementById('watchModeLabel');
+    const timeDisplay = document.getElementById('timeDisplay');
+    const scrubberWrap = document.getElementById('scrubberWrap');
+    const seekSlider = document.getElementById('seekSlider');
+    const playPauseBtn = document.getElementById('playPauseBtn');
+    const rewindBtn = document.getElementById('rewindBtn');
+    const forwardBtn = document.getElementById('forwardBtn');
+
+    // Synchronized Captions (0:00 to 2:30 / 150s) with href="links" pun
+    const CAPTIONS = [
+      { start: 0, end: 3, text: '{intro music}' },
+      { start: 3, end: 20, text: 'Welcome to Lesson 4: All About href="links"! Today we learn the difference between href and src.' },
+      { start: 20, end: 42, text: 'Remember the anchor tag? href sets the destination, and ping notifies a tracking URL when clicked.' },
+      { start: 42, end: 68, text: 'Now let\'s use src! The img tag links an image file directly onto your webpage using src and alt.' },
+      { start: 68, end: 95, text: 'Want background music or sound effects? Use the audio tag with src and the controls attribute.' },
+      { start: 95, end: 122, text: 'Videos work the exact same way! Link your mp4 file with src, set a width, and add controls.' },
+      { start: 122, end: 142, text: 'Finally, an iframe embeds an external file or webpage inside a frame on your page using src.' },
+      { start: 142, end: 155, text: 'Great job! Remember: href navigates, src embeds. Head to Practice 4 to build your own Media Hub!' }
+    ];
+
+    let maxWatchedTime = 0;
+    let hasStartedOnce = false;
+
+    function isLessonCompleted() {
+      return (
+        localStorage.getItem('html_course_lesson4_completed') === 'true' &&
+        localStorage.getItem('ggl_html_video_4') === 'true'
+      );
+    }
+
+    function applyCompletionState() {
+      const completed = isLessonCompleted();
+      if (completed) {
+        watchModeLabel.innerHTML = '<span class="completed-badge">&#10003; Completed (Full controls &amp; +5s unlocked)</span>';
+        forwardBtn.classList.remove('hidden');
+        scrubberWrap.classList.add('unlocked');
+      } else {
+        watchModeLabel.textContent = 'First Watch (Start/Pause & -5s rewind only)';
+        forwardBtn.classList.add('hidden');
+        scrubberWrap.classList.remove('unlocked');
+      }
+    }
+
+    function formatTime(sec) {
+      if (!isFinite(sec) || sec < 0) sec = 0;
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updateCaption(currentTime) {
+      const match = CAPTIONS.find(c => currentTime >= c.start && currentTime < c.end);
+      if (match) {
+        captionBar.textContent = match.text;
+      } else if (currentTime >= 142) {
+        captionBar.textContent = CAPTIONS[CAPTIONS.length - 1].text;
+      }
+    }
+
+    function updateUI() {
+      const current = video.currentTime || 0;
+      const duration = isFinite(video.duration) && video.duration > 0 ? video.duration : 150;
+
+      timeDisplay.textContent = `${formatTime(current)} / ${formatTime(duration)}`;
+      seekSlider.max = duration;
+      seekSlider.value = current;
+
+      // Hide GGL poster once video begins playing past 0:00 (or keep visible at 0:00 before start)
+      if (!hasStartedOnce && current === 0) {
+        gglPoster.classList.remove('hidden');
+      } else if (video.readyState >= 2) {
+        gglPoster.classList.add('hidden');
+      }
+
+      updateCaption(current);
+    }
+
+    // Play / Pause toggle
+    playPauseBtn.addEventListener('click', () => {
+      if (video.paused || video.ended) {
+        hasStartedOnce = true;
+        video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+
+    video.addEventListener('play', () => {
+      hasStartedOnce = true;
+      playPauseBtn.innerHTML = '&#10074;&#10074; Pause';
+      updateUI();
+    });
+
+    video.addEventListener('pause', () => {
+      playPauseBtn.innerHTML = video.currentTime > 0 && !video.ended ? '&#9654; Resume' : '&#9654; Start';
+    });
+
+    // -5s Rewind (always allowed)
+    rewindBtn.addEventListener('click', () => {
+      video.currentTime = Math.max(0, (video.currentTime || 0) - 5);
+      updateUI();
+    });
+
+    // +5s Forward (only active after completion)
+    forwardBtn.addEventListener('click', () => {
+      if (!isLessonCompleted()) return;
+      const duration = isFinite(video.duration) && video.duration > 0 ? video.duration : 150;
+      video.currentTime = Math.min(duration, (video.currentTime || 0) + 5);
+      updateUI();
+    });
+
+    // Scrubber Slider (only visible & usable once completed)
+    seekSlider.addEventListener('input', () => {
+      if (!isLessonCompleted()) {
+        seekSlider.value = video.currentTime;
+        return;
+      }
+      video.currentTime = parseFloat(seekSlider.value);
+      updateUI();
+    });
+
+    // Prevent skipping forward on first watch if user tries via keyboard or native seeking
+    video.addEventListener('seeking', () => {
+      if (!isLessonCompleted() && video.currentTime > maxWatchedTime + 0.75) {
+        video.currentTime = maxWatchedTime;
+      }
+    });
+
+    video.addEventListener('timeupdate', () => {
+      if (!video.seeking && video.currentTime > maxWatchedTime) {
+        maxWatchedTime = video.currentTime;
+      }
+      updateUI();
+    });
+
+    video.addEventListener('loadedmetadata', () => {
+      updateUI();
+    });
+
+    // Save completion flags to localStorage when the whole video finishes
+    video.addEventListener('ended', () => {
+      localStorage.setItem('html_course_lesson4_completed', 'true');
+      localStorage.setItem('ggl_html_video_4', 'true');
+      playPauseBtn.innerHTML = '&#8634; Replay';
+      applyCompletionState();
+      updateUI();
+    });
+
+    // Initialize state on load
+    applyCompletionState();
+    updateUI();
+  </script>
+</body>
+</html>
