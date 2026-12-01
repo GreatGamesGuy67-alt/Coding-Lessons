@@ -1,6 +1,4 @@
 {
-  add a unix timestamp with "timestamp": "thing" as header
-  "PDF_LIST": {
-    null
-  }
+  "timestamp": "1764550800",
+  "PDF_LIST": {}
 }
