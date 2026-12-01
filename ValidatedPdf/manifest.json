@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "project": "GrapeGreen Lessons",
+  "storage_directory": "validated_pdf/",
+  "last_upload": 1796160180000,
+  "total_records": 1,
+  "records": [
+    {
+      "student": "GreatGamesGuy67-Alt",
+      "pdf": "validated_pdf/GreatGamesGuy67-Alt_advanced.pdf",
+      "date_earned": "2026-12-01",
+      "type_pdf": "advanced"
+    },
+    {
+      "student": null,
+      "pdf": null,
+      "date_earned": null,
+      "type_pdf": null
+    },
+    {
+      "student": null,
+      "pdf": null,
+      "date_earned": null,
+      "type_pdf": null
+    },
+    {
+      "student": null,
+      "pdf": null,
+      "date_earned": null,
+      "type_pdf": null
+    },
+    {
+      "student": null,
+      "pdf": null,
+      "date_earned": null,
+      "type_pdf": null
+    }
+  ]
+}
