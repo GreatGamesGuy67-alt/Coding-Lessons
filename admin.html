@@ -186,6 +186,7 @@
   <script src="API.js"></script>
   <script>
     const OWNER_DISPLAY = "MattyGrapeGreenOwner";
+    const HIDDEN_REQUEST_COLLECTIONS = new Set(["Owner_Password", "Staff_Chat", "System_Config"]);
     let selectedRole = "Owner", session = null, cwd = "", lastChatHash = "", cachedMsgs = [];
 
     function showPopup(title, content) {
@@ -359,7 +360,10 @@
 
     async function refreshLogs() {
       const logs = await apiCall("/api/logs");
-      document.getElementById("logsBody").innerHTML = (Array.isArray(logs) ? logs : []).map(l => `
+      const visibleLogs = (Array.isArray(logs) ? logs : []).filter(log =>
+        !HIDDEN_REQUEST_COLLECTIONS.has(String(log.collection_id || "").trim())
+      );
+      document.getElementById("logsBody").innerHTML = visibleLogs.map(l => `
         <tr><td>${l.ip}</td><td>${l.who}</td><td>${l.when}</td><td>${l.secure ? "HTTPS" : "HTTP"}</td><td>${l.method}</td><td>${l.collection_id}</td></tr>`).join("");
     }
 
