@@ -12,7 +12,7 @@
     .role-tabs button.active { background: #238636; color: #fff; border-color: #2ea043; font-weight: bold; }
     input, select { width: 100%; padding: 10px; margin-bottom: 12px; background: #0d1117; border: 1px solid #30363d; color: #fff; border-radius: 6px; }
     button.primary { width: 100%; padding: 10px; background: #238636; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
-    button.small { padding: 6px 10px; border-radius: 5px; border: none; cursor: pointer; background: #238636; color: #fff; }
+    button.small { padding: 6px 12px; border-radius: 5px; border: none; cursor: pointer; background: #238636; color: #fff; font-weight: bold; }
     button.danger { background: #da3633; }
     #app { display: none; width: 100%; height: 100%; }
     .sidebar { width: 240px; background: #161b22; border-right: 1px solid #30363d; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
@@ -25,11 +25,18 @@
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
     th, td { padding: 10px; border-bottom: 1px solid #30363d; text-align: left; }
     th { background: #161b22; }
-    .term { background: #010409; border: 1px solid #30363d; border-radius: 8px; padding: 14px; font-family: monospace; height: 420px; display: flex; flex-direction: column; }
-    #termOut { flex: 1; overflow-y: auto; color: #3fb950; white-space: pre-wrap; margin-bottom: 10px; font-size: 13px; }
+    .term, .chat-box { background: #010409; border: 1px solid #30363d; border-radius: 8px; padding: 14px; height: 430px; display: flex; flex-direction: column; }
+    #termOut { flex: 1; overflow-y: auto; color: #3fb950; white-space: pre-wrap; margin-bottom: 10px; font-size: 13px; font-family: monospace; }
+    #chatFeed { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; padding-right: 4px; }
+    .chat-msg { background: #161b22; border: 1px solid #30363d; padding: 8px 12px; border-radius: 6px; font-size: 13px; }
+    .chat-msg img { max-height: 144px; border-radius: 4px; margin-top: 6px; display: block; image-rendering: pixelated; }
     .term-input { display: flex; gap: 8px; align-items: center; }
-    .term-input input { margin: 0; font-family: monospace; }
+    .term-input input, .term-input select { margin: 0; }
     .card { background: #161b22; border: 1px solid #30363d; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+    .badge { padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: bold; }
+    .b-Owner { background: #d29922; color: #000; }
+    .b-Dev { background: #1f6feb; color: #fff; }
+    .b-Maintainer { background: #238636; color: #fff; }
   </style>
 </head>
 <body>
@@ -52,7 +59,9 @@
       <div id="whoBadge" style="font-size:12px;color:#8b949e;margin-bottom:10px"></div>
       <button class="nav-btn active" onclick="showTab('logsPanel', this)">Request Data Chart</button>
       <button class="nav-btn" onclick="showTab('termPanel', this)">Backend Terminal</button>
-      <button class="nav-btn" id="usersNav" onclick="showTab('usersPanel', this)" style="display:none">Approved Users</button>
+      <button class="nav-btn" onclick="showTab('rosterPanel', this); renderRoster()">Staff Roster</button>
+      <button class="nav-btn" onclick="showTab('chatPanel', this); loadChat(true)">Staff Chat</button>
+      <button class="nav-btn" id="usersNav" onclick="showTab('usersPanel', this)" style="display:none">Manage Users (Owner)</button>
       <button class="nav-btn" onclick="showTab('filesPanel', this)">Files & Collections</button>
 
       <div class="eotm-box">
@@ -76,14 +85,45 @@
         <div class="term">
           <div id="termOut">Type 'help' for commands (ls, cd, mkdir, rm, get, post, patch, delete)...</div>
           <div class="term-input">
-            <span id="promptLabel" style="color:#58a6ff">/ $</span>
-            <input type="text" id="termCmd" placeholder="ls" onkeydown="if(event.key==='Enter') runTerm()" />
+            <span id="promptLabel" style="color:#58a6ff;font-family:monospace">/ $</span>
+            <input type="text" id="termCmd" style="font-family:monospace" placeholder="ls" onkeydown="if(event.key==='Enter') runTerm()" />
+          </div>
+        </div>
+      </div>
+
+      <div id="rosterPanel" class="panel">
+        <h2>Staff Roster <button class="small" onclick="renderRoster()">Refresh</button></h2>
+        <p style="font-size:12px;color:#8b949e">Active Owner, Developers, and Server Maintainers.</p>
+        <table>
+          <thead><tr><th>Display Name</th><th>Role</th><th>Approved Collections</th></tr></thead>
+          <tbody id="rosterBody"></tbody>
+        </table>
+      </div>
+
+      <div id="chatPanel" class="panel">
+        <h2>Staff Chat <span id="chatStatus" style="font-size:12px;color:#8b949e;font-weight:normal">(Last 15 msgs • Auto-updates 1s)</span></h2>
+        <div class="term-input" style="margin-bottom:10px">
+          <input type="text" id="chatSearch" placeholder="Filter messages or sender..." oninput="renderChat()" />
+          <select id="chatRoleFilter" style="width:160px" onchange="renderChat()">
+            <option value="ALL">All Roles</option>
+            <option value="Owner">Owner</option>
+            <option value="Dev">Dev</option>
+            <option value="Maintainer">Maintainer</option>
+          </select>
+        </div>
+        <div class="chat-box">
+          <div id="chatFeed">Loading messages...</div>
+          <div class="term-input">
+            <input type="file" id="chatFileInput" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="handleChatMedia(this)" />
+            <button class="small" style="height:38px;background:#30363d;font-size:18px" title="Upload Image (144p)" onclick="document.getElementById('chatFileInput').click()">+</button>
+            <input type="text" id="chatInput" placeholder="Message the staff team..." onkeydown="if(event.key==='Enter') sendChat()" />
+            <button class="small" style="height:38px" onclick="sendChat()">Send</button>
           </div>
         </div>
       </div>
 
       <div id="usersPanel" class="panel">
-        <h2>Approved Users & Keys (Owner Only)</h2>
+        <h2>Manage Users & Keys (Owner Only)</h2>
         <div class="card">
           <h4>Create Dev / Maintainer Account</h4>
           <div style="display:flex;gap:8px">
@@ -115,7 +155,8 @@
   </div>
   <script src="API.js"></script>
   <script>
-    let selectedRole = "Owner", session = null, cwd = "";
+    const OWNER_DISPLAY = "MattyGrapeGreenOwner";
+    let selectedRole = "Owner", session = null, cwd = "", lastChatHash = "", cachedMsgs = [];
 
     function setRole(role, btn) {
       selectedRole = role;
@@ -138,6 +179,11 @@
       return { staff: res.data.staff || [], eotm: res.data.eotm || "None selected yet" };
     }
 
+    async function startChatLoop() {
+      if (document.getElementById("chatPanel").classList.contains("active")) await loadChat();
+      setTimeout(startChatLoop, 1000);
+    }
+
     async function doLogin() {
       const user = document.getElementById("loginUser").value.trim();
       const key = document.getElementById("loginKey").value.trim();
@@ -147,7 +193,7 @@
       if (selectedRole === "Owner") {
         const ownerPool = await loadPool("Owner_Password");
         if (!ownerPool.data || ownerPool.data.RawData !== key) return (err.textContent = "Invalid Owner Key.");
-        session = { role: "Owner", username: "Owner", approvedPools: ["*"] };
+        session = { role: "Owner", username: OWNER_DISPLAY, approvedPools: ["*"] };
         document.getElementById("usersNav").style.display = "block";
       } else {
         if (!user || !key) return (err.textContent = "Enter username and key.");
@@ -162,9 +208,9 @@
       document.getElementById("whoBadge").textContent = `Logged in as ${session.username} (${session.role})`;
       document.getElementById("loginScreen").style.display = "none";
       document.getElementById("app").style.display = "flex";
-      refreshLogs();
-      refreshFiles();
+      refreshLogs(); refreshFiles(); renderRoster(); loadChat(true);
       if (session.role === "Owner") renderStaff();
+      startChatLoop();
     }
 
     function showTab(id, btn) {
@@ -174,13 +220,109 @@
       btn.classList.add("active");
     }
 
+    function downscaleImage144p(file) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, 144 / img.height);
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob(blob => resolve(new File([blob], "img_144p.jpg", { type: "image/jpeg" })), "image/jpeg", 0.8);
+        };
+        img.src = URL.createObjectURL(file);
+      });
+    }
+
+    async function handleChatMedia(input) {
+      const file = input.files[0];
+      input.value = "";
+      if (!file) return;
+      const status = document.getElementById("chatStatus");
+      status.textContent = "(Compressing to 144p...)";
+
+      try {
+        const processed = await downscaleImage144p(file);
+        status.textContent = "(Uploading...)";
+        const up = await uploadFile(processed);
+        if (up.url) {
+          await postChatEntry(document.getElementById("chatInput").value.trim(), up.url);
+          document.getElementById("chatInput").value = "";
+        } else {
+          alert(up.error || "Upload failed");
+        }
+      } catch (e) {
+        alert("Image error: " + e.message);
+      }
+      status.textContent = "(Last 15 msgs • Auto-updates 1s)";
+    }
+
+    async function postChatEntry(text, mediaUrl = "") {
+      if (!text && !mediaUrl) return;
+      const res = await loadPool("Staff_Chat");
+      const msgs = (res.data && Array.isArray(res.data.messages)) ? res.data.messages : [];
+      msgs.push({
+        sender: session.username,
+        role: session.role,
+        time: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+        text,
+        media: mediaUrl
+      });
+      await savePool("Staff_Chat", { messages: msgs.slice(-15) });
+      loadChat(true);
+    }
+
+    async function sendChat() {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      await postChatEntry(text);
+    }
+
+    async function loadChat(force = false) {
+      const res = await loadPool("Staff_Chat");
+      const msgs = ((res.data && Array.isArray(res.data.messages)) ? res.data.messages : []).slice(-15);
+      const newHash = JSON.stringify(msgs);
+      if (!force && newHash === lastChatHash) return;
+      lastChatHash = newHash;
+      cachedMsgs = msgs;
+      renderChat();
+    }
+
+    function renderChat() {
+      const query = (document.getElementById("chatSearch").value || "").toLowerCase();
+      const roleFilter = document.getElementById("chatRoleFilter").value;
+      const filtered = cachedMsgs.filter(m => {
+        const roleMatch = roleFilter === "ALL" || m.role === roleFilter;
+        const textMatch = !query || (m.text || "").toLowerCase().includes(query) || (m.sender || "").toLowerCase().includes(query);
+        return roleMatch && textMatch;
+      });
+
+      const feed = document.getElementById("chatFeed");
+      feed.innerHTML = filtered.map(m => `
+        <div class="chat-msg">
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px">
+            <span><strong style="color:#58a6ff">${m.sender}</strong> <span class="badge b-${m.role}">${m.role}</span></span>
+            <span style="color:#8b949e;font-size:11px">${m.time}</span>
+          </div>
+          ${m.text ? `<div>${m.text.replace(/</g, "&lt;")}</div>` : ""}
+          ${m.media ? `<img src="${m.media}" alt="144p image" />` : ""}
+        </div>`).join("") || "<p style='color:#8b949e'>No matching messages in the last 15 posts.</p>";
+      feed.scrollTop = feed.scrollHeight;
+    }
     async function refreshLogs() {
       const logs = await apiCall("/api/logs");
       document.getElementById("logsBody").innerHTML = (Array.isArray(logs) ? logs : []).map(l => `
-        <tr>
-          <td>${l.ip}</td><td>${l.who}</td><td>${l.when}</td>
-          <td>${l.secure ? "HTTPS" : "HTTP"}</td><td>${l.method}</td><td>${l.collection_id}</td>
-        </tr>`).join("");
+        <tr><td>${l.ip}</td><td>${l.who}</td><td>${l.when}</td><td>${l.secure ? "HTTPS" : "HTTP"}</td><td>${l.method}</td><td>${l.collection_id}</td></tr>`).join("");
+    }
+
+    async function renderRoster() {
+      const cfg = await getSystemConfig();
+      const all = [{ username: OWNER_DISPLAY, role: "Owner", approvedPools: ["All Collections (*)"] }, ...cfg.staff];
+      document.getElementById("rosterBody").innerHTML = all.map(m => `
+        <tr><td><strong>${m.username}</strong></td><td><span class="badge b-${m.role}">${m.role}</span></td><td>${(m.approvedPools || []).join(", ") || "None assigned"}</td></tr>`).join("");
     }
 
     function printTerm(txt) {
@@ -200,24 +342,16 @@
 
       if (cmd === "help") return printTerm("Commands:\n  ls | cd <dir> | mkdir <dir> | rm <name>\n  get <pool> | post <pool> <json> | patch <pool> <json> | delete <pool>");
       if (cmd === "clear") return (document.getElementById("termOut").textContent = "");
-      if (cmd === "cd") {
-        cwd = arg1 === ".." || !arg1 ? "" : (cwd ? `${cwd}/${arg1}` : arg1);
-        document.getElementById("promptLabel").textContent = `/${cwd} $`;
-        return;
-      }
+      if (cmd === "cd") { cwd = arg1 === ".." || !arg1 ? "" : (cwd ? `${cwd}/${arg1}` : arg1); document.getElementById("promptLabel").textContent = `/${cwd} $`; return; }
       if (["ls", "mkdir", "rm"].includes(cmd)) {
         const res = await apiCall("/api/fs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cmd, arg: arg1, cwd }) });
-        if (res.items) return printTerm(res.items.map(i => i.type === "dir" ? `[DIR]  ${i.name}` : `[FILE] ${i.name}`).join("\n") || "(empty)");
-        return printTerm(JSON.stringify(res));
+        return printTerm(res.items ? (res.items.map(i => i.type === "dir" ? `[DIR]  ${i.name}` : `[FILE] ${i.name}`).join("\n") || "(empty)") : JSON.stringify(res));
       }
       if (cmd === "get") return printTerm(JSON.stringify(await loadPool(arg1), null, 2));
       if (cmd === "delete") return printTerm(JSON.stringify(await deletePool(arg1), null, 2));
       if (cmd === "post" || cmd === "patch") {
-        try {
-          const payload = JSON.parse(arg2 || "{}");
-          const fn = cmd === "post" ? savePool : patchPool;
-          return printTerm(JSON.stringify(await fn(arg1, payload), null, 2));
-        } catch { return printTerm("Error: Invalid JSON body."); }
+        try { return printTerm(JSON.stringify(await (cmd === "post" ? savePool : patchPool)(arg1, JSON.parse(arg2 || "{}")), null, 2)); }
+        catch { return printTerm("Error: Invalid JSON body."); }
       }
       printTerm("Unknown command. Type 'help'.");
     }
@@ -225,55 +359,47 @@
     async function renderStaff() {
       const cfg = await getSystemConfig();
       document.getElementById("staffBody").innerHTML = cfg.staff.map((s, idx) => `
-        <tr>
-          <td>${s.username}</td><td>${s.role}</td><td><code>${s.key}</code></td>
-          <td><input value="${(s.approvedPools || []).join(", ")}" onchange="updatePools(${idx}, this.value)" style="margin:0" /></td>
-          <td><button class="small danger" onclick="removeStaff(${idx})">Remove</button></td>
-        </tr>`).join("");
+        <tr><td>${s.username}</td><td>${s.role}</td><td><code>${s.key}</code></td>
+        <td><input value="${(s.approvedPools || []).join(", ")}" onchange="updatePools(${idx}, this.value)" style="margin:0" /></td>
+        <td><button class="small danger" onclick="removeStaff(${idx})">Remove</button></td></tr>`).join("");
     }
 
     async function addStaff() {
-      const username = document.getElementById("newUName").value.trim();
-      const role = document.getElementById("newURole").value;
+      const username = document.getElementById("newUName").value.trim(), role = document.getElementById("newURole").value;
       const key = document.getElementById("newUKey").value.trim() || "key_" + Math.random().toString(36).slice(2, 12);
       if (!username) return alert("Enter a username");
       const cfg = await getSystemConfig();
       cfg.staff.push({ username, role, key, approvedPools: [] });
-      await savePool("System_Config", cfg);
-      renderStaff();
+      await savePool("System_Config", cfg); renderStaff(); renderRoster();
     }
 
     async function updatePools(idx, val) {
       const cfg = await getSystemConfig();
       cfg.staff[idx].approvedPools = val.split(",").map(x => x.trim()).filter(Boolean);
-      await savePool("System_Config", cfg);
+      await savePool("System_Config", cfg); renderRoster();
     }
 
     async function removeStaff(idx) {
       const cfg = await getSystemConfig();
       cfg.staff.splice(idx, 1);
-      await savePool("System_Config", cfg);
-      renderStaff();
+      await savePool("System_Config", cfg); renderStaff(); renderRoster();
     }
 
     async function saveEotm() {
-      const name = document.getElementById("eotmInput").value.trim();
       const cfg = await getSystemConfig();
-      cfg.eotm = name || "None selected yet";
+      cfg.eotm = document.getElementById("eotmInput").value.trim() || "None selected yet";
       await savePool("System_Config", cfg);
       document.getElementById("eotmDisplay").textContent = cfg.eotm;
     }
 
     async function refreshFiles() {
       const manifest = await loadManifest();
-      const allPools = Object.keys(manifest.pools || {});
-      const visible = allPools.filter(name => {
+      const hiddenSystem = ["Owner_Password", "System_Config", "Staff_Chat"];
+      const visible = Object.keys(manifest.pools || {}).filter(name => {
         if (name.startsWith("User_")) return false;
-        if (name === "Owner_Password" || name === "System_Config") return session.role === "Owner";
-        if (session.role === "Owner") return true;
-        return (session.approvedPools || []).includes(name);
+        if (hiddenSystem.includes(name)) return session.role === "Owner";
+        return session.role === "Owner" || (session.approvedPools || []).includes(name);
       });
-
       document.getElementById("filesList").innerHTML = visible.map(name => `
         <div class="card" style="display:flex;justify-content:space-between;align-items:center">
           <div><strong>${name}</strong> <span style="color:#8b949e;font-size:12px">(${manifest.pools[name].file})</span></div>
@@ -281,10 +407,7 @@
         </div>`).join("") || "<p>No approved collections visible.</p>";
     }
 
-    async function inspectPool(name) {
-      const res = await loadPool(name);
-      alert(JSON.stringify(res.data, null, 2));
-    }
+    async function inspectPool(name) { alert(JSON.stringify((await loadPool(name)).data, null, 2)); }
   </script>
 </body>
 </html>
