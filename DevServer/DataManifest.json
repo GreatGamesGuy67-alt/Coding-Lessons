@@ -1,1 +1,15 @@
-
+{
+  "header": {
+    "lastUpdatedTimestampMs": 1796334600000,
+    "title": "Main_Storage",
+    "meta": {
+      "version": "1.0.0",
+      "environment": "testing",
+      "item_count": 0
+    },
+    "lastBackupTimestampMs": 1796334600000,
+    "ip": "",
+    "timezone": "UTC"
+  },
+  "data": {}
+}
