@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>GrapeGreen Control Panel</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, sans-serif; }
+    body { margin: 0; background: #0f1117; color: #e6edf3; display: flex; height: 100vh; }
+    #loginScreen { margin: auto; background: #161b22; padding: 28px; border-radius: 10px; width: 380px; border: 1px solid #30363d; }
+    .role-tabs { display: flex; gap: 6px; margin-bottom: 16px; }
+    .role-tabs button { flex: 1; padding: 8px; background: #21262d; color: #c9d1d9; border: 1px solid #30363d; border-radius: 6px; cursor: pointer; }
+    .role-tabs button.active { background: #238636; color: #fff; border-color: #2ea043; font-weight: bold; }
+    input, select { width: 100%; padding: 10px; margin-bottom: 12px; background: #0d1117; border: 1px solid #30363d; color: #fff; border-radius: 6px; }
+    button.primary { width: 100%; padding: 10px; background: #238636; color: #fff; border: none; border-radius: 6px; font-weight: bold; cursor: pointer; }
+    button.small { padding: 6px 10px; border-radius: 5px; border: none; cursor: pointer; background: #238636; color: #fff; }
+    button.danger { background: #da3633; }
+    #app { display: none; width: 100%; height: 100%; }
+    .sidebar { width: 240px; background: #161b22; border-right: 1px solid #30363d; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .nav-btn { text-align: left; padding: 10px 12px; background: transparent; border: none; color: #c9d1d9; border-radius: 6px; cursor: pointer; font-size: 14px; }
+    .nav-btn.active, .nav-btn:hover { background: #21262d; color: #fff; }
+    .eotm-box { margin-top: auto; background: #1f242c; border: 1px solid #d29922; padding: 12px; border-radius: 8px; font-size: 13px; }
+    .main { flex: 1; padding: 24px; overflow-y: auto; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+    th, td { padding: 10px; border-bottom: 1px solid #30363d; text-align: left; }
+    th { background: #161b22; }
+    .term { background: #010409; border: 1px solid #30363d; border-radius: 8px; padding: 14px; font-family: monospace; height: 420px; display: flex; flex-direction: column; }
+    #termOut { flex: 1; overflow-y: auto; color: #3fb950; white-space: pre-wrap; margin-bottom: 10px; font-size: 13px; }
+    .term-input { display: flex; gap: 8px; align-items: center; }
+    .term-input input { margin: 0; font-family: monospace; }
+    .card { background: #161b22; border: 1px solid #30363d; padding: 14px; border-radius: 8px; margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+
+  <div id="loginScreen">
+    <h2 style="margin-top:0">GrapeGreen Login</h2>
+    <div class="role-tabs">
+      <button class="active" onclick="setRole('Owner', this)">Owner</button>
+      <button onclick="setRole('Dev', this)">Dev</button>
+      <button onclick="setRole('Maintainer', this)">Maintainer</button>
+    </div>
+    <input type="text" id="loginUser" placeholder="Username" style="display:none" />
+    <input type="password" id="loginKey" placeholder="Owner Key" />
+    <button class="primary" onclick="doLogin()">Login</button>
+    <p id="loginErr" style="color:#f85149;font-size:13px"></p>
+  </div>
+  <div id="app">
+    <div class="sidebar">
+      <h3 style="margin:0 0 8px 0">GrapeGreen OS</h3>
+      <div id="whoBadge" style="font-size:12px;color:#8b949e;margin-bottom:10px"></div>
+      <button class="nav-btn active" onclick="showTab('logsPanel', this)">Request Data Chart</button>
+      <button class="nav-btn" onclick="showTab('termPanel', this)">Backend Terminal</button>
+      <button class="nav-btn" id="usersNav" onclick="showTab('usersPanel', this)" style="display:none">Approved Users</button>
+      <button class="nav-btn" onclick="showTab('filesPanel', this)">Files & Collections</button>
+
+      <div class="eotm-box">
+        <div style="color:#e3b341;font-weight:bold">Employee of the Month</div>
+        <div id="eotmDisplay" style="margin-top:4px">None selected yet</div>
+      </div>
+      <button class="nav-btn" style="color:#f85149" onclick="location.reload()">Logout</button>
+    </div>
+
+    <div class="main">
+      <div id="logsPanel" class="panel active">
+        <h2>Request Data Chart <button class="small" onclick="refreshLogs()">Refresh</button></h2>
+        <table>
+          <thead><tr><th>IP Address</th><th>Who</th><th>When</th><th>Secure</th><th>Method</th><th>Collection ID</th></tr></thead>
+          <tbody id="logsBody"></tbody>
+        </table>
+      </div>
+
+      <div id="termPanel" class="panel">
+        <h2>Backend Terminal</h2>
+        <div class="term">
+          <div id="termOut">Type 'help' for commands (ls, cd, mkdir, rm, get, post, patch, delete)...</div>
+          <div class="term-input">
+            <span id="promptLabel" style="color:#58a6ff">/ $</span>
+            <input type="text" id="termCmd" placeholder="ls" onkeydown="if(event.key==='Enter') runTerm()" />
+          </div>
+        </div>
+      </div>
+
+      <div id="usersPanel" class="panel">
+        <h2>Approved Users & Keys (Owner Only)</h2>
+        <div class="card">
+          <h4>Create Dev / Maintainer Account</h4>
+          <div style="display:flex;gap:8px">
+            <input id="newUName" placeholder="Username" />
+            <select id="newURole"><option value="Dev">Dev</option><option value="Maintainer">Maintainer</option></select>
+            <input id="newUKey" placeholder="Key (or blank to auto-generate)" />
+            <button class="small" style="height:38px" onclick="addStaff()">Add</button>
+          </div>
+        </div>
+        <div class="card">
+          <h4>Set Employee of the Month</h4>
+          <div style="display:flex;gap:8px">
+            <input id="eotmInput" placeholder="Enter employee name..." />
+            <button class="small" style="height:38px" onclick="saveEotm()">Set</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th>Username</th><th>Role</th><th>Key</th><th>Approved Pools (comma-separated)</th><th>Actions</th></tr></thead>
+          <tbody id="staffBody"></tbody>
+        </table>
+      </div>
+
+      <div id="filesPanel" class="panel">
+        <h2>Files & Collections <button class="small" onclick="refreshFiles()">Refresh</button></h2>
+        <p style="font-size:12px;color:#8b949e">Note: Collections starting with <code>User_</code> are hidden. Non-owners only see Owner-approved pools.</p>
+        <div id="filesList"></div>
+      </div>
+    </div>
+  </div>
+  <script src="API.js"></script>
+  <script>
+    let selectedRole = "Owner", session = null, cwd = "";
+
+    function setRole(role, btn) {
+      selectedRole = role;
+      document.querySelectorAll(".role-tabs button").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById("loginUser").style.display = role === "Owner" ? "none" : "block";
+      document.getElementById("loginKey").placeholder = role + " Key";
+    }
+
+    async function apiCall(path, opts = {}) {
+      const headers = { "X-API-Key": API_KEY, ...(opts.headers || {}) };
+      if (session) headers["X-User-Identity"] = `${session.role}:${session.username}`;
+      const res = await fetch(`${SERVER_URL}${path}`, { ...opts, headers });
+      return res.json();
+    }
+
+    async function getSystemConfig() {
+      const res = await loadPool("System_Config");
+      if (res.error) return { staff: [], eotm: "None selected yet" };
+      return { staff: res.data.staff || [], eotm: res.data.eotm || "None selected yet" };
+    }
+
+    async function doLogin() {
+      const user = document.getElementById("loginUser").value.trim();
+      const key = document.getElementById("loginKey").value.trim();
+      const err = document.getElementById("loginErr");
+      err.textContent = "Checking...";
+
+      if (selectedRole === "Owner") {
+        const ownerPool = await loadPool("Owner_Password");
+        if (!ownerPool.data || ownerPool.data.RawData !== key) return (err.textContent = "Invalid Owner Key.");
+        session = { role: "Owner", username: "Owner", approvedPools: ["*"] };
+        document.getElementById("usersNav").style.display = "block";
+      } else {
+        if (!user || !key) return (err.textContent = "Enter username and key.");
+        const cfg = await getSystemConfig();
+        const found = cfg.staff.find(s => s.username === user && s.role === selectedRole && s.key === key);
+        if (!found) return (err.textContent = "Invalid credentials.");
+        session = found;
+      }
+
+      const cfg = await getSystemConfig();
+      document.getElementById("eotmDisplay").textContent = cfg.eotm;
+      document.getElementById("whoBadge").textContent = `Logged in as ${session.username} (${session.role})`;
+      document.getElementById("loginScreen").style.display = "none";
+      document.getElementById("app").style.display = "flex";
+      refreshLogs();
+      refreshFiles();
+      if (session.role === "Owner") renderStaff();
+    }
+
+    function showTab(id, btn) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      btn.classList.add("active");
+    }
+
+    async function refreshLogs() {
+      const logs = await apiCall("/api/logs");
+      document.getElementById("logsBody").innerHTML = (Array.isArray(logs) ? logs : []).map(l => `
+        <tr>
+          <td>${l.ip}</td><td>${l.who}</td><td>${l.when}</td>
+          <td>${l.secure ? "HTTPS" : "HTTP"}</td><td>${l.method}</td><td>${l.collection_id}</td>
+        </tr>`).join("");
+    }
+
+    function printTerm(txt) {
+      const o = document.getElementById("termOut");
+      o.textContent += "\n" + txt;
+      o.scrollTop = o.scrollHeight;
+    }
+
+    async function runTerm() {
+      const input = document.getElementById("termCmd");
+      const raw = input.value.trim();
+      input.value = "";
+      if (!raw) return;
+      printTerm(`${cwd || "/"} $ ${raw}`);
+      const [cmd, arg1, ...rest] = raw.split(" ");
+      const arg2 = rest.join(" ");
+
+      if (cmd === "help") return printTerm("Commands:\n  ls | cd <dir> | mkdir <dir> | rm <name>\n  get <pool> | post <pool> <json> | patch <pool> <json> | delete <pool>");
+      if (cmd === "clear") return (document.getElementById("termOut").textContent = "");
+      if (cmd === "cd") {
+        cwd = arg1 === ".." || !arg1 ? "" : (cwd ? `${cwd}/${arg1}` : arg1);
+        document.getElementById("promptLabel").textContent = `/${cwd} $`;
+        return;
+      }
+      if (["ls", "mkdir", "rm"].includes(cmd)) {
+        const res = await apiCall("/api/fs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ cmd, arg: arg1, cwd }) });
+        if (res.items) return printTerm(res.items.map(i => i.type === "dir" ? `[DIR]  ${i.name}` : `[FILE] ${i.name}`).join("\n") || "(empty)");
+        return printTerm(JSON.stringify(res));
+      }
+      if (cmd === "get") return printTerm(JSON.stringify(await loadPool(arg1), null, 2));
+      if (cmd === "delete") return printTerm(JSON.stringify(await deletePool(arg1), null, 2));
+      if (cmd === "post" || cmd === "patch") {
+        try {
+          const payload = JSON.parse(arg2 || "{}");
+          const fn = cmd === "post" ? savePool : patchPool;
+          return printTerm(JSON.stringify(await fn(arg1, payload), null, 2));
+        } catch { return printTerm("Error: Invalid JSON body."); }
+      }
+      printTerm("Unknown command. Type 'help'.");
+    }
+
+    async function renderStaff() {
+      const cfg = await getSystemConfig();
+      document.getElementById("staffBody").innerHTML = cfg.staff.map((s, idx) => `
+        <tr>
+          <td>${s.username}</td><td>${s.role}</td><td><code>${s.key}</code></td>
+          <td><input value="${(s.approvedPools || []).join(", ")}" onchange="updatePools(${idx}, this.value)" style="margin:0" /></td>
+          <td><button class="small danger" onclick="removeStaff(${idx})">Remove</button></td>
+        </tr>`).join("");
+    }
+
+    async function addStaff() {
+      const username = document.getElementById("newUName").value.trim();
+      const role = document.getElementById("newURole").value;
+      const key = document.getElementById("newUKey").value.trim() || "key_" + Math.random().toString(36).slice(2, 12);
+      if (!username) return alert("Enter a username");
+      const cfg = await getSystemConfig();
+      cfg.staff.push({ username, role, key, approvedPools: [] });
+      await savePool("System_Config", cfg);
+      renderStaff();
+    }
+
+    async function updatePools(idx, val) {
+      const cfg = await getSystemConfig();
+      cfg.staff[idx].approvedPools = val.split(",").map(x => x.trim()).filter(Boolean);
+      await savePool("System_Config", cfg);
+    }
+
+    async function removeStaff(idx) {
+      const cfg = await getSystemConfig();
+      cfg.staff.splice(idx, 1);
+      await savePool("System_Config", cfg);
+      renderStaff();
+    }
+
+    async function saveEotm() {
+      const name = document.getElementById("eotmInput").value.trim();
+      const cfg = await getSystemConfig();
+      cfg.eotm = name || "None selected yet";
+      await savePool("System_Config", cfg);
+      document.getElementById("eotmDisplay").textContent = cfg.eotm;
+    }
+
+    async function refreshFiles() {
+      const manifest = await loadManifest();
+      const allPools = Object.keys(manifest.pools || {});
+      const visible = allPools.filter(name => {
+        if (name.startsWith("User_")) return false;
+        if (name === "Owner_Password" || name === "System_Config") return session.role === "Owner";
+        if (session.role === "Owner") return true;
+        return (session.approvedPools || []).includes(name);
+      });
+
+      document.getElementById("filesList").innerHTML = visible.map(name => `
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center">
+          <div><strong>${name}</strong> <span style="color:#8b949e;font-size:12px">(${manifest.pools[name].file})</span></div>
+          <button class="small" onclick="inspectPool('${name}')">View JSON</button>
+        </div>`).join("") || "<p>No approved collections visible.</p>";
+    }
+
+    async function inspectPool(name) {
+      const res = await loadPool(name);
+      alert(JSON.stringify(res.data, null, 2));
+    }
+  </script>
+</body>
+</html>
