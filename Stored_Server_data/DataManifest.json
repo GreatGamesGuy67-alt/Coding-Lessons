@@ -1,1 +1,9 @@
-
+{
+  "header": {
+    "lastUpdatedTimestampMs": 0,
+    "lastBackupTimestampMs": 0,
+    "ip": "",
+    "timezone": "UTC"
+  },
+  "data": {}
+}
