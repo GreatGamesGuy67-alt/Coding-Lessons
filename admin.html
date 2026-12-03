@@ -37,6 +37,29 @@
     .b-Owner { background: #d29922; color: #000; }
     .b-Dev { background: #1f6feb; color: #fff; }
     .b-Maintainer { background: #238636; color: #fff; }
+
+    .popup-dialog {
+      width: min(700px, calc(100vw - 32px));
+      max-height: 85vh;
+      padding: 20px;
+      color: #e6edf3;
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 10px;
+    }
+    .popup-dialog::backdrop { background: rgb(0 0 0 / 70%); }
+    .popup-dialog h2 { margin-top: 0; }
+    .popup-dialog pre {
+      max-height: 65vh;
+      overflow: auto;
+      margin: 12px 0;
+      padding: 12px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
   </style>
 </head>
 <body>
@@ -153,10 +176,31 @@
       </div>
     </div>
   </div>
+
+  <dialog id="popupDialog" class="popup-dialog" aria-labelledby="popupTitle">
+    <h2 id="popupTitle"></h2>
+    <pre id="popupContent"></pre>
+    <button class="small" type="button" onclick="closePopup()">Close</button>
+  </dialog>
+
   <script src="API.js"></script>
   <script>
     const OWNER_DISPLAY = "MattyGrapeGreenOwner";
     let selectedRole = "Owner", session = null, cwd = "", lastChatHash = "", cachedMsgs = [];
+
+    function showPopup(title, content) {
+      document.getElementById("popupTitle").textContent = title;
+      document.getElementById("popupContent").textContent = content;
+      document.getElementById("popupDialog").showModal();
+    }
+
+    function closePopup() {
+      document.getElementById("popupDialog").close();
+    }
+
+    document.getElementById("popupDialog").addEventListener("click", event => {
+      if (event.target === event.currentTarget) closePopup();
+    });
 
     function setRole(role, btn) {
       selectedRole = role;
@@ -250,10 +294,10 @@
           await postChatEntry(document.getElementById("chatInput").value.trim(), up.url);
           document.getElementById("chatInput").value = "";
         } else {
-          alert(up.error || "Upload failed");
+          showPopup("Upload failed", up.error || "Upload failed");
         }
       } catch (e) {
-        alert("Image error: " + e.message);
+        showPopup("Image error", e.message);
       }
       status.textContent = "(Last 15 msgs • Auto-updates 1s)";
     }
@@ -312,6 +356,7 @@
         </div>`).join("") || "<p style='color:#8b949e'>No matching messages in the last 15 posts.</p>";
       feed.scrollTop = feed.scrollHeight;
     }
+
     async function refreshLogs() {
       const logs = await apiCall("/api/logs");
       document.getElementById("logsBody").innerHTML = (Array.isArray(logs) ? logs : []).map(l => `
@@ -367,7 +412,7 @@
     async function addStaff() {
       const username = document.getElementById("newUName").value.trim(), role = document.getElementById("newURole").value;
       const key = document.getElementById("newUKey").value.trim() || "key_" + Math.random().toString(36).slice(2, 12);
-      if (!username) return alert("Enter a username");
+      if (!username) return showPopup("Missing username", "Enter a username.");
       const cfg = await getSystemConfig();
       cfg.staff.push({ username, role, key, approvedPools: [] });
       await savePool("System_Config", cfg); renderStaff(); renderRoster();
@@ -407,7 +452,10 @@
         </div>`).join("") || "<p>No approved collections visible.</p>";
     }
 
-    async function inspectPool(name) { alert(JSON.stringify((await loadPool(name)).data, null, 2)); }
+    async function inspectPool(name) {
+      const result = await loadPool(name);
+      showPopup(`Collection: ${name}`, JSON.stringify(result.data, null, 2));
+    }
   </script>
 </body>
 </html>
