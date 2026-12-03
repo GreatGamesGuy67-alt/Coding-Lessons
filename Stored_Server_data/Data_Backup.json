@@ -1,7 +1,11 @@
 {
   "header": {
     "title": "Backup_disastor_storage",
-    "meta": ""
+    "meta": {
+      "version": "1.0.0",
+      "environment": "testing",
+      "item_count": 0
+    },
     "lastBackupTimestampMs": 1796334600000,
     "ip": "",
     "timezone": "UTC"
