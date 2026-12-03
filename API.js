@@ -1,4 +1,4 @@
-const SERVER_URL = "https://pythonanywhere.com";
+const SERVER_URL = "https://greatgamesguy67alt.pythonanywhere.com";
 const API_KEY = "UtilsPoopPeeWhatWhatWasITypingAgainIThinkIForgotOhLookAShinyCloudMyCatIsOnKeyboard0123djijdhbhjiji0123AyooThatsSussyYouRizzSigmaAyooThatDihIsRockSolid";
 
 // 1. Save or overwrite a JSON pool (POST)
